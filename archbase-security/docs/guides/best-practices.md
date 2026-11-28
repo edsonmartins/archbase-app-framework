@@ -94,10 +94,10 @@ public static final String DELETE = "DELETE";
 public static final String APPROVE = "APPROVE";
 public static final String EXPORT = "EXPORT";
 
-// Uso
-@HasPermission(action = VIEW, resource = CUSTOMER)
-@HasPermission(action = APPROVE, resource = SALES_ORDER)
-@HasPermission(action = EXPORT, resource = INVOICE)
+// Uso (um @HasPermission por método; description é obrigatório)
+@HasPermission(action = VIEW, resource = CUSTOMER, description = "Consultar clientes")
+@HasPermission(action = APPROVE, resource = SALES_ORDER, description = "Aprovar pedido de venda")
+@HasPermission(action = EXPORT, resource = INVOICE, description = "Exportar faturas")
 ```
 
 ---
@@ -156,21 +156,21 @@ public class UserController {
 
     // Dados básicos
     @GetMapping("/{id}")
-    @HasPermission(action = VIEW, resource = USER)
+    @HasPermission(action = VIEW, resource = USER, description = "Consultar usuário")
     public UserBasicDTO getUser(@PathVariable String id) {
         return userService.getBasicInfo(id);
     }
 
     // Dados sensíveis
     @GetMapping("/{id}/sensitive")
-    @HasPermission(action = VIEW, resource = USER_SENSITIVE_DATA)
+    @HasPermission(action = VIEW, resource = USER_SENSITIVE_DATA, description = "Consultar dados sensíveis do usuário")
     public UserSensitiveDTO getSensitiveData(@PathVariable String id) {
         return userService.getSensitiveData(id);
     }
 
     // Dados financeiros
     @GetMapping("/{id}/financial")
-    @HasPermission(action = VIEW, resource = USER_FINANCIAL_DATA)
+    @HasPermission(action = VIEW, resource = USER_FINANCIAL_DATA, description = "Consultar dados financeiros do usuário")
     public UserFinancialDTO getFinancialData(@PathVariable String id) {
         return userService.getFinancialData(id);
     }
@@ -199,95 +199,32 @@ SUPER_USER
 
 ### 1.3 Composição de Permissões
 
-Permita que perfis e grupos componham múltiplas permissões para criar papéis de negócio.
+Perfis e grupos agrupam permissões para formar papéis de negócio. O modelo do framework é este:
 
-#### Estrutura Hierárquica
+- o usuário tem **no máximo um perfil** (`UserEntity.profile`) e participa de **vários grupos**
+  (`UserGroupEntity`);
+- uma permissão (`SEGURANCA_PERMISSAO`) é concedida a **um** usuário, grupo ou perfil, sobre **uma** ação
+  de um recurso, com efeito `GRANT` ou `DENY`;
+- o efetivo do usuário é a união do perfil, dos grupos e das permissões diretas; uma negação explícita
+  (`DENY`) que alcance a requisição vence qualquer concessão.
 
-```
-Empresa
-├── Perfis (Roles)
-│   ├── Gerente de Vendas
-│   ├── Vendedor
-│   ├── Analista Financeiro
-│   └── Administrador de Sistema
-└── Grupos
-    ├── Equipe de Vendas
-    ├── Departamento Financeiro
-    └── TI
-```
+Grupo **não contém perfil**, e perfil não herda de outro perfil: não existe hierarquia além dessa união.
 
-#### Exemplo: Gerente de Vendas
+![Composição das permissões de um usuário](../img/composicao-permissoes.svg)
 
-**Perfil** com conjunto de permissões:
+#### Como montar
 
-```java
-// Criação de perfil composto
-Profile salesManager = createProfile("SALES_MANAGER", "Gerente de Vendas");
+- **Perfil** para o cargo (um por usuário): "Gerente de Vendas" com `SALES_ORDER:APPROVE` e
+  `SALES_REPORT:EXPORT`.
+- **Grupos** para equipes e departamentos que se sobrepõem: "Equipe de Vendas" com `CUSTOMER:VIEW` e
+  `SALES_ORDER:CREATE`; "Financeiro" com `INVOICE:VIEW`.
+- **Direto no usuário** só para a exceção, inclusive para tirar algo que o time inteiro tem (`DENY`),
+  sem criar um grupo paralelo.
 
-// Composição de permissões
-assignPermissions(salesManager, Arrays.asList(
-    // Clientes: acesso completo
-    new Permission(VIEW, CUSTOMER),
-    new Permission(CREATE, CUSTOMER),
-    new Permission(UPDATE, CUSTOMER),
-    new Permission(DELETE, CUSTOMER),
-
-    // Pedidos: criar, visualizar e aprovar
-    new Permission(VIEW, SALES_ORDER),
-    new Permission(CREATE, SALES_ORDER),
-    new Permission(UPDATE, SALES_ORDER),
-    new Permission(APPROVE, SALES_ORDER),
-
-    // Relatórios: apenas visualizar e exportar
-    new Permission(VIEW, SALES_REPORT),
-    new Permission(EXPORT, SALES_REPORT),
-
-    // Equipe: gerenciar membros
-    new Permission(VIEW, USER),
-    new Permission(UPDATE, USER)
-));
-```
-
-#### Exemplo: Vendedor
-
-**Perfil** com permissões limitadas:
-
-```java
-Profile salesperson = createProfile("SALESPERSON", "Vendedor");
-
-assignPermissions(salesperson, Arrays.asList(
-    // Clientes: visualizar e criar
-    new Permission(VIEW, CUSTOMER),
-    new Permission(CREATE, CUSTOMER),
-
-    // Pedidos: criar e visualizar próprios
-    new Permission(VIEW, SALES_ORDER),
-    new Permission(CREATE, SALES_ORDER),
-
-    // Relatórios: apenas visualizar
-    new Permission(VIEW, SALES_REPORT)
-));
-```
-
-#### Herança e Grupos
-
-**Grupos** podem herdar permissões de múltiplos perfis:
-
-```java
-// Grupo com múltiplos perfis
-Group salesTeam = createGroup("SALES_TEAM", "Equipe de Vendas");
-
-// Adicionar perfis ao grupo
-addProfilesToGroup(salesTeam, Arrays.asList(
-    salesManager,
-    salesperson
-));
-
-// Adicionar usuários ao grupo
-addUsersToGroup(salesTeam, Arrays.asList(user1, user2, user3));
-
-// Resultado: Todos os usuários herdam permissões dos perfis do grupo
-```
+A concessão é por **id da ação**, não por nome: `GET /api/v1/resource/permissions` lista o catálogo com os
+ids, e `POST /api/v1/resource/permissions` grava `{ "securityId", "actionId", "type", "effect" }`, com `type`
+`USER`, `GROUP` ou `PROFILE` (detalhes em [ARQUITETURA.md](../../ARQUITETURA.md#concessão)). São endpoints
+administrativos: seguem `archbase.security.admin-endpoints.policy`.
 
 ---
 
@@ -393,254 +330,101 @@ não existe validação com várias chaves ativas.
 
 ### 2.2 Configuração de CORS
 
-#### Desenvolvimento
-
-Permita todas as origens para facilitar desenvolvimento:
-
-```java
-@Configuration
-public class CorsConfigDev {
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        // ⚠️ Apenas para desenvolvimento
-        configuration.setAllowedOrigins(Arrays.asList("*"));
-        configuration.setAllowedMethods(Arrays.asList("*"));
-        configuration.setAllowedHeaders(Arrays.asList("*"));
-        configuration.setAllowCredentials(false);  // Deve ser false quando origin é "*"
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-        return source;
-    }
-}
-```
-
-#### Produção
-
-Restrinja a domínios específicos:
-
-```java
-@Configuration
-@Profile("prod")
-public class CorsConfigProd {
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        // ✓ Apenas domínios conhecidos
-        configuration.setAllowedOrigins(Arrays.asList(
-            "https://app.example.com",
-            "https://admin.example.com",
-            "https://mobile.example.com"
-        ));
-
-        // ✓ Apenas métodos necessários
-        configuration.setAllowedMethods(Arrays.asList(
-            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
-        ));
-
-        // ✓ Headers específicos
-        configuration.setAllowedHeaders(Arrays.asList(
-            "Authorization",
-            "Content-Type",
-            "X-Tenant-ID",
-            "X-Company-ID"
-        ));
-
-        // ✓ Permitir credenciais
-        configuration.setAllowCredentials(true);
-
-        // ✓ Cache de preflight requests
-        configuration.setMaxAge(3600L);
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-        return source;
-    }
-}
-```
-
-#### Configuração Dinâmica por Ambiente
+O CORS da cadeia do framework vem das propriedades `archbase.security.cors.*` (obrigatórias, sem default).
+Não declare um `@Bean CorsConfigurationSource corsConfigurationSource()` próprio: a configuração base já
+registra um bean com esse nome — o Spring Boot recusa a sobreposição na subida — e a cadeia usa o dela de
+qualquer forma.
 
 ```properties
-# application-dev.properties
-cors.allowed-origins=*
-
-# application-prod.properties
-cors.allowed-origins=https://app.example.com,https://admin.example.com
+# application-prod.properties — origens conhecidas, separadas por vírgula e sem espaço
+archbase.security.cors.allowed-origins=https://app.example.com,https://admin.example.com
+archbase.security.cors.allowed-methods=GET,POST,PUT,PATCH,DELETE,OPTIONS
+archbase.security.cors.allowed-headers=Authorization,Content-Type,X-TENANT-ID,X-COMPANY-ID
+archbase.security.cors.allow-credentials=true
 ```
 
-```java
-@Configuration
-public class DynamicCorsConfig {
-
-    @Value("${cors.allowed-origins}")
-    private String allowedOrigins;
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        List<String> origins = Arrays.asList(allowedOrigins.split(","));
-        configuration.setAllowedOrigins(origins);
-
-        // Resto da configuração...
-    }
-}
-```
+- Os valores são separados por vírgula **sem `trim`**: `a, b` vira a origem `" b"`, que nunca casa.
+- As origens vão para `setAllowedOrigins` (não para padrões). `*` com `allow-credentials=true` é recusado
+  pelo Spring na primeira requisição com CORS; em desenvolvimento, use `*` só com `allow-credentials=false`, ou
+  liste as origens locais (`http://localhost:3000`).
+- O cabeçalho `Authorization` é sempre exposto (`exposedHeaders`).
+- Para mudar algo além disso (por exemplo, `maxAge`), estenda `BaseArchbaseSecurityConfiguration` e
+  sobrescreva `corsConfigurationSource()` — ver [Exemplos de Código](code-examples.md).
 
 ---
 
 ### 2.3 Whitelist de Endpoints Públicos
 
-Seja explícito sobre endpoints públicos para evitar exposição acidental.
+Seja explícito sobre endpoints públicos para evitar exposição acidental. Não declare uma segunda
+`SecurityFilterChain` sem `securityMatcher`: o framework já registra uma que cobre todas as requisições, e o
+Spring Security recusa a subida com duas cadeias para "qualquer requisição" (`UnreachableFilterChainException`).
 
-#### Estrutura Clara
+O que é público vem de três fontes, e a lista somada sai no log da subida ("Superfície anônima da API"):
 
-```java
-@Configuration
-@EnableWebSecurity
-public class SecurityConfig {
+| Fonte | Padrões | Controle |
+|---|---|---|
+| Fixos | `/api/v1/auth/**`, `/api/v1/apiToken/activate`, `/error` | sempre |
+| Swagger/OpenAPI | `/v3/api-docs/**`, `/swagger-ui/**`, `/swagger-ui.html`, `/webjars/**`… | `archbase.security.public-paths.swagger` (padrão `true`) |
+| Actuator | `/actuator/**` | `archbase.security.public-paths.actuator` (padrão `true`) |
+| Estáticos | `/api/files/**`, `/static/**`, `/*.html`, `/*.png`, `/*.jpeg`, `/*.jpg` | `archbase.security.public-paths.static-files` (padrão `true`) |
+| Rotas legadas de aplicação | `/api/v1/assistente-virtual/webhook`, `/api/v1/licenca/verificar-tenants/**` | `archbase.security.public-paths.legacy-app-routes` (padrão `true`, deprecado) |
+| Aplicação | o que você listar | `archbase.security.whitelist` (vírgula, sem espaço; `""` = nenhum) |
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth
-            // === Endpoints de Autenticação ===
-            // login, cadastro, refresh, sendResetPasswordEmail, resetPassword, mfa/verify
-            .requestMatchers("/api/v1/auth/**").permitAll()
+`archbase.security.public-paths.registration=false` faz `/api/v1/auth/register` voltar a exigir autenticação
+mesmo dentro de `/api/v1/auth/**`.
 
-            // === Health Checks ===
-            .requestMatchers(
-                "/health",
-                "/actuator/health",
-                "/actuator/info"
-            ).permitAll()
-
-            // === Documentação (apenas dev) ===
-            .requestMatchers(
-                "/swagger-ui/**",
-                "/v3/api-docs/**",
-                "/swagger-resources/**"
-            ).permitAll()  // Considere restringir em produção
-
-            // === Recursos Estáticos ===
-            .requestMatchers(
-                "/public/**",
-                "/static/**",
-                "/favicon.ico"
-            ).permitAll()
-
-            // === Tudo mais requer autenticação ===
-            .anyRequest().authenticated()
-        );
-
-        return http.build();
-    }
-}
-```
-
-#### Documentação em Produção
-
-**Opção 1**: Desabilitar completamente
-
-```java
-@Configuration
-@Profile("prod")
-public class SwaggerConfigProd {
-
-    @Bean
-    public Docket api() {
-        return new Docket(DocumentationType.SWAGGER_2)
-            .enable(false);  // Desabilita Swagger em produção
-    }
-}
-```
-
-**Opção 2**: Proteger com autenticação
+Em produção, um ponto de partida:
 
 ```properties
-# Tira o Swagger da lista pública: passa a exigir autenticação (padrão: true = público)
-archbase.security.public-paths.swagger=false
+archbase.security.whitelist=/api/v1/publico/**
+archbase.security.public-paths.actuator=false     # /actuator/** passa a exigir autenticação
+archbase.security.public-paths.swagger=false      # Swagger/OpenAPI exige autenticação
+archbase.security.public-paths.legacy-app-routes=false
+archbase.security.public-paths.registration=false # sem auto-cadastro anônimo
 ```
 
-Não use `.hasRole("ADMIN")` numa cadeia própria: `getAuthorities()` do usuário é vazio e a regra nega sempre.
+Com `public-paths.actuator=false`, libere só o health, se o orquestrador precisar:
+`archbase.security.whitelist=/api/v1/publico/**,/actuator/health`.
+
+Não use `.hasRole("ADMIN")` numa regra própria: `getAuthorities()` do usuário é vazio e a regra nega sempre.
 
 ---
 
 ### 2.4 HTTPS em Produção
 
-Sempre force HTTPS em ambientes de produção.
+O mais comum é terminar o TLS no proxy ou no balanceador. Nesse caso, faça a aplicação reconhecer a
+requisição original como HTTPS:
 
-#### Forçar HTTPS
+```properties
+server.forward-headers-strategy=native   # ou framework; só atrás de proxy que sobrescreva X-Forwarded-*
+```
+
+Sem proxy, configure TLS no próprio Spring Boot (`server.ssl.*`).
+
+**HSTS.** A cadeia do framework não desliga os cabeçalhos padrão do Spring Security, e o
+`Strict-Transport-Security` (1 ano, `includeSubDomains`) já sai nas respostas a requisições **seguras** —
+por isso o `forward-headers-strategy` importa atrás de proxy.
+
+**Redirecionar HTTP para HTTPS** ou ajustar o HSTS exige mexer na cadeia do framework, não criar outra.
+Estenda `BaseArchbaseSecurityConfiguration` implementando `CustomSecurityConfiguration` (exemplo completo em
+[Exemplos de Código](code-examples.md)) e acrescente no `configureAuthorizationRules`, que recebe o mesmo
+`HttpSecurity`:
 
 ```java
-@Configuration
-@Profile("prod")
-public class HttpsConfig {
-
-    @Bean
-    public SecurityFilterChain httpsFilterChain(HttpSecurity http) throws Exception {
-        http.requiresChannel(channel -> channel
-            .anyRequest().requiresSecure()  // Força HTTPS
-        );
-
-        return http.build();
-    }
+@Override
+protected void configureAuthorizationRules(HttpSecurity http) throws Exception {
+    http.redirectToHttps(Customizer.withDefaults())
+        .headers(headers -> headers
+            .httpStrictTransportSecurity(hsts -> hsts
+                .includeSubDomains(true)
+                .maxAgeInSeconds(31536000)));
+    http.authorizeHttpRequests(auth -> auth
+        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+        .anyRequest().authenticated());
 }
 ```
 
-#### Redirect HTTP → HTTPS
-
-```java
-@Configuration
-@Profile("prod")
-public class HttpToHttpsRedirect {
-
-    @Bean
-    public TomcatServletWebServerFactory servletContainer() {
-        TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory() {
-            @Override
-            protected void postProcessContext(Context context) {
-                SecurityConstraint securityConstraint = new SecurityConstraint();
-                securityConstraint.setUserConstraint("CONFIDENTIAL");
-
-                SecurityCollection collection = new SecurityCollection();
-                collection.addPattern("/*");
-                securityConstraint.addCollection(collection);
-
-                context.addConstraint(securityConstraint);
-            }
-        };
-
-        tomcat.addAdditionalTomcatConnectors(httpConnector());
-        return tomcat;
-    }
-
-    private Connector httpConnector() {
-        Connector connector = new Connector(TomcatServletWebServerFactory.DEFAULT_PROTOCOL);
-        connector.setScheme("http");
-        connector.setPort(8080);
-        connector.setSecure(false);
-        connector.setRedirectPort(8443);
-        return connector;
-    }
-}
-```
-
-#### Configuração HSTS (HTTP Strict Transport Security)
-
-```java
-http.headers(headers -> headers
-    .httpStrictTransportSecurity(hsts -> hsts
-        .includeSubDomains(true)
-        .maxAgeInSeconds(31536000)  // 1 ano
-    )
-);
-```
+`requiresChannel(...)` ainda existe, mas está deprecado no Spring Security 7; use `redirectToHttps`.
 
 ---
 
@@ -815,16 +599,17 @@ compatibilidade), um administrador de um tenant lê os eventos de todos — ligu
 ### Design de Permissões
 - Use nomenclatura clara (UPPER_SNAKE_CASE para recursos)
 - Mantenha granularidade equilibrada
-- Componha permissões em perfis e grupos
+- Componha permissões em um perfil por usuário e em grupos; use permissão direta (e `DENY`) para exceções
 - Estreite por empresa na permissão concedida, não na anotação
 
 ### Configuração de Segurança
 - Nunca hardcode secrets
 - Use variáveis de ambiente ou gerenciadores de secrets
 - Gere a chave JWT com `openssl rand -base64 48` (Base64 padrão, >= 32 bytes)
-- Configure CORS restritivo em produção
-- Force HTTPS em produção
-- Seja explícito sobre endpoints públicos
+- Configure CORS restritivo em produção pelas propriedades `archbase.security.cors.*`
+- Force HTTPS em produção (TLS no proxy + `server.forward-headers-strategy`)
+- Seja explícito sobre endpoints públicos: desligue os `public-paths.*` que não usa
+- Não declare uma segunda `SecurityFilterChain` nem um `CorsConfigurationSource` próprio
 
 ### Multi-Tenancy
 - Não escreva filtro de tenant: o tenant do token é a fonte de verdade

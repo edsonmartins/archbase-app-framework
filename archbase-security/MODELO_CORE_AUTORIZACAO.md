@@ -51,22 +51,7 @@ mostra.**
 
 ## Hierarquia de decisão: cinco portões, e só um concede
 
-```
-  subject                                                    requirement
-     │                                                            │
-     ▼                                                            ▼
-  ┌────────────────────────────────────────────────────────────────┐
-  │ 1  IDENTITY      conta ativa, principal resolvível              │ nega
-  ├────────────────────────────────────────────────────────────────┤
-  │ 2  SCOPE         tenant · company · project batem               │ nega
-  ├────────────────────────────────────────────────────────────────┤
-  │ 3  RESTRICTION   @RequireRole @RequireProfile @RequirePersona    │ nega
-  ├────────────────────────────────────────────────────────────────┤
-  │ 4  LEVEL         nível do sujeito ≥ mínimo da capacidade         │ nega
-  ├────────────────────────────────────────────────────────────────┤
-  │ 5  GRANT         catálogo: perfil ∪ grupos ∪ direto              │ CONCEDE
-  └────────────────────────────────────────────────────────────────┘
-```
+![Cinco portões: o modelo e a ordem real de execução](docs/img/cinco-portoes.svg)
 
 **A regra que organiza tudo: os portões 1 a 4 só sabem negar. Só o portão 5 concede.**
 

@@ -123,6 +123,24 @@ public class ClienteValidator extends AbstractArchbaseValidator<Cliente> {
 // uso: new ClienteValidator().validate(cliente).isValid()
 ```
 
+### Informe os pacotes da aplicação
+
+O `archbase-starter-core` declara `@EntityScan` e repositórios para os pacotes do framework, e com isso o Spring Boot
+deixa de procurar entidades e repositórios no pacote da aplicação sozinho. Sem a configuração abaixo, `Cliente` não
+vira entidade e `ClienteRepository` não vira bean (conferido numa aplicação com o `archbase-starter`):
+
+```yaml
+archbase:
+  app:
+    jpa:
+      entities: com.suaempresa.dominio          # equivale a @EntityScan
+      repositories: com.suaempresa.repositorio  # base CommonArchbaseJpaRepository
+```
+
+Também vale declarar `@EntityScan` e `@EnableJpaRepositories(repositoryBaseClass = CommonArchbaseJpaRepository.class)`
+na aplicação; nesse caso, inclua também os pacotes do framework que ela usa (por exemplo
+`br.com.archbase.security.persistence`).
+
 ### Crie um repositório
 
 ```java
@@ -197,7 +215,7 @@ Os principais:
 
 ## Arquitetura
 
-O framework segue **Hexagonal Architecture** (Ports & Adapters) com separação clara de responsabilidades:
+O framework dá suporte a **Hexagonal Architecture** (Ports & Adapters): as anotações `@PrimaryPort`, `@SecondaryPort`, `@PrimaryAdapter`, `@SecondaryAdapter` e `@Application` (`archbase-architecture`) marcam os papéis, e as regras de `archbase-architecture-rules` conferem as dependências. A figura mostra onde cada peça do framework se encaixa:
 
 ![Arquitetura Hexagonal](docs/hexagonal-architecture.svg)
 

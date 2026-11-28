@@ -1,30 +1,38 @@
-# Java Fluent Validator
+# archbase-validation
 
-Validating data is a common task that occurs throughout any application, especially the business logic layer. As for some quite complex scenarios, often the same or similar validations are scattered everywhere, thus it is hard to reuse code and break the [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) rule.
+Validador fluente para Java, derivado do [java-fluent-validator](https://github.com/mvallim/java-fluent-validator)
+com as classes no pacote `br.com.archbase.validation.fluentvalidator`. Serve para concentrar regras de validação
+reutilizáveis em vez de espalhá-las pela camada de negócio.
 
-_**Compatible JDK 8, 11, 15, 16 and 17**_
+```xml
+<dependency>
+    <groupId>br.com.archbase</groupId>
+    <artifactId>archbase-validation</artifactId>
+    <version>3.5.0</version>
+</dependency>
+```
 
-This library supports **`Kotlin`** aswell
+Compilado para Java 25, como o restante do framework. Funciona em Kotlin como qualquer biblioteca da JVM.
 
-## Sample
+## Exemplo
+
+`Boy` e `Gender` são classes da aplicação (não vêm no módulo).
 
 ### Java
 
 ```java
-import static predicate.br.com.archbase.validation.fluentvalidator.ComparablePredicate.equalTo;
-import static predicate.br.com.archbase.validation.fluentvalidator.LogicalPredicate.not;
-import static predicate.br.com.archbase.validation.fluentvalidator.ObjectPredicate.nullValue;
-import static predicate.br.com.archbase.validation.fluentvalidator.StringPredicate.stringContains;
-import static predicate.br.com.archbase.validation.fluentvalidator.StringPredicate.stringEmptyOrNull;
+import static br.com.archbase.validation.fluentvalidator.predicate.ComparablePredicate.equalTo;
+import static br.com.archbase.validation.fluentvalidator.predicate.LogicalPredicate.not;
+import static br.com.archbase.validation.fluentvalidator.predicate.ObjectPredicate.nullValue;
+import static br.com.archbase.validation.fluentvalidator.predicate.StringPredicate.stringContains;
+import static br.com.archbase.validation.fluentvalidator.predicate.StringPredicate.stringEmptyOrNull;
 
 import br.com.archbase.validation.fluentvalidator.AbstractArchbaseValidator;
-import model.br.com.archbase.validation.fluentvalidator.Boy;
-import model.br.com.archbase.validation.fluentvalidator.Gender;
 
 public class JavaValidatorBoy extends AbstractArchbaseValidator<Boy> {
 
     @Override
-    protected void rules() {
+    public void rules() {   // public: é o método da interface ArchbaseValidator
 
         ruleFor(Boy::getGender)
                 .must(equalTo(Gender.MALE))
@@ -43,44 +51,47 @@ public class JavaValidatorBoy extends AbstractArchbaseValidator<Boy> {
 }
 ```
 
+```java
+ArchbaseValidationResult resultado = new JavaValidatorBoy().validate(boy);
+```
+
 ### Kotlin
 
 ```kotlin
-import predicate.br.com.archbase.validation.fluentvalidator.ComparablePredicate.equalTo;
-import predicate.br.com.archbase.validation.fluentvalidator.LogicalPredicate.not;
-import predicate.br.com.archbase.validation.fluentvalidator.ObjectPredicate.nullValue;
-import predicate.br.com.archbase.validation.fluentvalidator.StringPredicate.stringContains;
-import predicate.br.com.archbase.validation.fluentvalidator.StringPredicate.stringEmptyOrNull;
+import br.com.archbase.validation.fluentvalidator.AbstractArchbaseValidator
+import br.com.archbase.validation.fluentvalidator.predicate.ComparablePredicate.equalTo
+import br.com.archbase.validation.fluentvalidator.predicate.LogicalPredicate.not
+import br.com.archbase.validation.fluentvalidator.predicate.ObjectPredicate.nullValue
+import br.com.archbase.validation.fluentvalidator.predicate.StringPredicate.stringContains
+import br.com.archbase.validation.fluentvalidator.predicate.StringPredicate.stringEmptyOrNull
 
-import model.br.com.archbase.validation.fluentvalidator.Boy
-import model.br.com.archbase.validation.fluentvalidator.Gender;
+class KotlinValidatorBoy : AbstractArchbaseValidator<Boy>() {
 
-import br.com.archbase.validation.fluentvalidator.AbstractArchbaseValidator;
+    override fun rules() {
 
-class KotlinValidatorBoy : AbstractValidator<Boy> {
-	
-  constructor() : super();
+        ruleFor(Boy::getGender)
+            .must(equalTo(Gender.MALE))
+            .`when`(not(nullValue()))
+            .withMessage("gender of boy must be MALE")
+            .withFieldName("gender")
+            .critical()
 
-  override fun rules() {
-
-    ruleFor(Boy::getGender)
-      .must(equalTo(Gender.MALE))
-      .`when`(not(nullValue()))
-        .withMessage("gender of boy must be MALE")
-        .withFieldName("gender")
-        .critical();
-
-    ruleFor(Boy::getName)
-      .must(stringContains("John"))
-      .`when`(not(stringEmptyOrNull()))
-        .withMessage("child name must contains key John")
-        .withFieldName("name");
-  }
+        ruleFor(Boy::getName)
+            .must(stringContains("John"))
+            .`when`(not(stringEmptyOrNull()))
+            .withMessage("child name must contains key John")
+            .withFieldName("name")
+    }
 
 }
 ```
 
-## Index
+## Guias
+
+Os guias abaixo vieram do projeto original e estão em inglês. Onde divergirem desta página, vale esta: o
+pacote é `br.com.archbase.validation.fluentvalidator`, a dependência é a `br.com.archbase:archbase-validation`
+acima e a classe base é `AbstractArchbaseValidator`.
+
 
 1. [Quick start](documentation/1-quick-start.md)
    - [Step by Step](documentation/2-step-by-step.md)

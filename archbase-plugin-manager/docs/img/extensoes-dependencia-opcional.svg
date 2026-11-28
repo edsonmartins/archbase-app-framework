@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="t d">
+  <title id="t">Extensões cruzadas entre plug-ins com dependência opcional</title>
+  <desc id="d">ContatosPlugin e CalendarioPlugin dependem opcionalmente um do outro. Cada um declara um ponto de extensão de formulário; as extensões cruzadas declaram @Extension(plugins = ...) com os dois plug-ins e só são carregadas se ambos estiverem disponíveis.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .k { font-size: 11px; font-style: italic; fill: #0284c7; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #1a1a1a; }
+    </style>
+    <marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="520" rx="14" fill="#ffffff"/>
+  <text x="400" y="32" text-anchor="middle" class="h">Dependência opcional entre plug-ins e @Extension(plugins = ...)</text>
+
+  <!-- plugin contatos -->
+  <rect x="24" y="56" width="360" height="400" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="40" y="80" class="b">plug-in contatos — ContatosPlugin</text>
+  <text x="40" y="97" class="s">Plugin-Dependencies: calendario-plugin?</text>
+
+  <rect x="44" y="114" width="320" height="50" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="60" y="134" class="k">«interface» ponto de extensão</text>
+  <text x="60" y="153" class="b">ContatosFormExtension</text>
+
+  <rect x="44" y="246" width="320" height="190" rx="10" fill="#ffffff" stroke="#7dd3fc" stroke-dasharray="5 3"/>
+  <text x="60" y="268" class="b">lib/ — JAR separado</text>
+  <text x="60" y="285" class="s">pacote ...plugins.contatos.addons</text>
+  <rect x="60" y="300" width="288" height="66" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="74" y="318" class="m">@Extension(plugins = {ContatosPlugin.ID,</text>
+  <text x="74" y="333" class="m">    CalendarioPlugin.ID})</text>
+  <text x="74" y="354" class="b">CalendarContatosFormExtension</text>
+  <text x="60" y="390" class="s">Mostra no formulário de contato as</text>
+  <text x="60" y="406" class="s">entradas de calendário do contato.</text>
+
+  <!-- plugin calendario -->
+  <rect x="416" y="56" width="360" height="400" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="432" y="80" class="b">plug-in calendário — CalendarioPlugin</text>
+  <text x="432" y="97" class="s">Plugin-Dependencies: contatos-plugin?</text>
+
+  <rect x="436" y="114" width="320" height="50" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="452" y="134" class="k">«interface» ponto de extensão</text>
+  <text x="452" y="153" class="b">CalendarioFormExtension</text>
+
+  <rect x="436" y="300" width="320" height="66" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="450" y="318" class="m">@Extension(plugins = {ContatosPlugin.ID,</text>
+  <text x="450" y="333" class="m">    CalendarioPlugin.ID})</text>
+  <text x="450" y="354" class="b">ContatosCalendarioFormExtension</text>
+  <text x="436" y="390" class="s">Mostra no formulário do calendário os</text>
+  <text x="436" y="406" class="s">contatos ligados à entrada.</text>
+
+  <!-- implements -->
+  <line x1="204" y1="300" x2="204" y2="166" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#g)"/>
+  <text x="212" y="230" class="s">implements</text>
+  <line x1="596" y1="300" x2="596" y2="166" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#g)"/>
+  <text x="604" y="230" class="s">implements</text>
+
+  <!-- optional deps -->
+  <line x1="386" y1="200" x2="414" y2="200" stroke="#f59e0b" stroke-width="1.6" marker-start="url(#o)" marker-end="url(#o)"/>
+  <text x="400" y="190" text-anchor="middle" class="s">opcional</text>
+
+  <text x="400" y="484" text-anchor="middle" class="s">Cada plug-in sobe sozinho. A extensão cruzada só é carregada quando os dois plug-ins listados em plugins</text>
+  <text x="400" y="502" text-anchor="middle" class="s">estão disponíveis; o framework lê a anotação com ASM, sem carregar a classe.</text>
+</svg>

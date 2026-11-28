@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+  <title id="t">Cinco portões de autorização</title>
+  <desc id="d">À esquerda, o modelo: IDENTITY, SCOPE, RESTRICTION e LEVEL só negam; GRANT é o único que concede. À direita, a ordem real de DefaultArchbaseAccessEvaluator.decide com os códigos de motivo.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .n { font-size: 11px; font-weight: 700; fill: #dc2626; }
+      .g { font-size: 11px; font-weight: 700; fill: #0284c7; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #1a1a1a; }
+      .mr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #dc2626; }
+      .mg { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #0284c7; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="620" rx="14" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" class="h">Cinco portões: os quatro primeiros só negam, só o GRANT concede</text>
+  <text x="30" y="64" class="h2">O modelo (a numeração nomeia, não ordena)</text>
+
+  <rect x="30" y="80" width="340" height="58" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="46" y="104" class="b">1  IDENTITY</text>
+  <text x="46" y="123" class="s">principal resolvível</text>
+  <text x="356" y="104" text-anchor="end" class="n">nega</text>
+  <line x1="200" y1="138" x2="200" y2="152" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="30" y="154" width="340" height="58" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="46" y="178" class="b">2  SCOPE</text>
+  <text x="46" y="197" class="s">empresa e projeto batem</text>
+  <text x="356" y="178" text-anchor="end" class="n">nega</text>
+  <line x1="200" y1="212" x2="200" y2="226" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="30" y="228" width="340" height="58" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="46" y="252" class="b">3  RESTRICTION</text>
+  <text x="46" y="271" class="s">@RequireRole @RequireProfile @RequirePersona</text>
+  <text x="356" y="252" text-anchor="end" class="n">nega</text>
+  <line x1="200" y1="286" x2="200" y2="300" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="30" y="302" width="340" height="58" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="46" y="326" class="b">4  LEVEL</text>
+  <text x="46" y="345" class="s">nível do sujeito ≥ mínimo da capacidade</text>
+  <text x="356" y="326" text-anchor="end" class="n">nega</text>
+  <line x1="200" y1="360" x2="200" y2="374" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="30" y="376" width="340" height="58" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="46" y="400" class="b">5  GRANT</text>
+  <text x="46" y="419" class="s">catálogo: perfil + grupos + direto</text>
+  <text x="356" y="400" text-anchor="end" class="g">CONCEDE</text>
+  <text x="30" y="470" class="s">Cada portão devolve um motivo (AccessDecision com a</text>
+  <text x="30" y="486" class="s">cadeia de GateOutcome), não um booleano: o mesmo objeto</text>
+  <text x="30" y="502" class="s">vai para o log, o corpo do 403 e o diagnóstico.</text>
+  <text x="30" y="530" class="s">O tenant não é portão: é o @TenantId da permissão.</text>
+  <text x="30" y="546" class="s">O IDENTITY não confere conta ativa: quem barra conta</text>
+  <text x="30" y="562" class="s">desativada é o filtro de autenticação.</text>
+  <line x1="400" y1="56" x2="400" y2="590" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="420" y="64" class="h2">Ordem real em DefaultArchbaseAccessEvaluator.decide</text>
+
+  <rect x="420" y="78" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="98" class="b">1. IDENTITY</text>
+  <text x="434" y="116" class="s">principal é UserEntity resolvível</text>
+  <text x="864" y="98" text-anchor="end" class="mr">PRINCIPAL_NOT_SUPPORTED…</text>
+  <line x1="648" y1="132" x2="648" y2="142" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="142" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="162" class="b">2. RESTRICTION</text>
+  <text x="434" y="180" class="s">trancas declaradas no método ou na classe</text>
+  <text x="864" y="162" text-anchor="end" class="mr">PROFILE_NOT_MATCHED…</text>
+  <line x1="648" y1="196" x2="648" y2="206" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="206" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="226" class="b">3. Administrador ativo</text>
+  <text x="434" y="244" class="s">antes de conceder, procura DENY que o alcance</text>
+  <text x="864" y="226" text-anchor="end" class="mr">EXPLICIT_DENY</text>
+  <text x="864" y="244" text-anchor="end" class="mg">GRANTED_ADMINISTRATOR</text>
+  <line x1="648" y1="260" x2="648" y2="270" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="270" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="290" class="b">4. Requisito sem capacidade</text>
+  <text x="434" y="308" class="s">só trancas: passar nelas concede</text>
+  <text x="864" y="290" text-anchor="end" class="mr">EMPTY_REQUIREMENT</text>
+  <text x="864" y="308" text-anchor="end" class="mg">GRANTED_RESTRICTIONS_ONLY</text>
+  <line x1="648" y1="324" x2="648" y2="334" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="334" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="354" class="b">5. Catálogo</text>
+  <text x="434" y="372" class="s">permissões do usuário, grupos e perfil</text>
+  <text x="864" y="354" text-anchor="end" class="mr">NO_GRANT · EXPLICIT_DENY</text>
+  <line x1="648" y1="388" x2="648" y2="398" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="398" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="418" class="b">6. SCOPE</text>
+  <text x="434" y="436" class="s">alguma concessão alcança empresa e projeto?</text>
+  <text x="864" y="418" text-anchor="end" class="mr">OUT_OF_SCOPE</text>
+  <line x1="648" y1="452" x2="648" y2="462" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="462" width="456" height="54" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="434" y="482" class="b">7. LEVEL</text>
+  <text x="434" y="500" class="s">só com archbase.security.access-level.enabled=true</text>
+  <text x="864" y="482" text-anchor="end" class="mr">LEVEL_TOO_LOW</text>
+  <line x1="648" y1="516" x2="648" y2="526" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <rect x="420" y="526" width="456" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="434" y="546" class="b">8. GRANT</text>
+  <text x="434" y="564" class="s">concessão válida, com a origem registrada</text>
+  <text x="864" y="546" text-anchor="end" class="mg">GRANTED</text>
+  <text x="420" y="606" class="s">Vermelho: motivo de negação. Azul: motivo de concessão (encerra a decisão).</text>
+</svg>

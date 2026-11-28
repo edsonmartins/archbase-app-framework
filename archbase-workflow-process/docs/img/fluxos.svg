@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="t d">
+  <title id="t">Os quatro fluxos do archbase-workflow-process</title>
+  <desc id="d">SequentialFlow executa em ordem e para no primeiro FAILED; ParallelFlow executa no ExecutorService e falha se algum falhar; ConditionalFlow executa o primeiro trabalho e escolhe then ou otherwise pelo predicado; RepeatFlow executa e repete enquanto o predicado for verdadeiro.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #1a1a1a; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="470" rx="14" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" class="h">Todo fluxo é um Work: os quatro se combinam livremente</text>
+
+  <!-- Sequential -->
+  <rect x="20" y="50" width="420" height="190" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="36" y="72" class="h2">SequentialFlow</text>
+  <text x="36" y="89" class="s">execute(w1).then(w2).then(w3)</text>
+  <rect x="40" y="110" width="90" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="85" y="134" text-anchor="middle" class="b">w1</text>
+  <rect x="175" y="110" width="90" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="220" y="134" text-anchor="middle" class="b">w2</text>
+  <rect x="310" y="110" width="90" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="355" y="134" text-anchor="middle" class="b">w3</text>
+  <line x1="130" y1="130" x2="172" y2="130" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="265" y1="130" x2="307" y2="130" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M220,150 V180 H262" fill="none" stroke="#dc2626" stroke-width="1.3" marker-end="url(#r)"/>
+  <text x="268" y="184" class="s" style="fill:#dc2626">FAILED: para aqui</text>
+  <text x="36" y="214" class="s">Devolve o relatório do último trabalho executado.</text>
+  <text x="36" y="230" class="s">Um FAILED interrompe: os seguintes não rodam.</text>
+
+  <!-- Parallel -->
+  <rect x="460" y="50" width="420" height="190" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="476" y="72" class="h2">ParallelFlow</text>
+  <text x="476" y="89" class="s">execute(w1, w2, w3).with(executorService)</text>
+  <rect x="480" y="122" width="80" height="40" rx="8" fill="#ffffff" stroke="#38bdf8"/><text x="520" y="146" text-anchor="middle" class="b">início</text>
+  <rect x="620" y="100" width="80" height="30" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="660" y="120" text-anchor="middle" class="b">w1</text>
+  <rect x="620" y="137" width="80" height="30" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="660" y="157" text-anchor="middle" class="b">w2</text>
+  <rect x="620" y="174" width="80" height="30" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="660" y="194" text-anchor="middle" class="b">w3</text>
+  <line x1="560" y1="136" x2="617" y2="115" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="560" y1="142" x2="617" y2="152" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="560" y1="148" x2="617" y2="189" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <rect x="750" y="122" width="110" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="805" y="139" text-anchor="middle" class="m">ParallelFlow-</text><text x="805" y="153" text-anchor="middle" class="m">Report</text>
+  <line x1="700" y1="115" x2="747" y2="136" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="700" y1="152" x2="747" y2="143" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="700" y1="189" x2="747" y2="150" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="476" y="226" class="s">COMPLETED só se todos completarem; um FAILED basta para falhar.</text>
+
+  <!-- Conditional -->
+  <rect x="20" y="256" width="420" height="190" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="36" y="278" class="h2">ConditionalFlow</text>
+  <text x="36" y="295" class="s">execute(w1).when(predicado).then(w2).otherwise(w3)</text>
+  <rect x="40" y="338" width="80" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="80" y="362" text-anchor="middle" class="b">w1</text>
+  <polygon points="200,330 250,358 200,386 150,358" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="200" y="362" text-anchor="middle" class="s">predicado</text>
+  <rect x="310" y="312" width="90" height="34" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="355" y="334" text-anchor="middle" class="b">w2</text>
+  <rect x="310" y="372" width="90" height="34" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="355" y="394" text-anchor="middle" class="b">w3</text>
+  <line x1="120" y1="358" x2="148" y2="358" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M232,348 L307,330" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M232,368 L307,388" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="262" y="326" class="s">true</text>
+  <text x="262" y="402" class="s">false</text>
+  <text x="36" y="432" class="s">otherwise é opcional: sem ele, devolve o relatório de w1.</text>
+
+  <!-- Repeat -->
+  <rect x="460" y="256" width="420" height="190" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="476" y="278" class="h2">RepeatFlow</text>
+  <text x="476" y="295" class="s">repeat(w).until(predicado)  ou  repeat(w).times(n)</text>
+  <rect x="500" y="338" width="90" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/><text x="545" y="362" text-anchor="middle" class="b">w</text>
+  <polygon points="690,330 740,358 690,386 640,358" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="690" y="362" text-anchor="middle" class="s">predicado</text>
+  <line x1="590" y1="358" x2="638" y2="358" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M690,330 V316 H545 V335" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="618" y="310" text-anchor="middle" class="s">true: repete</text>
+  <line x1="740" y1="358" x2="800" y2="358" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="806" y="362" class="s">false: sai</text>
+  <text x="476" y="414" class="s">do { w } while (predicado): roda ao menos uma vez e</text>
+  <text x="476" y="430" class="s">repete ENQUANTO o predicado for true. times(n) roda n vezes.</text>
+</svg>
