@@ -14,11 +14,7 @@ Uma linha de `SEGURANCA_PERMISSAO` liga **quem** (`ID_SEGURANCA`: usuário, grup
 **uma capacidade** (`ID_ACAO`, que pertence a um recurso), opcionalmente estreitada a uma empresa e a
 um projeto, com efeito `GRANT` ou `DENY`.
 
-```
-ResourceEntity (SEGURANCA_RECURSO)
-   └── ActionEntity (SEGURANCA_ACAO) ──── ActionDependencyEntity (SEGURANCA_ACAO_DEPENDENCIA)
-          └── PermissionEntity (SEGURANCA_PERMISSAO) ── SecurityEntity (usuário | grupo | perfil)
-```
+![Relacionamentos entre as entidades de segurança (permissão à direita)](../img/entidades-relacionamentos.svg)
 
 O tenant de cada linha é o `TENANT_ID` herdado (`@TenantId`): isolamento do Hibernate, não um
 estreitamento da permissão.

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="t d">
+  <title id="t">Extensão que herda de uma classe abstrata</title>
+  <desc id="d">ExtensionPoint, estendida por BaseExtensionPoint e MainMenuExtensionPoint; MainMenuAdapter implementa MainMenuExtensionPoint; Plugin1MainMenuExtension estende MainMenuAdapter e declara points = MainMenuExtensionPoint.class.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .k { font-size: 11px; font-style: italic; fill: #0284c7; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #1a1a1a; }
+    </style>
+    <marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="520" rx="14" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" class="h">Ponto de extensão indireto: declare points na @Extension</text>
+
+  <!-- camadas -->
+  <text x="30" y="80" class="s">framework</text>
+  <text x="30" y="176" class="s">aplicação</text>
+  <text x="30" y="436" class="s">plug-in</text>
+
+  <rect x="130" y="56" width="300" height="50" rx="8" fill="#e0f2fe" stroke="#0EA5E9"/>
+  <text x="146" y="76" class="k">«interface»</text>
+  <text x="146" y="95" class="b">ExtensionPoint</text>
+
+  <rect x="130" y="146" width="300" height="50" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="146" y="166" class="k">«interface»</text>
+  <text x="146" y="185" class="b">BaseExtensionPoint</text>
+
+  <rect x="130" y="236" width="300" height="50" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="146" y="256" class="k">«interface»</text>
+  <text x="146" y="275" class="b">MainMenuExtensionPoint</text>
+
+  <rect x="130" y="326" width="300" height="50" rx="8" fill="#f0f9ff" stroke="#38bdf8"/>
+  <text x="146" y="346" class="k">«abstract»</text>
+  <text x="146" y="365" class="b">MainMenuAdapter</text>
+
+  <rect x="130" y="416" width="300" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="146" y="436" class="m">@Extension(points = {</text>
+  <text x="146" y="451" class="m">    MainMenuExtensionPoint.class})</text>
+  <text x="146" y="470" class="b">Plugin1MainMenuExtension</text>
+
+  <line x1="280" y1="146" x2="280" y2="108" stroke="#0284c7" stroke-width="1.4" marker-end="url(#g)"/>
+  <text x="290" y="131" class="s">extends</text>
+  <line x1="280" y1="236" x2="280" y2="198" stroke="#0284c7" stroke-width="1.4" marker-end="url(#g)"/>
+  <text x="290" y="221" class="s">extends</text>
+  <line x1="280" y1="326" x2="280" y2="288" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#g)"/>
+  <text x="290" y="311" class="s">implements</text>
+  <line x1="280" y1="416" x2="280" y2="378" stroke="#0284c7" stroke-width="1.4" marker-end="url(#g)"/>
+  <text x="290" y="401" class="s">extends</text>
+
+  <rect x="470" y="236" width="260" height="140" rx="10" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="486" y="260" class="b">Por que declarar points</text>
+  <text x="486" y="282" class="s">A extensão não implementa</text>
+  <text x="486" y="298" class="s">ExtensionPoint diretamente.</text>
+  <text x="486" y="320" class="s">Sem points, o processador de</text>
+  <text x="486" y="336" class="s">anotações pode não achar o ponto</text>
+  <text x="486" y="352" class="s">certo ao gerar extensions.idx.</text>
+  <line x1="470" y1="306" x2="432" y2="440" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3"/>
+</svg>

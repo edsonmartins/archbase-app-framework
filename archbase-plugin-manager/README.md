@@ -4,6 +4,20 @@ Um plugin é uma maneira de terceiros estenderem a funcionalidade de um aplicati
 
 Você pode marcar qualquer interface ou classe abstrata como um ponto de extensão (com interface de marcador `ExtensionPoint`) e especificar que uma classe é uma extensão com anotação `@Extension`.
 
+Dependência Maven:
+
+```xml
+<dependency>
+    <groupId>br.com.archbase</groupId>
+    <artifactId>archbase-plugin-manager</artifactId>
+    <version>3.5.0</version>
+</dependency>
+```
+
+O módulo é derivado do [PF4J](https://pf4j.org/), com as classes renomeadas para o prefixo `Archbase`.
+Não tem auto-configuração nem propriedades Spring: é configurado por código e por propriedades de
+sistema (`-D`).
+
 #### Componentes
 
 -   **ArchbasePlugin** é a classe base para todos os tipos de plug-ins. Cada plugin é carregado em um carregador de classes separado para evitar conflitos.
@@ -49,7 +63,9 @@ Na pasta de plug-ins você pode colocar um plug-in como pasta ou arquivo (zip). 
 
 O gerenciador de plug-ins pesquisa metadados de plug-ins usando um **PluginDescriptorFinder** .
 
-**DefaultArchbasePluginDescriptorFinder** é um “link” para **ManifestPluginDescriptorFinder** que pesquisa descritores de plug-ins no arquivo MANIFEST.MF.
+O `DefaultArchbasePluginManager` usa um `CompoundPluginDescriptorFinder` que tenta, nesta ordem, o
+**PropertiesPluginDescriptorFinder** (arquivo `plugin.properties`) e o **ManifestPluginDescriptorFinder**
+(arquivo `META-INF/MANIFEST.MF`).
 
 Neste caso, o `classes/META-INF/MANIFEST.MF`arquivo se parece com:
 
@@ -84,19 +100,19 @@ public interface Saudacao extends ExtensionPoint {
 
 Outro componente interno importante é **ExtensionFinder,** que descreve como o gerenciador de plug-ins descobre extensões para os pontos de extensão.
 
-**DefaultExtensionFinder** procura extensões usando a anotação de **extensão** .
+**DefaultArchbaseExtensionFinder** procura extensões anotadas com `@Extension`.
 
-DefaultExtensionFinder procura extensões em todos os arquivos de índice de extensões `META-INF/extensions.idx`. O framerwork usa Java Annotation Processing para processar em tempo de compilação todas as classes anotadas com @Extension e para produzir o arquivo de índice de extensões.
+Por padrão ele só contém o `LegacyExtensionFinder`, que lê os arquivos de índice de extensões `META-INF/extensions.idx`. O framework usa Java Annotation Processing para processar em tempo de compilação todas as classes anotadas com @Extension e para produzir o arquivo de índice de extensões.
 
 ```java
-public class BemVindoPlugin extends Plugin {
+public class BemVindoPlugin extends ArchbasePlugin {
 
     public BemVindoPlugin(PluginWrapper wrapper) {
         super(wrapper);
     }
 
     @Extension
-    public static class Saudacao implements Greeting {
+    public static class BemVindo implements Saudacao {
 
         public String getSaudacao() {
             return "Bem vindo";
@@ -128,15 +144,15 @@ O resultado é:
 
 ```
 
-Você pode injetar seu componente personalizado (por exemplo, PluginDescriptorFinder, ExtensionFinder, PluginClasspath,…) em DefaultArchbasePluginManager apenas substituir `create...`métodos (padrão de método de fábrica).
+Você pode injetar seu componente personalizado (por exemplo, PluginDescriptorFinder, ExtensionFinder, ArchbasePluginLoader,…) em DefaultArchbasePluginManager apenas substituir `create...`métodos (padrão de método de fábrica).
 
 Exemplo:
 
-```
+```java
+@Override
 protected PluginDescriptorFinder createPluginDescriptorFinder() {
     return new PropertiesPluginDescriptorFinder();
 }
-
 ```
 
 e no repositório do plug-in, você deve ter um arquivo plugin.properties com o conteúdo abaixo:
@@ -150,16 +166,15 @@ plugin.version=1.0.0
 
 ```
 
-Você pode controlar o método `createExtensionFactory` de substituição de criação de instância de extensão em DefaultArchbaseExtensionFinder. Além disso, você pode controlar o `createPluginFactory`método de substituição de criação de instância do plug-in em DefaultArchbaseExtensionFinder.
+A criação das instâncias de extensão é controlada sobrescrevendo `createExtensionFactory`, e a das instâncias de plug-in, sobrescrevendo `createPluginFactory` — ambos métodos de `DefaultArchbasePluginManager`.
 
 
-**NOTA:** Se seu aplicativo não encontrou extensões, certifique-se de que você tenha um arquivo com o nome `extensions.idx` gerado pelo framework no jar do plugin. É mais provável que sejam alguns problemas com o mecanismo de processamento de anotações do Java. Uma solução possível para resolver seu problema é adicionar uma configuração à sua compilação de maven. O `maven-compiler-plugin`pode ser configurado para fazer isso da seguinte maneira:
+**NOTA:** Se seu aplicativo não encontrou extensões, certifique-se de que você tenha um arquivo com o nome `extensions.idx` gerado pelo framework no jar do plugin. O `ExtensionAnnotationProcessor` é registrado em `META-INF/services/javax.annotation.processing.Processor` do próprio jar e roda sozinho quando `archbase-plugin-manager` está no classpath de compilação. Se o projeto usa `annotationProcessorPaths` (ou `annotationProcessors`), só os processadores listados rodam, e o do framework precisa ser declarado:
 
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
-    <version>2.5.1</version>
     <configuration>
         <annotationProcessors>
             <annotationProcessor>br.com.archbase.plugin.manager.processor.ExtensionAnnotationProcessor</annotationProcessor>
@@ -183,31 +198,39 @@ Por padrão, este carregador de classes é um Último ClassLoader Pai - ele carr
 Por padrão (pai por último), `PluginClassLoader`usa a estratégia abaixo quando uma solicitação de classe de carga é recebida por meio do `loadClass(String className)`método:
 
 -   se a classe for uma classe do sistema ( `className`começa com `java.`), delegue ao carregador do sistema;
--   se a classe fizer parte do mecanismo de plug-in ( `className`começa com `br.com.archbase.plugin`), use o carregador de classe pai ( `ApplicationClassLoader`em geral);
--   tente carregar usando a instância atual do PluginClassLoader;
--   se o PluginClassLoader atual não pode carregar a classe, tente delegar para `PluginClassLoader`s das dependências do plugin
--   delegar carga de classe ao carregador de classe pai
+-   se a classe começa com `br.com.archbase.` (qualquer classe do framework, exceto as de `br.com.archbase.plugin.demo`), tente primeiro o carregador de classe pai ( `ApplicationClassLoader`em geral); se ele não achar, siga adiante. **Consequência:** uma classe do próprio plug-in num pacote `br.com.archbase.*` é procurada antes na aplicação;
+-   se a classe já foi carregada por este carregador, devolva-a;
+-   percorra as fontes da `ClassLoadingStrategy`, por padrão `PDA`: o próprio plug-in (P), os `PluginClassLoader`s das dependências do plug-in (D) e, por fim, o carregador pai, isto é, a aplicação (A);
+-   se nenhuma fonte achar, lance `ClassNotFoundException`.
 
-Use o `parentFirst`parâmetro de `PluginClassLoader`para alterar a estratégia de carregamento.  
-Por exemplo, se eu quiser usar uma estratégia Parent First em meu aplicativo, tudo que preciso para conseguir isso é:
+![Ordem de busca de PluginClassLoader.loadClass](docs/img/plugin-classloader-ordem.svg)
+
+A estratégia é escolhida no construtor de `PluginClassLoader` — por `ClassLoadingStrategy` (`PDA`, `APD`, `ADP`, `PAD`, `DAP`, `DPA`) ou pelo atalho `boolean parentFirst` (`true` = `APD`).  
+O `PluginClassLoader` é criado por `BaseArchbasePluginLoader.createPluginClassLoader` (base do `DefaultArchbasePluginLoader`), não pelo gerenciador. Para usar Parent First, troque o loader:
 
 ```java
 new DefaultArchbasePluginManager() {
-    
+
     @Override
-    protected PluginClassLoader createPluginClassLoader(Path pluginPath, PluginDescriptor pluginDescriptor) {
-        return new PluginClassLoader(pluginManager, pluginDescriptor, getClass().getClassLoader(), true);
+    protected ArchbasePluginLoader createPluginLoader() {
+        return new DefaultArchbasePluginLoader(this) {
+            @Override
+            protected PluginClassLoader createPluginClassLoader(Path pluginPath, PluginDescriptor pluginDescriptor) {
+                return new PluginClassLoader(archbasePluginManager, pluginDescriptor,
+                        getClass().getClassLoader(), ClassLoadingStrategy.APD);
+            }
+        };
     }
 
 };
-
 ```
+
+Assim o gerenciador passa a carregar só plug-ins zip/diretório; para manter também os `.jar`, devolva um `CompoundArchbasePluginLoader` com o `JarArchbasePluginLoader` (ver *Plugin Manager personalizado*).
 
 Se você quiser saber qual plugin carregou uma classe específica, você pode usar:
 
-```
-pluginManager.whichPlugin(MinhaClasse.class);
-
+```java
+PluginWrapper plugin = pluginManager.whichPlugin(MinhaClasse.class);
 ```
 
 O framework usa por padrão um carregador de classes separado para cada plugin, mas isso não significa que você não pode usar o mesmo carregador de classes (provavelmente o carregador de classes do aplicativo) para todos os plug-ins. Se seu aplicativo requer este caso de uso, o que você deve fazer é retornar o mesmo carregador de classes de `ArchbasePluginLoader.loadPlugin`:
@@ -223,7 +246,7 @@ public interface ArchbasePluginLoader {
 
 ```
 
-Se você usar, `DefaultArchbasePluginManager`pode escolher substituir `DefaultArchbasePluginManager.createPluginLoader`e / ou `DefaultArchbasePluginManager.createClassLoader`.
+Com `DefaultArchbasePluginManager`, o ponto de troca é `createPluginLoader()`; dentro de um `BaseArchbasePluginLoader`, é `createPluginClassLoader(...)`.
 
 
 
@@ -276,7 +299,7 @@ plugins
 Recomendamos que você use `.jar`porque é o mais simples e é um formato padrão em Java.
 
 Todos os plug-ins são carregados por `ArchbasePluginManager`do diretório `plugins`.  
-Você pode especificar outro local usando a `archbase.pluginsDir` do sistema ( `-Darchbase.pluginsDir=plugins`) ou programaticamente ao criar `DefaultArchbasePluginManager`.
+Você pode especificar outro local usando a propriedade de sistema `archbase.pluginsDir` ( `-Darchbase.pluginsDir=plugins`; aceita vários diretórios separados por vírgula) ou programaticamente, passando os `Path`s ao construtor de `DefaultArchbasePluginManager`.
 
 
 ## Plugins
@@ -513,6 +536,7 @@ Os principais estados do plugin são:
 -   `RESOLVED`
 -   `STARTED`
 -   `STOPPED`
+-   `FAILED` (o `start()` do plug-in lançou exceção)
 
 O `DefaultArchbasePluginManager`contém a seguinte lógica:
 
@@ -529,7 +553,7 @@ As diferenças entre um `DISABLED`plugin e um `STARTED`plugin são:
 
 À medida que os integradores do framework desenvolvem suas APIs de extensão, será necessário especificar uma versão mínima do sistema para carregar plug-ins. Carregar e iniciar um plugin mais novo em um sistema mais antigo pode resultar em falhas de tempo de execução devido a alterações de assinatura de método ou outras diferenças de classe.
 
-Por este motivo foi adicionado um atributo de manifesto (in `PluginDescriptor`) para especificar uma versão 'necessária' que é uma versão mínima do sistema no formato xyz, ou uma ***Expressão SemVer***. `DefaultArchbasePluginManager` contém também um método para especificar a versão do sistema do gerenciador de plug-ins e a lógica para desabilitar plug-ins no carregamento se a versão do sistema for muito antiga (se você quiser controle total, substitua `isPluginValid()`). Isso funciona para ambos `loadPlugins()`e `loadPlugin()`.
+Por este motivo existe o atributo `Plugin-Requires` (em `PluginDescriptor`) para especificar uma versão 'necessária' que é uma versão mínima do sistema no formato x.y.z, ou uma ***Expressão SemVer***. Uma versão exata `x.y.z` é lida como `>=x.y.z` (a menos que `isExactVersionAllowed()` devolva `true`). A versão do sistema é definida com `setSystemVersion(...)`; enquanto ela for `0.0.0` (o padrão), **nenhum** plug-in é recusado por versão. Plug-in incompatível é desabilitado no carregamento (se você quiser controle total, substitua `isPluginValid()`). Isso funciona para ambos `loadPlugins()`e `loadPlugin()`.
 
 **PluginStateListener** define a interface para um objeto que escuta as mudanças de estado do plugin. Você pode usar `addPluginStateListener()`e `removePluginStateListener()`do PluginManager se quiser adicionar ou remover um ouvinte de estado do plug-in.
 
@@ -545,13 +569,13 @@ Depois de desenvolver um plug-in, a próxima etapa é implementá-lo em seu apli
 
 Para criar um gerenciador de plugins personalizado, você deve escolher uma das opções abaixo:
 
--   implementar interface `PluginManager` (crie um gerenciador de plugins do zero);
--   modificar alguns aspectos / comportamentos de implementações integradas ( `DefaultArchbasePluginManager`);
--   estender a classe `AbstractPluginManager`.
+-   implementar a interface `ArchbasePluginManager` (crie um gerenciador de plugins do zero);
+-   modificar alguns aspectos / comportamentos de implementações integradas ( `DefaultArchbasePluginManager`, `JarArchbasePluginManager`, `ZipArchbasePluginManager`);
+-   estender a classe `AbstractArchbasePluginManager`.
 
 No caso mais comum, um plugin é um fat jar, um jar que contém classes de todas as bibliotecas das quais depende o seu projeto e, claro, as classes do projeto atual.
 
-`AbstractArchbasePluginManager`adiciona um pouco de cola que o ajuda a criar rapidamente um gerenciador de plugins. Tudo que você precisa fazer é implementar alguns métodos de fábrica. PF4J usa em muitos lugares o padrão de método de fábrica para implementar o conceito de injeção de dependência (DI) em um modo manual. Veja abaixo os métodos abstratos para `AbstractArchbasePluginManager`:
+`AbstractArchbasePluginManager`adiciona um pouco de cola que o ajuda a criar rapidamente um gerenciador de plugins. Tudo que você precisa fazer é implementar alguns métodos de fábrica. O framework usa em muitos lugares o padrão de método de fábrica para implementar o conceito de injeção de dependência (DI) em um modo manual. Veja abaixo os métodos abstratos para `AbstractArchbasePluginManager`:
 
 ```java
 public abstract class AbstractArchbasePluginManager implements ArchbasePluginManager {
@@ -563,6 +587,7 @@ public abstract class AbstractArchbasePluginManager implements ArchbasePluginMan
     protected abstract ExtensionFinder createExtensionFinder();
     protected abstract PluginStatusProvider createPluginStatusProvider();
     protected abstract ArchbasePluginLoader createPluginLoader();
+    protected abstract VersionManager createVersionManager();
 
     // outros métodos não abstratos
 
@@ -575,47 +600,51 @@ Na maioria das vezes basta estender `DefaultArchbasePluginManager`e fornecer seu
 É possível coexistir vários tipos de plug-ins (jar, zip, diretório) no mesmo `ArchbasePluginManager`. Por exemplo, `DefaultArchbasePluginManager`funciona imediatamente com plug-ins jar, zip e diretório. A ideia é que `DefaultArchbasePluginManager`use uma versão composta para:
 
 -   `PluginDescriptorFinder`( `CompoundPluginDescriptorFinder`)
--   `ArchbasePluginLoader`( `CompoundPluginLoader`)
+-   `ArchbasePluginLoader`( `CompoundArchbasePluginLoader`)
 -   `PluginRepository`( `CompoundPluginRepository`)
 
+Trecho de `DefaultArchbasePluginManager` (cada componente vale só no modo indicado pelo predicado):
+
 ```java
-public class DefaultPluginManager extends AbstractArchbasePluginManager {
-   
+public class DefaultArchbasePluginManager extends AbstractArchbasePluginManager {
+
     // outros métodos
-    
+
     @Override
     protected PluginDescriptorFinder createPluginDescriptorFinder() {
         return new CompoundPluginDescriptorFinder()
-            .add(new PropertiesPluginDescriptorFinder())
-            .add(new ManifestPluginDescriptorFinder());
+                .add(new PropertiesPluginDescriptorFinder())
+                .add(new ManifestPluginDescriptorFinder());
     }
-    
+
     @Override
     protected PluginRepository createPluginRepository() {
         return new CompoundPluginRepository()
-            .add(new DefaultArchbasePluginRepository(getPluginsRoot(), isDevelopment()))
-            .add(new JarPluginRepository(getPluginsRoot()));
+                .add(new DevelopmentPluginRepository(getPluginsRoots()), this::isDevelopment)
+                .add(new JarPluginRepository(getPluginsRoots()), this::isNotDevelopment)
+                .add(new DefaultArchbasePluginRepository(getPluginsRoots()), this::isNotDevelopment);
     }
-    
+
     @Override
-    protected PluginLoader createPluginLoader() {
-        return new CompoundPluginLoader()
-            .add(new DefaultArchbasePluginLoader(this, pluginClasspath))
-            .add(new JarPluginLoader(this));
+    protected ArchbasePluginLoader createPluginLoader() {
+        return new CompoundArchbasePluginLoader()
+                .add(new DevelopmentArchbasePluginLoader(this), this::isDevelopment)
+                .add(new JarArchbasePluginLoader(this), this::isNotDevelopment)
+                .add(new DefaultArchbasePluginLoader(this), this::isNotDevelopment);
     }
 
 }
 ```
 
-Se você usar apenas jars como plug-ins (sem arquivos zip, sem diretórios), e os metadados do plug-in estiverem disponíveis no `MANIFEST.MF`arquivo, você deve usar um gerenciador de plug-ins personalizado, algo como:
+Se você usar apenas jars como plug-ins (sem arquivos zip, sem diretórios), e os metadados do plug-in estiverem disponíveis no `MANIFEST.MF`arquivo, você pode usar o `JarArchbasePluginManager` pronto ou um gerenciador personalizado, algo como:
 
 ```java
-PluginManager pluginManager = new DefaultArchbasePluginManager() {
+ArchbasePluginManager pluginManager = new DefaultArchbasePluginManager() {
 
     @Override
-    protected PluginLoader createPluginLoader() {
+    protected ArchbasePluginLoader createPluginLoader() {
         // carrega apenas plug-ins jar
-        return new JarPluginLoader(this);
+        return new JarArchbasePluginLoader(this);
     }
 
     @Override
@@ -639,13 +668,13 @@ A principal vantagem do modo de tempo de execução DEVELOPMENT para um desenvol
 
 Vamos descrever como o modo runtime DEVELOPMENT funciona.
 
-Primeiro, você pode alterar o modo de tempo de execução usando a propriedade de sistema “archbase.mode” ou substituindo `DefaultArchbasePluginManager.getRuntimeMode()`.
+Primeiro, você pode alterar o modo de tempo de execução usando a propriedade de sistema `archbase.plugin.mode` ou substituindo `getRuntimeMode()`.
 
-Por exemplo, eu executo o demo  no eclipse no modo DEVELOPMENT adicionando apenas `"-Darchbase.mode=development"`ao iniciador demo.
+Por exemplo, para rodar no modo DEVELOPMENT, adicione `-Darchbase.plugin.mode=development` à linha de comando da JVM.
 
 Você pode recuperar o modo de tempo de execução atual usando `ArchbasePluginManager.getRuntimeMode()`ou em sua implementação de plug-in com `getWrapper().getRuntimeMode()`.
 
-O DefaultArchbasePluginManager determina automaticamente o modo de tempo de execução correto e para o modo DEVELOPMENT substitui alguns componentes (pluginsDirectory é **”../plugins”** , **PropertiesPluginDescriptorFinder** como PluginDescriptorFinder, **DevelopmentPluginClasspath** como PluginClassPath).
+O DefaultArchbasePluginManager determina o modo pela propriedade acima (padrão `deployment`) e, no modo DEVELOPMENT, troca alguns componentes: o diretório de plug-ins passa a ser **`../plugins`** (se `archbase.pluginsDir` não for informado), o repositório é o `DevelopmentPluginRepository`, o loader é o `DevelopmentArchbasePluginLoader` (com **DevelopmentPluginClasspath**: `target/classes` e `target/lib` do Maven) e um `LoggingPluginStateListener` é registrado. O localizador de descritores continua o composto (properties e manifesto).
 
 Outra vantagem do modo de tempo de execução DEVELOPMENT é que você pode executar algumas linhas de código apenas neste modo (por exemplo, mais mensagens de depuração).
 
@@ -670,7 +699,7 @@ Desejo ir apenas com uma extensão (relação **1: 1** entre ponto de extensão 
 1) desinstale o Plugin1 ou Plugin2 (remova a pasta pluginX.zip e o pluginX da pasta de plug-ins)  
 2) desative o Plugin1 ou Plugin2
 
-Para a opção dois, você deve criar um arquivo simples **enabled.txt** ou **disabled.txt** na pasta de plug-ins.
+Para a opção dois, você deve criar um arquivo simples **enabled.txt** ou **disabled.txt** na pasta de plug-ins (a primeira raiz de plug-ins) ou no diretório indicado pela propriedade de sistema `archbase.pluginsConfigDir`.
 
 O conteúdo de **enabled.txt** é semelhante a:
 
@@ -694,7 +723,7 @@ bemvindo-plugin
 ```
 Todas as linhas de comentário (linha que começam com # caractere) são ignoradas.
 
-Se um arquivo com enabled.txt existir, disabled.txt será ignorado. Consulte enabled.txt e disabled.txt da pasta demo.
+Os dois arquivos valem ao mesmo tempo (`DefaultArchbasePluginStatusProvider.isPluginDisabled`): um plug-in listado em `disabled.txt` fica desabilitado mesmo que esteja em `enabled.txt`; e, se `enabled.txt` tiver ao menos um id, todo plug-in que não estiver nele também fica desabilitado.
 
 ## Extensões
 
@@ -827,7 +856,7 @@ public class SecondMainMenuExtension implements MainMenuExtensionPoint {
 
 Em aplicativos do mundo real, é bastante comum criar classes abstratas para interfaces. Vamos supor a seguinte hierarquia de classes:
 
-![enter image description here](https://imgur.com/download/5agQqNd/Diagrama+1)
+![Hierarquia: ExtensionPoint, BaseExtensionPoint, MainMenuExtensionPoint, MainMenuAdapter e Plugin1MainMenuExtension](docs/img/extensao-hierarquia-adapter.svg)
 
 
 Nesse caso, a classe de extensão ( `Plugin1MainMenuExtension`) **não** é **derivada diretamente** da interface `br.com.archbase.plugin.manager.ExtensionPoint`. Em vez disso, o aplicativo estende essa interface com sua própria interface`BaseExtensionPoint` para adicionar alguns métodos adicionais. Além disso, o aplicativo fornece uma classe abstrata `MainMenuAdapter` , que é finalmente estendida pelo `Plugin1MainMenuExtension`.
@@ -853,7 +882,7 @@ Caso contrário, o framework pode não ser capaz de detectar automaticamente os 
 
 Os plug-ins podem ter uma dependência **opcional** uns dos outros . Isso pode levar a uma situação em que uma determinada extensão depende de um plugin, que não está disponível em tempo de execução do aplicativo. Vamos supor a seguinte hierarquia de classes:
 
-![enter image description here](https://imgur.com/download/8d799cm/Diagrama2)
+![Plug-ins de contatos e calendário com extensões cruzadas e dependência opcional](docs/img/extensoes-dependencia-opcional.svg)
 
 Este cenário descreve um aplicativo que fornece um plug-in para gerenciamento de contatos ( `ContactosPlugin`) e outro plug-in para gerenciamento de calendário ( `CalendarPlugin`). Ambos os plug-ins fornecem um formulário que permite ao usuário editar contatos / entradas de calendário. Esses formulários podem ser estendidos com pontos de extensão:
 
@@ -904,7 +933,7 @@ public class ContatosCalendarioFormExtension implements CalendarioFormExtension 
 
 Nesse caso, o gerenciador de plug-ins só carregará essas extensões se todos os plug-ins necessários estiverem disponíveis / habilitados no tempo de execução.
 
-**Observe:** Este recurso só é necessário se você usar plug-ins com *dependência* **opcional** uns dos outros. Nesse caso, você deve adicionar a [`asm`biblioteca](https://asm.ow2.io/) ao classpath de seu aplicativo.
+**Observe:** Este recurso só é necessário se você usar plug-ins com *dependência* **opcional** uns dos outros. A leitura de `@Extension(plugins = ...)` sem carregar a classe usa a biblioteca [ASM](https://asm.ow2.io/), que já vem como dependência de `archbase-plugin-manager`.
 
 
 ## Instanciação de extensão
@@ -918,32 +947,31 @@ new DefaultArchbasePluginManager() {
     
     @Override
     protected ExtensionFactory createExtensionFactory() {
-        return MinhaExtensionFactory();
+        return new MinhaExtensionFactory();
     }
 
 };
 ```
 
-`DefaultArchbaseExtensionFactory`usa o [método Class # newInstance ()](https://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#newInstance()) para criar a instância de extensão.
+`DefaultArchbaseExtensionFactory`usa `Class#newInstance()` (construtor sem argumentos) para criar a instância de extensão.
 
-Uma instância de extensão é criada sob demanda, quando `plugin.getExtensions(MinhaExtensionPoint.class)`é chamada. Por padrão, se você ligar `plugin.getExtensions(MinhaExtensionPoint.class)`duas vezes:
+Uma instância de extensão é criada sob demanda, quando `pluginManager.getExtensions(MinhaExtensionPoint.class)`é chamada. Por padrão, se você chamar duas vezes:
 
 ```java
-plugin.getExtensions(MinhaExtensionPoint.class);
-plugin.getExtensions(MinhaExtensionPoint.class);
-
+pluginManager.getExtensions(MinhaExtensionPoint.class);
+pluginManager.getExtensions(MinhaExtensionPoint.class);
 ```
 
 então, para cada chamada, uma nova instância da extensão é criada.
 
-Se você deseja retornar a mesma instância de extensão (singleton), você precisa usar ***SingletonExtensionFactory***
+Se você deseja retornar a mesma instância de extensão (singleton), use `SingletonArchbaseExtensionFactory` (sem argumentos, todas as extensões viram singleton; com nomes de classe, só aquelas)
 
 ```java
 new DefaultArchbasePluginManager() {
     
     @Override
     protected ExtensionFactory createExtensionFactory() {
-        return SingletonExtensionFactory();
+        return new SingletonArchbaseExtensionFactory();
     }
 
 };
@@ -1012,13 +1040,13 @@ Você pode conectar sua implementação `ExtensionStorage` personalizada `Extens
 
 Por exemplo, se eu quiser usar `ServiceProviderExtensionStorage`, o valor da chave `archbase.storageClassName` deve ser `br.com.archbase.plugin.manager.processor.ServiceProviderExtensionStorage`
 
-**NOTA:**  `ServiceLoaderExtensionFinder` a classe que pesquisa extensões armazenadas na `META-INF/services`pasta não é adicionada / habilitada por padrão. Para fazer isso, substitua `createExtensionFinder`de `DefaultPluginManager`:
+**NOTA:**  `ServiceProviderExtensionFinder`, a classe que pesquisa extensões armazenadas na pasta `META-INF/services`, não é adicionada / habilitada por padrão. Para fazer isso, substitua `createExtensionFinder` de `DefaultArchbasePluginManager`:
 
 ```java
 final ArchbasePluginManager pluginManager = new DefaultArchbasePluginManager() {
 
     protected ExtensionFinder createExtensionFinder() {
-        DefaultExtensionFinder extensionFinder = (DefaultExtensionFinder) super.createExtensionFinder();
+        DefaultArchbaseExtensionFinder extensionFinder = (DefaultArchbaseExtensionFinder) super.createExtensionFinder();
         extensionFinder.addServiceProviderExtensionFinder();
 
         return extensionFinder;
@@ -1049,15 +1077,13 @@ List<Saudacao> saudacoes = pluginManager.getExtensions(Saudacao.class);
 
 ```java
 // cria o gerenciador de plugins
-final AsyncArchbasePluginManager pluginManager = new DefaultAsyncArchbasePluginManager();
+final AsyncPluginManager pluginManager = new DefaultAsyncArchbasePluginManager();
 
-// carregue os plugins
-CompletionStage<Void> stage = pluginManager.loadPluginsAsync();
-stage.thenRun(() -> System.out.println("Plugins carregados")); // optional
-
-// iniciar (ativo / resolvido) os plug-ins
-stage.thenCompose(v -> pluginManager.startPluginsAsync());
-stage.thenRun(() -> System.out.println("Plugins iniciados")); // optional
+// carrega e, em seguida, inicia (ativos / resolvidos) os plug-ins
+CompletionStage<Void> stage = pluginManager.loadPluginsAsync()
+        .thenRun(() -> System.out.println("Plugins carregados")) // opcional
+        .thenCompose(v -> pluginManager.startPluginsAsync())
+        .thenRun(() -> System.out.println("Plugins iniciados")); // opcional
 
 // bloquear e esperar que o futuro seja concluído (não é a melhor abordagem em aplicativos reais)
 stage.toCompletableFuture().get();
@@ -1065,6 +1091,26 @@ stage.toCompletableFuture().get();
 // recupera as extensões para o ponto de extensão de saudação
 List<Saudacao> saudacoes = pluginManager.getExtensions(Saudacao.class);
 ```
+
+## Integração com Spring
+
+`SpringArchbasePluginManager` (pacote `br.com.archbase.plugin.manager.spring`) é um `DefaultArchbasePluginManager`
+que cria as extensões com `SpringExtensionFactory` (injeção de dependências do contexto) e, no `@PostConstruct`,
+carrega e inicia os plug-ins e registra cada extensão como bean singleton (nome do bean = nome da classe), a menos que
+já exista um bean do mesmo tipo. Não há auto-configuração: declare o bean.
+
+```java
+@Configuration
+public class PluginConfig {
+
+    @Bean
+    public SpringArchbasePluginManager pluginManager() {
+        return new SpringArchbasePluginManager(Paths.get("plugins"));
+    }
+}
+```
+
+Um plug-in que precise do próprio contexto Spring pode estender `SpringPlugin`.
 
 ## Solução de problemas
 

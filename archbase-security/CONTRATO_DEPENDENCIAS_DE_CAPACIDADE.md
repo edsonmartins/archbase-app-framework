@@ -32,10 +32,7 @@ mecanismo só resolve as duas, e é isso que este contrato define.
 
 Uma **aresta dirigida entre capacidades**:
 
-```
-  origem                                    alvo
-  (recurso:ação)   ──── requires ────▶   (recurso:ação)
-```
+![Aresta requires da capacidade de origem para a capacidade alvo](docs/img/dependencia-capacidade.svg)
 
 Origem e alvo são sempre capacidades — nunca recursos. Uma aresta declara: *sem o alvo, a origem
 não serve para nada na prática.*

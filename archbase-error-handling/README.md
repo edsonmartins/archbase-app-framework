@@ -152,8 +152,8 @@ public class ConflitoHandler extends AbstractArchbaseApiExceptionHandler {
 }
 ```
 
-Para trocar o fallback, declare outro `FallbackApiExceptionHandler` com `@Primary`; sem isso, há dois candidatos e o
-contexto não sobe.
+Para trocar o fallback, declare um bean `FallbackApiExceptionHandler`: o `defaultHandler` do framework é
+`@ConditionalOnMissingBean(FallbackApiExceptionHandler.class)` e deixa de ser criado. `@Primary` não é mais necessário.
 
 ## Limitações
 

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-labelledby="t d">
+  <title id="t">Composição das permissões de um usuário</title>
+  <desc id="d">O usuário tem no máximo um perfil e participa de vários grupos. Permissões podem ser concedidas ao perfil, aos grupos ou ao usuário diretamente; o efetivo é a união das três origens, e uma negação explícita vence.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #1a1a1a; }
+      .mr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #dc2626; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="480" rx="14" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" class="h">Efetivo = perfil + grupos + direto, e DENY vence</text>
+
+  <!-- user -->
+  <rect x="24" y="170" width="170" height="96" rx="10" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="40" y="194" class="b">UserEntity</text>
+  <text x="40" y="214" class="s">profile: no máximo um</text>
+  <text x="40" y="230" class="s">groups: vários, por</text>
+  <text x="40" y="246" class="s">UserGroupEntity</text>
+
+  <!-- sources -->
+  <rect x="250" y="56" width="330" height="104" rx="10" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="266" y="78" class="b">Perfil "Gerente de Vendas" (ProfileEntity)</text>
+  <text x="266" y="100" class="m">GRANT SALES_ORDER:APPROVE</text>
+  <text x="266" y="117" class="m">GRANT SALES_REPORT:EXPORT</text>
+  <text x="266" y="144" class="s">Grupo não tem perfil: o perfil é do usuário.</text>
+
+  <rect x="250" y="176" width="330" height="128" rx="10" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="266" y="198" class="b">Grupos (GroupEntity)</text>
+  <text x="266" y="218" class="s">"Equipe de Vendas"</text>
+  <text x="282" y="236" class="m">GRANT CUSTOMER:VIEW · CUSTOMER:DELETE</text>
+  <text x="282" y="252" class="m">GRANT SALES_ORDER:CREATE</text>
+  <text x="266" y="274" class="s">"Financeiro"</text>
+  <text x="282" y="292" class="m">GRANT INVOICE:VIEW</text>
+
+  <rect x="250" y="320" width="330" height="86" rx="10" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="266" y="342" class="b">Direto no usuário</text>
+  <text x="266" y="364" class="m">GRANT INVOICE:EXPORT (COMPANY_ID = 01)</text>
+  <text x="266" y="382" class="mr">DENY  CUSTOMER:DELETE</text>
+
+  <path d="M194,200 C220,200 222,108 247,108" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="194" y1="218" x2="247" y2="240" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M194,240 C220,240 222,362 247,362" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <!-- effective -->
+  <rect x="640" y="96" width="256" height="270" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="656" y="120" class="b">Efetivo (portão GRANT)</text>
+  <text x="656" y="146" class="m">SALES_ORDER:APPROVE</text>
+  <text x="656" y="164" class="m">SALES_ORDER:CREATE</text>
+  <text x="656" y="182" class="m">SALES_REPORT:EXPORT</text>
+  <text x="656" y="200" class="m">CUSTOMER:VIEW</text>
+  <text x="656" y="218" class="m">INVOICE:VIEW</text>
+  <text x="656" y="236" class="m">INVOICE:EXPORT só na empresa 01</text>
+  <text x="656" y="262" class="mr">CUSTOMER:DELETE negado:</text>
+  <text x="656" y="278" class="s">o DENY vence o GRANT do grupo,</text>
+  <text x="656" y="294" class="s">em qualquer origem.</text>
+  <text x="656" y="322" class="s">Escopo da linha (COMPANY_ID,</text>
+  <text x="656" y="338" class="s">PROJECT_ID) nulo = vale em todas.</text>
+  <line x1="582" y1="230" x2="637" y2="230" stroke="#0284c7" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <text x="24" y="440" class="s">Cada linha de SEGURANCA_PERMISSAO liga ID_SEGURANCA (usuário, grupo ou perfil) a ID_ACAO, com EFFECT GRANT ou DENY.</text>
+  <text x="24" y="458" class="s">Concessão pelo admin: POST /api/v1/resource/permissions com securityId, actionId, type (USER, GROUP ou PROFILE) e effect.</text>
+</svg>

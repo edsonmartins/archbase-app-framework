@@ -799,12 +799,10 @@ de filtros. O que **não** vale mais: `archbase.security.whitelist`, `archbase.s
 > **Referência completa:** [ARQUITETURA.md](ARQUITETURA.md). Esta seção é o resumo prático.
 
 As anotações **não decidem** — elas declaram o que o endpoint exige. Quem decide é um avaliador
-único, o `ArchbaseAccessEvaluator`, que roda cinco portões na mesma ordem, sempre:
+único, o `ArchbaseAccessEvaluator`, que avalia cinco portões. A numeração nomeia os portões; a ordem
+em que `DefaultArchbaseAccessEvaluator.decide` os executa é outra (à direita na figura):
 
-```
-1 IDENTITY   → 2 SCOPE → 3 RESTRICTION → 4 LEVEL → 5 GRANT
-  nega          nega       nega            nega      CONCEDE
-```
+![Cinco portões: o modelo e a ordem real de execução](docs/img/cinco-portoes.svg)
 
 **A regra que organiza tudo: os portões 1 a 4 só sabem negar. Só o portão 5 concede.**
 

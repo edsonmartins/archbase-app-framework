@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">Fluxo do exemplo</title>
+  <desc id="d">flow4, um SequentialFlow, executa flow1 (RepeatFlow que imprime Vasco três vezes) e depois flow3 (ConditionalFlow): flow3 executa flow2 (ParallelFlow que imprime Olá e Mundo) e, se COMPLETED, imprime ok; senão, não.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .h2 { font-size: 12px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="330" rx="14" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" class="h">flow4 = SequentialFlow(flow1, flow3)</text>
+
+  <rect x="16" y="46" width="868" height="268" rx="12" fill="#f8fafc" stroke="#7dd3fc" stroke-dasharray="6 4"/>
+  <text x="30" y="66" class="h2">flow4 · SequentialFlow</text>
+
+  <!-- flow1 -->
+  <rect x="34" y="104" width="200" height="150" rx="10" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="48" y="124" class="h2">flow1 · RepeatFlow</text>
+  <text x="48" y="140" class="s">times(3)</text>
+  <rect x="64" y="166" width="140" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="134" y="185" text-anchor="middle" class="b">work1</text>
+  <text x="134" y="199" text-anchor="middle" class="s">imprime "Vasco"</text>
+  <path d="M204,176 C228,176 228,226 134,226 C80,226 64,216 64,206" fill="none" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="134" y="244" text-anchor="middle" class="s">3 vezes</text>
+
+  <line x1="234" y1="179" x2="262" y2="179" stroke="#0284c7" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- flow3 -->
+  <rect x="266" y="78" width="604" height="220" rx="10" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="280" y="98" class="h2">flow3 · ConditionalFlow</text>
+
+  <rect x="284" y="114" width="240" height="160" rx="10" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="298" y="134" class="h2">flow2 · ParallelFlow</text>
+  <text x="298" y="150" class="s">ExecutorService com 2 threads</text>
+  <rect x="304" y="166" width="200" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="404" y="185" text-anchor="middle" class="b">work2</text>
+  <text x="404" y="199" text-anchor="middle" class="s">imprime "Olá"</text>
+  <rect x="304" y="216" width="200" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="404" y="235" text-anchor="middle" class="b">work3</text>
+  <text x="404" y="249" text-anchor="middle" class="s">imprime "Mundo"</text>
+
+  <polygon points="620,160 680,194 620,228 560,194" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="620" y="191" text-anchor="middle" class="s">COMPLETED?</text>
+  <text x="620" y="205" text-anchor="middle" class="s">(flow2)</text>
+  <line x1="524" y1="194" x2="557" y2="194" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <rect x="730" y="118" width="120" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="790" y="137" text-anchor="middle" class="b">work4</text>
+  <text x="790" y="151" text-anchor="middle" class="s">imprime "ok"</text>
+  <rect x="730" y="232" width="120" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="790" y="251" text-anchor="middle" class="b">work5</text>
+  <text x="790" y="265" text-anchor="middle" class="s">imprime "não"</text>
+  <path d="M652,178 L727,140" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M652,210 L727,250" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="694" y="150" class="s">sim</text>
+  <text x="694" y="244" class="s">não</text>
+</svg>

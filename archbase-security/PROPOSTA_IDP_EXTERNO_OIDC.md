@@ -1,7 +1,15 @@
 # Proposta: IdP externo (OIDC) no archbase-security
 
-> **Estado:** proposta, nada implementado. Base: análise do código em 2026-11-20 — archbase-security
-> (`main` @ 6551982) e ArchGuard (`c7165c42`).
+> **Estado:** implementado no módulo `archbase-security-oidc` (fases 1 a 4; ver seção 9). Este
+> documento registra o desenho e as decisões; a referência vigente de uso e de propriedades é o
+> [`archbase-security-oidc/README.md`](../archbase-security-oidc/README.md). Base da análise original:
+> código em 2026-11-20 — archbase-security (`main` @ 6551982) e ArchGuard (`c7165c42`). As referências
+> `arquivo:linha` da seção 2 são daquela análise.
+>
+> **Nomes que mudaram na implementação:** `ClaimMapper` → `ClaimReader`; `ExternalIdentity` →
+> `OidcIdentity`; `IdentityLinker` → `OidcIdentityLinker` (tabela via `ExternalIdentityStore`);
+> `RoleSync` → `OidcRoleSynchronizer`; `CurrentUser` → `ArchbaseCurrentUser`; `ArchbaseCredentialPolicy` →
+> `ArchbaseLocalCredentialPolicy` (implementada no módulo por `OidcLocalCredentialPolicy`).
 
 ## 1. Objetivo
 
@@ -64,35 +72,21 @@ O SPI que o Control Plane usa já é o encaixe certo, mas tem limites para mais 
 
 ## 3. Arquitetura proposta
 
-```
-Authorization: Bearer <jwt>
-        │
-ArchbaseJwtAuthenticationFilter
-        │  findExternal(token)
-        ├── ControlPlaneBearerAuthenticator      (alg=EdDSA, já existe)
-        ├── OidcBearerAuthenticator  ◄── NOVO     (iss ∈ provedores configurados)
-        │       │ 1. lê iss SEM verificar (payload base64url canônico, tamanho limitado)
-        │       │ 2. escolhe o provedor → JwtDecoder (Nimbus) daquele provedor
-        │       │ 3. valida assinatura, iss, aud, exp/nbf, alg permitido, claims exigidas
-        │       │ 4. ClaimMapper → ExternalIdentity {provider, subject, email, tenant, roles…}
-        │       │ 5. IdentityLinker → UserEntity (vínculo / JIT)
-        │       │ 6. RoleSync (opcional) → grupos locais
-        │       └ OidcAuthentication(principal = UserEntity)
-        └── (fluxo local HS256, se a política permitir)
-```
+![Fluxo do bearer de IdP externo no filtro de autenticação, com os códigos de erro de cada passo](docs/img/oidc-fluxo-bearer.svg)
+
+A figura mostra o fluxo como foi implementado (`OidcBearerAuthenticator`, `ArchbaseJwtAuthenticationFilter`).
 
 ### Empacotamento e ativação (P1, P2)
 
-```
-archbase-security            (core)  ← só mudanças compatíveis, listadas abaixo
-archbase-security-oidc       (NOVO)  ← depende do core + spring-security-oauth2-jose
-  └ META-INF/spring/…AutoConfiguration.imports → ArchbaseOidcAutoConfiguration
-```
+- `archbase-security` (core): só mudanças compatíveis, listadas abaixo.
+- `archbase-security-oidc` (novo): depende do core e de `spring-security-oauth2-jose`; registra
+  `ArchbaseOidcAutoConfiguration` em `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
 
 - O dev ativa adicionando `br.com.archbase:archbase-security-oidc`. Não existe
   `archbase.security.oidc.enabled`: a dependência **é** a decisão.
-- `ArchbaseOidcAutoConfiguration` é `@ConditionalOnBean` do filtro de segurança do Archbase e
-  `@ConditionalOnExpression` de haver ao menos um provedor em `archbase.security.oidc.providers`.
+- `ArchbaseOidcAutoConfiguration` é `@Conditional(OidcProvidersConfiguredCondition.class)`: só carrega
+  com ao menos um provedor em `archbase.security.oidc.providers`. Sem provedor, a classe aninhada `Inert`
+  só registra o WARN de módulo inerte.
 - **Tabela de vínculo fora do JPA do core.** A `SEGURANCA_IDENTIDADE_EXTERNA` é gravada por JDBC
   próprio do módulo e criada só por ele (mesmo padrão do `UserLinkStore` do Control Plane), seguindo
   `archbase.security.schema.mode` (`apply` cria, `report` só avisa, `off` não toca). **Não** entra na

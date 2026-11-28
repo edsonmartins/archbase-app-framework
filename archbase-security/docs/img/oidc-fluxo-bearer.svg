@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 800" role="img" aria-labelledby="t d">
+  <title id="t">Bearer de IdP externo no ArchbaseJwtAuthenticationFilter</title>
+  <desc id="d">O filtro pergunta aos ExternalBearerAuthenticator, em ordem, quem reconhece o token. O OidcBearerAuthenticator escolhe o provedor pelo iss, valida, confere revogação e introspecção, monta a OidcIdentity; o filtro aplica a regra de tenant; o autenticador vincula o UserEntity, sincroniza grupos e devolve OidcAuthentication. Cada passo tem sua resposta de erro.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #1a1a1a; }
+      .e { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #dc2626; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="800" rx="14" fill="#ffffff"/>
+  <text x="460" y="30" text-anchor="middle" class="h">Token de IdP externo: do cabeçalho ao principal UserEntity</text>
+
+  <rect x="30" y="50" width="600" height="44" rx="8" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="46" y="70" class="b">Bearer &lt;jwt&gt; → ArchbaseJwtAuthenticationFilter.findExternal(token)</text>
+  <text x="46" y="86" class="s">pergunta supports(token) a cada autenticador externo, pela @Order; o primeiro decide</text>
+
+  <rect x="660" y="50" width="230" height="96" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="674" y="70" class="b">Ordem dos autenticadores</text>
+  <text x="674" y="88" class="m">100 ControlPlaneBearer…</text>
+  <text x="674" y="104" class="m">200 OidcBearerAuthenticator</text>
+  <text x="674" y="124" class="s">Nenhum aceitou: segue o fluxo</text>
+  <text x="674" y="139" class="s">local (JWT HS256, token de API).</text>
+  <line x1="630" y1="72" x2="657" y2="80" stroke="#0284c7" stroke-width="1.2" marker-end="url(#a)"/>
+
+  <rect x="30" y="114" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="133" class="b">supports</text>
+  <text x="46" y="149" class="m">UnverifiedJwt.issuer(token) → OidcProviderRegistry.match</text>
+  <text x="46" y="164" class="s">lê o iss sem verificar; casa issuer exato ou issuer-pattern</text>
+  <line x1="330" y1="172" x2="330" y2="176" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="176" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="195" class="b">1. check: assinatura e claims</text>
+  <text x="46" y="211" class="m">registry.decoder(provider).decode(token)</text>
+  <text x="46" y="226" class="s">Nimbus: assinatura, alg permitido, iss, aud, exp/nbf, required-claims</text>
+  <line x1="630" y1="205" x2="657" y2="205" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="202" class="e">401 INVALID_TOKEN</text>
+  <text x="662" y="217" class="e">TOKEN_EXPIRED</text>
+  <line x1="330" y1="234" x2="330" y2="238" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="238" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="257" class="b">2. Logout feito nesta aplicação</text>
+  <text x="46" y="273" class="m">RevokedTokenStore.isRevoked(token)</text>
+  <line x1="630" y1="267" x2="657" y2="267" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="271" class="e">401 TOKEN_REVOKED</text>
+  <line x1="330" y1="296" x2="330" y2="300" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="300" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="319" class="b">3. Logout avisado pelo IdP</text>
+  <text x="46" y="335" class="m">ExternalLogoutStore.isLoggedOut(sub, sid, iat)</text>
+  <text x="46" y="350" class="s">só com logout.backchannel.enabled</text>
+  <line x1="630" y1="329" x2="657" y2="329" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="333" class="e">401 TOKEN_REVOKED</text>
+  <line x1="330" y1="358" x2="330" y2="362" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="362" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="381" class="b">4. Introspecção</text>
+  <text x="46" y="397" class="m">OidcIntrospector.check(...)</text>
+  <text x="46" y="412" class="s">só com introspection.enabled; IdP fora do ar + on-error=deny = 503</text>
+  <line x1="630" y1="391" x2="657" y2="391" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="388" class="e">401 TOKEN_REVOKED</text>
+  <text x="662" y="403" class="e">503 IDP_UNAVAILABLE</text>
+  <line x1="330" y1="420" x2="330" y2="424" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="424" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="443" class="b">5. Identidade</text>
+  <text x="46" y="459" class="m">ClaimReader → OidcIdentity</text>
+  <text x="46" y="474" class="s">subject, e-mail, nome e tenant (issuer-pattern, fixed ou claim)</text>
+  <line x1="630" y1="453" x2="657" y2="453" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="450" class="e">401 INVALID_TOKEN</text>
+  <text x="662" y="465" class="e">403 TENANT_REQUIRED</text>
+  <line x1="330" y1="482" x2="330" y2="486" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="486" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="505" class="b">6. Regra de tenant (no filtro)</text>
+  <text x="46" y="521" class="m">tenant do token vence; sem tenant no token, vale o X-TENANT-ID</text>
+  <text x="46" y="536" class="s">X-TENANT-ID diferente do tenant do token é recusado</text>
+  <line x1="630" y1="515" x2="657" y2="515" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="512" class="e">403 TENANT_MISMATCH</text>
+  <text x="662" y="527" class="e">TENANT_REQUIRED</text>
+  <line x1="330" y1="544" x2="330" y2="548" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="548" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="567" class="b">7. authenticate: vínculo</text>
+  <text x="46" y="583" class="m">OidcIdentityLinker.resolve(identity, tenant)</text>
+  <text x="46" y="598" class="s">(provedor, tenant, sub) → UserEntity; JIT se users.provisioning=jit</text>
+  <line x1="630" y1="577" x2="657" y2="577" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="581" class="e">403 USER_NOT_LINKED</text>
+  <line x1="330" y1="606" x2="330" y2="610" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="610" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="629" class="b">8. Grupos</text>
+  <text x="46" y="645" class="m">OidcRoleSynchronizer.sync(user, identity)</text>
+  <text x="46" y="660" class="s">role-mapping.sync = off | add | mirror</text>
+  <line x1="330" y1="668" x2="330" y2="672" stroke="#0284c7" stroke-width="1.2"/>
+  <rect x="30" y="672" width="600" height="58" rx="8" fill="#f8fafc" stroke="#38bdf8"/>
+  <text x="46" y="691" class="b">9. Conta</text>
+  <text x="46" y="707" class="m">UserEntity inativa ou bloqueada?</text>
+  <line x1="630" y1="701" x2="657" y2="701" stroke="#dc2626" stroke-width="1.2" marker-end="url(#r)"/>
+  <text x="662" y="705" class="e">403 USER_DISABLED</text>
+  <line x1="330" y1="730" x2="330" y2="734" stroke="#0284c7" stroke-width="1.2"/>
+  <line x1="330" y1="730" x2="330" y2="740" stroke="#0284c7" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="30" y="742" width="600" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="46" y="762" class="b">OidcAuthentication (principal = UserEntity, claims e id do provedor)</text>
+  <text x="46" y="778" class="s">Daí em diante, os cinco portões decidem pelo banco local: o token prova quem é, não o que pode.</text>
+  <text x="660" y="754" class="s">Erros do IdP: o detalhe vai para o log;</text>
+  <text x="660" y="770" class="s">o cliente recebe só o código.</text>
+</svg>

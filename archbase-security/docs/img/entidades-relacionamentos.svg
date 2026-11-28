@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" role="img" aria-labelledby="t d">
+  <title id="t">Relacionamentos das entidades de segurança</title>
+  <desc id="d">SecurityEntity e as subclasses UserEntity, GroupEntity e ProfileEntity dividem a tabela SEGURANCA. Tokens, horário de acesso e vínculo usuário-grupo apontam para UserEntity; PermissionEntity liga SecurityEntity a ActionEntity, que pertence a ResourceEntity; ActionDependencyEntity liga duas ações.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #333; }
+      .h { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .b { font-size: 12px; font-weight: 600; fill: #1a1a1a; }
+      .s { font-size: 11px; fill: #555; }
+      .k { font-size: 10.5px; font-style: italic; fill: #0284c7; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #333; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/></marker>
+    <marker id="g" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="0" y="0" width="980" height="620" rx="14" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" class="h">Entidades de segurança: quem aponta para quem (seta = chave estrangeira)</text>
+
+  <!-- SEGURANCA -->
+  <rect x="300" y="52" width="380" height="266" rx="12" fill="#f0f9ff" stroke="#0EA5E9"/>
+  <text x="314" y="72" class="b">SEGURANCA</text>
+  <text x="392" y="72" class="s">SINGLE_TABLE, discriminador TP_SEGURANCA</text>
+  <rect x="400" y="86" width="180" height="40" rx="8" fill="#ffffff" stroke="#0284c7"/>
+  <text x="490" y="104" text-anchor="middle" class="b">SecurityEntity</text>
+  <text x="490" y="119" text-anchor="middle" class="k">abstrata · ID_SEGURANCA</text>
+
+  <rect x="312" y="168" width="112" height="40" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="368" y="186" text-anchor="middle" class="b">UserEntity</text>
+  <text x="368" y="201" text-anchor="middle" class="m">USUARIO</text>
+  <rect x="434" y="168" width="112" height="40" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="490" y="186" text-anchor="middle" class="b">GroupEntity</text>
+  <text x="490" y="201" text-anchor="middle" class="m">SEGURANCA_GRUPO</text>
+  <rect x="556" y="168" width="112" height="40" rx="8" fill="#ffffff" stroke="#38bdf8"/>
+  <text x="612" y="186" text-anchor="middle" class="b">ProfileEntity</text>
+  <text x="612" y="201" text-anchor="middle" class="m">SEGURANCA_PERFIL</text>
+  <line x1="368" y1="168" x2="460" y2="128" stroke="#0284c7" stroke-width="1.2" marker-end="url(#g)"/>
+  <line x1="490" y1="168" x2="490" y2="128" stroke="#0284c7" stroke-width="1.2" marker-end="url(#g)"/>
+  <line x1="612" y1="168" x2="520" y2="128" stroke="#0284c7" stroke-width="1.2" marker-end="url(#g)"/>
+  <path d="M340,208 V262 H640 V211" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="560" y="256" text-anchor="middle" class="m">profile · PERFIL_ID</text>
+  <text x="384" y="304" class="s">Colunas de subclasse ficam nulas nas demais linhas.</text>
+
+  <!-- UserGroup -->
+  <rect x="300" y="350" width="250" height="58" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="314" y="369" class="b">UserGroupEntity</text>
+  <text x="314" y="385" class="m">SEGURANCA_GRUPO_USUARIO</text>
+  <text x="314" y="400" class="m">ID_USUARIO · ID_GRUPO</text>
+  <line x1="400" y1="350" x2="400" y2="211" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <line x1="490" y1="350" x2="490" y2="211" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <!-- left column -->
+  <rect x="30" y="60" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="44" y="80" class="b">AccessScheduleEntity</text>
+  <text x="44" y="97" class="m">SEGURANCA_HORARIO_ACESSO</text>
+  <rect x="30" y="160" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="44" y="180" class="b">AccessIntervalEntity</text>
+  <text x="44" y="197" class="m">ID_HORARIO_ACESSO</text>
+  <line x1="150" y1="160" x2="150" y2="113" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M312,176 H290 V85 H273" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="282" y="140" class="m" transform="rotate(-90 282 140)" text-anchor="middle">HORARIO_ACESSO_ID</text>
+
+  <rect x="30" y="290" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="44" y="310" class="b">AccessTokenEntity</text>
+  <text x="44" y="327" class="m">ID_USUARIO · access e refresh</text>
+  <rect x="30" y="370" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="44" y="390" class="b">ApiTokenEntity</text>
+  <text x="44" y="407" class="m">ID_SEGURANCA</text>
+  <rect x="30" y="450" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="44" y="470" class="b">PasswordResetTokenEntity</text>
+  <text x="44" y="487" class="m">ID_USUARIO</text>
+  <path d="M270,315 L326,211" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M270,395 L332,211" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <path d="M270,475 L338,211" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <!-- right column -->
+  <rect x="710" y="60" width="240" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="724" y="80" class="b">PermissionEntity</text>
+  <text x="724" y="97" class="m">ID_SEGURANCA: usuário, grupo</text>
+  <text x="724" y="112" class="m">ou perfil · ID_ACAO · EFFECT</text>
+  <line x1="710" y1="100" x2="583" y2="106" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <rect x="710" y="200" width="240" height="50" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="724" y="220" class="b">ActionEntity</text>
+  <text x="724" y="237" class="m">SEGURANCA_ACAO · ID_RECURSO</text>
+  <line x1="830" y1="124" x2="830" y2="197" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <rect x="710" y="320" width="240" height="44" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="724" y="340" class="b">ResourceEntity</text>
+  <text x="724" y="356" class="m">SEGURANCA_RECURSO</text>
+  <line x1="830" y1="250" x2="830" y2="317" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+
+  <rect x="710" y="420" width="240" height="64" rx="8" fill="#f8fafc" stroke="#7dd3fc"/>
+  <text x="724" y="440" class="b">ActionDependencyEntity</text>
+  <text x="724" y="457" class="m">ID_ACAO (origem)</text>
+  <text x="724" y="472" class="m">ID_ACAO_REQUERIDA (alvo, nulável)</text>
+  <path d="M950,450 H966 V225 H953" fill="none" stroke="#0284c7" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="958" y="340" class="m" transform="rotate(-90 958 340)" text-anchor="middle">duas FKs para ação</text>
+
+  <!-- legend -->
+  <text x="30" y="548" class="s">Coleções do lado de UserEntity: groups (mappedBy user, em UserGroupEntity) e tokens (mappedBy user, em AccessTokenEntity).</text>
+  <text x="30" y="566" class="s">UserEntity não tem coleção de tokens de API nem de redefinição de senha: essas relações só existem do lado do token.</text>
+  <text x="30" y="584" class="s">Todas as do mapa têm TENANT_ID com @TenantId. SecurityEventEntity e ArchbaseSecurityRevision não têm chaves estrangeiras e ficam fora do mapa.</text>
+</svg>

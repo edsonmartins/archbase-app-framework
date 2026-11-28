@@ -85,25 +85,7 @@ Tabela de ids e códigos por entidade:
 
 ## Mapa de relacionamentos
 
-```
-SecurityEntity (SEGURANCA, abstrata)
-├── UserEntity
-│   ├── profile         → ProfileEntity        (PERFIL_ID)
-│   ├── accessSchedule  → AccessScheduleEntity (HORARIO_ACESSO_ID)
-│   ├── groups          ← UserGroupEntity      (mappedBy user)
-│   └── tokens          ← AccessTokenEntity    (mappedBy user)
-├── GroupEntity
-└── ProfileEntity
-
-UserGroupEntity      → UserEntity (ID_USUARIO), → GroupEntity (ID_GRUPO)
-PermissionEntity     → SecurityEntity (ID_SEGURANCA: usuário, grupo ou perfil), → ActionEntity (ID_ACAO)
-ActionEntity         → ResourceEntity (ID_RECURSO)
-ActionDependencyEntity → ActionEntity (ID_ACAO), → ActionEntity (ID_ACAO_REQUERIDA, nulável)
-AccessScheduleEntity ← AccessIntervalEntity (ID_HORARIO_ACESSO)
-AccessTokenEntity    → UserEntity (ID_USUARIO)
-ApiTokenEntity       → UserEntity (ID_SEGURANCA)
-PasswordResetTokenEntity → UserEntity (ID_USUARIO)
-```
+![Relacionamentos entre as entidades de segurança](../img/entidades-relacionamentos.svg)
 
 `UserEntity` não tem coleção de tokens de API nem de tokens de redefinição: essas relações só
 existem do lado do token.

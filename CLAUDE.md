@@ -133,7 +133,7 @@ dependency **and** enables them.
 5. **Workflow Engine**
    - Sequential, parallel, conditional, and repeat flows
    - Work context sharing between workflow steps
-   - Status tracking and execution monitoring
+   - Each step returns a `WorkReport` (`WorkStatus` COMPLETED/FAILED); in-memory and synchronous, no persisted state or execution monitoring
 
 6. **Plugin System**
    - Dynamic plugin loading from JAR files
@@ -185,6 +185,9 @@ public class YourEntity extends TenantPersistenceEntityBase {
     // id is a String (UUID generated in the constructor); audit columns DH_CRIACAO, VERSAO etc. are inherited
 }
 ```
+The starter-core declares `@EntityScan` for the framework packages, so Boot no longer scans the application package:
+set `archbase.app.jpa.entities` and `archbase.app.jpa.repositories` (or declare `@EntityScan` +
+`@EnableJpaRepositories`), otherwise the application's entities and repositories are not registered.
 
 2. **Repository Pattern:**
 ```java
@@ -337,7 +340,7 @@ archbase.security.public-paths.swagger=true                 # Swagger/OpenAPI p�
 archbase.security.public-paths.static-files=true
 archbase.security.public-paths.registration=true            # auto-cadastro anônimo
 archbase.security.public-paths.legacy-app-routes=true       # rotas de aplicação (deprecado)
-archbase.app.tenant.fail-on-missing=false                   # recusa acesso sem tenant no contexto
+archbase.app.tenant.fail-on-missing=false                   # true: o resolvedor do Hibernate recusa abrir sessão sem tenant no contexto
 archbase.app.tenant.accept-query-param=true                 # aceita X-TENANT-ID na query string
 # Confere o X-COMPANY-ID contra o usuário autenticado (off | warn | enforce). Exige um bean
 # ArchbaseCompanyAccessResolver: o vínculo usuário-empresa é do domínio da aplicação.
