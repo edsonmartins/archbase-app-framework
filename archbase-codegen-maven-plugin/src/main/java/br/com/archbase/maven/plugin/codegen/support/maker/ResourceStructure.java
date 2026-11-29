@@ -24,7 +24,7 @@ public class ResourceStructure {
     private final static Map<Class<?>, Class<?>> mapConvert = new HashMap<>();
 
     static {
-        // Até a 3.5.0 este mapa ficava vazio (só o RepositoryStructure o preenchia): id primitivo era recusado nos
+        // Até a 3.5.1 este mapa ficava vazio (só o RepositoryStructure o preenchia): id primitivo era recusado nos
         // goals services e resources.
         mapConvert.put(boolean.class, Boolean.class);
         mapConvert.put(byte.class, Byte.class);

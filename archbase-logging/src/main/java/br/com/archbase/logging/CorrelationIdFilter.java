@@ -74,7 +74,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     }
 
     /**
-     * O cabeçalho configurado ({@code archbase.logging.correlation-header}) primeiro, depois os conhecidos. Até a 3.5.0
+     * O cabeçalho configurado ({@code archbase.logging.correlation-header}) primeiro, depois os conhecidos. Até a 3.5.1
      * o configurado só valia na resposta: um id que chegasse nele era ignorado e outro era gerado.
      */
     private String extractCorrelationId(HttpServletRequest request) {
@@ -94,7 +94,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         // Não filtrar requisições de health check
-        // Por segmento inteiro: até a 3.5.0 era contains("/health"), e /api/healthcare ou /pedidos/liveness-report
+        // Por segmento inteiro: até a 3.5.1 era contains("/health"), e /api/healthcare ou /pedidos/liveness-report
         // ficavam sem correlation id.
         String path = request.getRequestURI();
         return path != null && SAUDE.matcher(path).matches();

@@ -581,7 +581,7 @@ A aplicação precisa ter `@EnableScheduling`.
 A trilha de eventos de segurança do framework registra `LOGIN`, `LOGIN_FALHOU`, `LOGOUT`, `ACESSO_NEGADO`
 e `SIMULACAO` na tabela `SEGURANCA_EVENTO`. `LOGOUT` é gravado pelo `POST /api/v1/auth/logout` com o usuário e o
 tenant do token encerrado; `SIMULACAO`, pelo `POST /api/v1/security/diagnostics/simulate`, com quem perguntou e,
-no detalhe, sobre quem. Até a 3.5.0 esses dois tipos existiam e nada os gravava.
+no detalhe, sobre quem. Até a 3.5.1 esses dois tipos existiam e nada os gravava.
 
 ```properties
 archbase.security.audit.enabled=true

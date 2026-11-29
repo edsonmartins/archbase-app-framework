@@ -17,7 +17,7 @@ import java.util.Map;
  * Registrador automático de interceptors marcados com a anotação {@link ArchbaseHandlerInterceptor}.
  * Esta classe é responsável por encontrar todos os beans anotados e registrá-los no InterceptorRegistry.
  *
- * Registrado pelo {@link ArchbaseInterceptorConfiguration}. Até a 3.5.0 era um {@code @Component} num pacote que nenhuma
+ * Registrado pelo {@link ArchbaseInterceptorConfiguration}. Até a 3.5.1 era um {@code @Component} num pacote que nenhuma
  * varredura alcança: a configuração MVC o recebia nulo, e nenhum interceptor anotado era registrado.
  */
 @Order(0)

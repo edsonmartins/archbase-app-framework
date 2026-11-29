@@ -20,7 +20,7 @@ public class ArchbaseErrorHandlingProperties {
 
     /**
      * Troca a mensagem das respostas 5xx do tratamento genérico por um texto fixo. Padrão {@code false}, o
-     * comportamento até a 3.5.0: a {@code getMessage()} da exceção vai para o cliente, com SQL, nomes de classe e
+     * comportamento até a 3.5.1: a {@code getMessage()} da exceção vai para o cliente, com SQL, nomes de classe e
      * caminhos quando é um erro interno. O código ({@code code}) e o log continuam completos.
      */
     private boolean hideServerErrorMessages = false;

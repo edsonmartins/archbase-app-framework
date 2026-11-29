@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Bean;
  * mappers: um mapper do MapStruct com {@code componentModel = "spring"} é um {@code @Component} e entra pela varredura
  * da própria aplicação.
  *
- * <p>Até a 3.5.0 o método abaixo não tinha {@code @Bean} (nada era registrado) e um {@code @ComponentScan} do próprio
+ * <p>Até a 3.5.1 o método abaixo não tinha {@code @Bean} (nada era registrado) e um {@code @ComponentScan} do próprio
  * pacote não encontrava nada além desta classe, apesar do javadoc dizer que escaneava os mappers.
  */
 @AutoConfiguration

@@ -29,7 +29,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 // tarefa longa passaria a ver fila onde antes havia paralelismo.
 @AutoConfigureBefore(name = "org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration")
 @EnableAsync
-// Resolvedor de tenant do Hibernate, TenantProperties e aspecto de empresa. Até a 3.5.0 só entravam pela varredura do
+// Resolvedor de tenant do Hibernate, TenantProperties e aspecto de empresa. Antes da 3.5.0 só entravam pela varredura do
 // archbase-starter-core: este starter sozinho punha o tenant no contexto e o Hibernate não tinha quem o lesse. Varrer
 // o mesmo pacote que o core varre não duplica nada — o Spring descarta a definição idêntica.
 @ComponentScan(basePackages = "br.com.archbase.multitenancy")

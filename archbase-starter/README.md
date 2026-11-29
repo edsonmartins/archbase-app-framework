@@ -6,7 +6,7 @@ Agregador. Não tem código próprio além de uma classe de configuração: só 
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 

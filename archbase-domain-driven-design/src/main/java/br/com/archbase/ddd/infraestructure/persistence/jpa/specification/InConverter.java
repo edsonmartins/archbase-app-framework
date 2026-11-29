@@ -9,7 +9,7 @@ import jakarta.persistence.criteria.Root;
 import java.util.Collection;
 
 /**
- * {@code in}. Até a 3.5.0 aninhava o predicado dentro de outro {@code in} vazio.
+ * {@code in}. Até a 3.5.1 aninhava o predicado dentro de outro {@code in} vazio.
  */
 public class InConverter implements SpecificationConverter<InArchbaseSpecification<Object>, Object> {
 

@@ -8,7 +8,7 @@ import jakarta.persistence.PreUpdate;
 /**
  * Carimba a empresa do contexto ({@code X-COMPANY-ID}) no registro.
  *
- * <p>A empresa de um registro é a da criação. Até a 3.5.0 este listener gravava a empresa do contexto também no
+ * <p>A empresa de um registro é a da criação. Até a 3.5.1 este listener gravava a empresa do contexto também no
  * update e na remoção: editar sem empresa no contexto apagava o {@code companyId} do registro, e editar com outra
  * empresa no contexto o movia para ela.
  */

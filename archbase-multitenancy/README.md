@@ -122,7 +122,7 @@ O `archbase-starter-multitenancy` registra o decorator como bean `TaskDecorator`
 | `applicationTaskExecutor` do Spring Boot | Sim: o Boot aplica o `TaskDecorator` do contexto |
 | `TaskExecutor` ou `AsyncConfigurer` declarado pela aplicação | Não, a menos que a aplicação o ponha |
 
-Até a 3.5.0, com o `archbase-starter`, o `@Async` rodava sem decorator: o tenant chegava só por herança de thread e
+Antes da 3.5.0, com o `archbase-starter`, o `@Async` rodava sem decorator: o tenant chegava só por herança de thread e
 o usuário autenticado não chegava.
 
 Quem declara o próprio `AsyncConfigurer` ou `TaskExecutor` precisa pôr o decorator nele:

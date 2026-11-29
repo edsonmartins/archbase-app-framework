@@ -44,7 +44,7 @@ public class WithMockArchbaseUserFactory implements WithSecurityContextFactory<W
 
     /**
      * Principal simples para testes. Implementa {@link java.security.Principal}, então
-     * {@code authentication.getName()} devolve o {@code username}; até a 3.5.0 devolvia o {@code toString()} do
+     * {@code authentication.getName()} devolve o {@code username}; até a 3.5.1 devolvia o {@code toString()} do
      * record.
      *
      * <p>Não é a {@code UserEntity} do {@code archbase-security}: {@code @HasPermission} nega e

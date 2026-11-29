@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * {@code isSatisfiedBy} de Like/NotLike segue o {@code like} do banco. Até a 3.5.0 testava se o padrão continha o
+ * {@code isSatisfiedBy} de Like/NotLike segue o {@code like} do banco. Até a 3.5.1 testava se o padrão continha o
  * valor, e as duas specifications davam o mesmo resultado.
  */
 @DisplayName("Like e NotLike em memória")

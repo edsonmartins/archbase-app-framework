@@ -30,7 +30,7 @@ public class LocalTimeStringConverter implements AttributeConverter<LocalTime, S
 
     @Override
     public String convertToDatabaseColumn(LocalTime attribute) {
-        // null grava null. Até a 3.5.0 lançava NullPointerException.
+        // null grava null. Até a 3.5.1 lançava NullPointerException.
         return attribute == null ? null : formatter.format(attribute);
     }
 

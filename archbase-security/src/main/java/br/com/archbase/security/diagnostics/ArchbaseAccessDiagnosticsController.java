@@ -203,7 +203,7 @@ public class ArchbaseAccessDiagnosticsController {
                 isBlank(pedido.userId()) ? pedido.email() : pedido.userId(),
                 usuarioLogado() == null ? "desconhecido" : usuarioLogado().getId());
 
-        // Até a 3.5.0 o tipo SIMULACAO existia na trilha e nada o gravava.
+        // Até a 3.5.1 o tipo SIMULACAO existia na trilha e nada o gravava.
         if (eventLogger != null) {
             var quem = usuarioLogado();
             eventLogger.simulacao(quem == null ? null : quem.getEmail(),

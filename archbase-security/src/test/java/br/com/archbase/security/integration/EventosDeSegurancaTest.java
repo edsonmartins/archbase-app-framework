@@ -134,7 +134,7 @@ class EventosDeSegurancaTest {
     @Test
     @DisplayName("sair do sistema deixa registro, com o usuário e o tenant do token")
     void logoutRegistra() throws Exception {
-        // Até a 3.5.0 o tipo LOGOUT existia e nada o gravava.
+        // Até a 3.5.1 o tipo LOGOUT existia e nada o gravava.
         String token = accessToken(EMAIL);
 
         mockMvc.perform(post("/api/v1/auth/logout").header("Authorization", "Bearer " + token));
@@ -147,7 +147,7 @@ class EventosDeSegurancaTest {
     @Test
     @DisplayName("simular o acesso de outra pessoa deixa registro, com quem perguntou e sobre quem")
     void simulacaoRegistra() throws Exception {
-        // Até a 3.5.0 o tipo SIMULACAO existia e nada o gravava; ficava só no log da aplicação.
+        // Até a 3.5.1 o tipo SIMULACAO existia e nada o gravava; ficava só no log da aplicação.
         String token = accessToken(ADMIN);
 
         mockMvc.perform(post("/api/v1/security/diagnostics/simulate")

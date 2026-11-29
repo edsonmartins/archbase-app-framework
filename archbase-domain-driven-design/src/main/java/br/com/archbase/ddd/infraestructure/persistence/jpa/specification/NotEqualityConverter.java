@@ -7,7 +7,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 /**
- * Diferença. Até a 3.5.0 não havia conversor: a specification era recusada.
+ * Diferença. Até a 3.5.1 não havia conversor: a specification era recusada.
  */
 public class NotEqualityConverter implements SpecificationConverter<NotEqualityArchbaseSpecification<Object>, Object> {
 

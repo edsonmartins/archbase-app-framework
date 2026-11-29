@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * {@code matching}, {@code howMany} e {@code containsAny} num repositório de verdade (o de usuários, cuja base é
- * {@code CommonArchbaseJpaRepository}). Até a 3.5.0 os três lançavam {@code NullPointerException}: o tradutor de
+ * {@code CommonArchbaseJpaRepository}). Até a 3.5.1 os três lançavam {@code NullPointerException}: o tradutor de
  * specification só era preenchido por um {@code setTranslator} que ninguém chamava. Por trás disso, a tradução estava
  * errada para quase todo operador — ver os comentários de cada caso.
  */

@@ -60,12 +60,12 @@ class PipelineDoBarramentoTest {
             CommandBus bus = ctx.getBean(CommandBus.class);
 
             assertThat(bus.dispatch(new Somar(2, 3))).isEqualTo(5);
-            // Até a 3.5.0 o CommandBus recebia o pipeline de consultas.
+            // Até a 3.5.1 o CommandBus recebia o pipeline de consultas.
             assertThat(PASSOU).containsExactly("comando");
 
             assertThatThrownBy(() -> bus.dispatch(new Somar(-1, 3))).isInstanceOf(IllegalArgumentException.class);
 
-            // Até a 3.5.0 nenhuma métrica era registrada (reflexão com nomes errados, erros engolidos).
+            // Até a 3.5.1 nenhuma métrica era registrada (reflexão com nomes errados, erros engolidos).
             assertThat(REGISTRY.get("archbase.command.success").tag("message", "Somar").counter().count()).isEqualTo(1.0);
             assertThat(REGISTRY.get("archbase.command.error").tag("exception", "IllegalArgumentException").counter().count())
                     .isEqualTo(1.0);

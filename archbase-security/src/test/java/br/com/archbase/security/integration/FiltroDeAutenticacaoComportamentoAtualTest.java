@@ -770,7 +770,7 @@ class FiltroDeAutenticacaoComportamentoAtualTest {
                                     "confirmationPassword", "nova-senha-fase0"))))
                     .andReturn().getResponse().getStatus();
 
-            // Até a 3.5.0 respondia 500 (IllegalStateException sem status).
+            // Até a 3.5.1 respondia 500 (IllegalStateException sem status).
             assertThat(status).isEqualTo(400);
             assertThat(senhaAtualE(SENHA)).isTrue();
         }

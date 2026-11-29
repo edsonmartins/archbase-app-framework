@@ -69,7 +69,7 @@ public class ArchbaseAnalyticsAutoConfiguration {
     /**
      * O mapper do Jackson 3 da aplicação (o {@code jsonMapper} do Spring Boot 4); sem ele, um padrão.
      *
-     * <p>Até a 3.5.0 o módulo usava o {@code ObjectMapper} do Jackson 2, que o Spring Boot 4 não registra: com
+     * <p>Até a 3.5.1 o módulo usava o {@code ObjectMapper} do Jackson 2, que o Spring Boot 4 não registra: com
      * {@code archbase.analytics.enabled=true} a aplicação não subia. E as consultas salvas recebiam e devolviam
      * {@code JsonNode} do Jackson 2, que o conversor HTTP do Boot 4 (Jackson 3) não sabe ler nem escrever.
      */

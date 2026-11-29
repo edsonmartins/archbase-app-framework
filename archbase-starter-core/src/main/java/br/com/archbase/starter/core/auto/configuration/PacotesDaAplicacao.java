@@ -13,7 +13,7 @@ import java.util.List;
  * Pacote da aplicação para o entity scan e o repository scan quando ela não diz quais são.
  *
  * <p>O starter declara {@code @EntityScan} e repositórios para os pacotes do framework, e com isso o Spring Boot deixa
- * de procurar entidades e repositórios no pacote da aplicação. Até a 3.5.0, sem {@code archbase.app.jpa.entities} e
+ * de procurar entidades e repositórios no pacote da aplicação. Até a 3.5.1, sem {@code archbase.app.jpa.entities} e
  * {@code archbase.app.jpa.repositories}, a entidade e o repositório da aplicação simplesmente não existiam. Agora, sem
  * a propriedade, entra o pacote que o Boot usaria ({@link AutoConfigurationPackages}, o da classe com
  * {@code @SpringBootApplication}).

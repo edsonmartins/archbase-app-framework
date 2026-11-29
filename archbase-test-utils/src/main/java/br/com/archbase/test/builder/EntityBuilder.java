@@ -145,7 +145,7 @@ public class EntityBuilder<T> {
      * {@code active}. Cada valor só é aplicado se o campo existir e for do tipo certo; o {@code id} é um UUID novo,
      * como texto se o campo for {@code String} (o caso de {@code PersistenceEntityBase}) ou como {@link UUID}.
      *
-     * <p>Até a 3.5.0 o {@code id} era sempre um {@link UUID}, e {@code build()} falhava em toda entidade com id
+     * <p>Até a 3.5.1 o {@code id} era sempre um {@link UUID}, e {@code build()} falhava em toda entidade com id
      * {@code String}.
      *
      * @param entityClass Classe da entidade

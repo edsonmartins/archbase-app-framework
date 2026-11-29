@@ -7,7 +7,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 /**
- * {@code not like}. Até a 3.5.0 declarava {@code EqualityArchbaseSpecification}: como era registrado por último, toda igualdade virava {@code not like}.
+ * {@code not like}. Até a 3.5.1 declarava {@code EqualityArchbaseSpecification}: como era registrado por último, toda igualdade virava {@code not like}.
  */
 public class NotLikeConverter implements SpecificationConverter<NotLikeArchbaseSpecification<Object>, Object> {
 

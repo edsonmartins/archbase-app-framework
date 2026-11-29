@@ -8,7 +8,7 @@ de fronteira entre módulos.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-modular-monolith</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ Beans registrados:
 
 `ModuleHealthIndicator` é registrado pela auto-configuração quando o actuator está no classpath: a saúde de cada
 módulo aparece em `/actuator/health`. Módulo desligado (`enabled = false`) conta como saudável; módulo que falhou ao
-subir deixa o indicador `DOWN`. Até a 3.5.0 era `@Component` e só aparecia se a aplicação varresse o pacote.
+subir deixa o indicador `DOWN`. Até a 3.5.1 era `@Component` e só aparecia se a aplicação varresse o pacote.
 
 `@EnableModularMonolith` só faz `@Import(ModuleAutoConfiguration.class)`. Seus atributos (`basePackages`,
 `validateDependenciesOnStartup`, `enableHealthChecks`, `enableMetrics`, `defaultCommunicationMode`) não são lidos;
@@ -142,21 +142,21 @@ ModuleBoundaryRules.modulesShouldNotHaveCyclicDependencies("com.acme.app.modules
 
 ## Limitações
 
-- Até a 3.5.0 o módulo declarava ArchUnit 1.0.1, que não lê bytecode Java 25: as regras falhavam com "failed to
+- Até a 3.5.1 o módulo declarava ArchUnit 1.0.1, que não lê bytecode Java 25: as regras falhavam com "failed to
   check any classes" ou, com `allowEmptyShould`, passavam sem examinar nada. Com 1.4.2 elas examinam as classes, e
   quem as usa pode ver violações que antes não apareciam.
 - `subscribe(tipo, sourceModule, handler)` filtra pela origem do evento: `getSourceModule()` ou, se vier vazio, o
   `sourceModule` da anotação `@IntegrationEvent`. Evento sem origem só chega a quem assinou sem `sourceModule`.
 - No fechamento do contexto, `ModuleLifecycle.onStop()` é chamado em cada módulo iniciado, na ordem de
   `getShutdownOrder()`.
-- Até a 3.5.0: o filtro comparava com o nome do barramento (`"main"`) e quem assinava por módulo não recebia nada;
+- Até a 3.5.1: o filtro comparava com o nome do barramento (`"main"`) e quem assinava por módulo não recebia nada;
   `onStop` nunca era chamado; e módulo desligado deixava o health `DOWN`.
 - **Outbox sem relay e com tabela disputada:** nada lê `outbox_event`. `OutboxEventRecord` é entidade aninhada em
   `SimpleIntegrationEventBus` (precisa estar no scan de entidades) e usa a mesma tabela que o `OutboxEvent` de
   `archbase-event-driven` mapeia pela nomenclatura padrão, com `timestamp` `Instant` lá `Long` e `id` texto.
 - `moduleClassesShouldBeConfigurations()` aceita a meta-anotação: uma classe só com `@Module` é componente e passa.
   `modulesShouldNotAccessOtherModulesInternals(base)` considera módulo o primeiro segmento depois de `base` e só acusa
-  acesso ao `..internal..` de **outro** módulo. Até a 3.5.0 a primeira exigia `@Configuration`/`@Component` diretos e a
+  acesso ao `..internal..` de **outro** módulo. Até a 3.5.1 a primeira exigia `@Configuration`/`@Component` diretos e a
   segunda proibia também o `internal` do próprio módulo.
 - `@ModuleDependency`/`@ModuleDependencies`, `@IntegrationEvent` (`reliable`, `retentionMinutes` etc.) e
   `@InternalApi.severity` não são lidos em tempo de execução; só `dependsOn` de `@Module` entra no grafo.

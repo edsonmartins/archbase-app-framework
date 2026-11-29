@@ -14,7 +14,7 @@ public class LoggingMiddleware implements Middleware {
 
     /**
      * Em INFO, só o tipo da mensagem; o conteúdo ({@code toString()} da mensagem e do resultado) sai em DEBUG. Até a
-     * 3.5.0 o conteúdo ia para o log em INFO em todo despacho — inclusive o do erro —, e com ele CPF, senha ou o que
+     * 3.5.1 o conteúdo ia para o log em INFO em todo despacho — inclusive o do erro —, e com ele CPF, senha ou o que
      * mais a mensagem carregasse.
      */
     @Override

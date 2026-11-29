@@ -7,7 +7,7 @@ rotina que cria as tabelas de segurança.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-security</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -43,7 +43,7 @@ propriedades obrigatórias deixam de ser exigidas. Continua ativa só a cripto (
 não tem condição). Com o Spring Security no classpath, vale a cadeia padrão do Spring Boot, que exige autenticação
 em todas as rotas; a subida registra um WARN dizendo isso.
 
-> Até a 3.5.0 a propriedade era ignorada com o `archbase-starter-core`: a varredura dele registrava a segurança
+> Antes da 3.5.0 a propriedade era ignorada com o `archbase-starter-core`: a varredura dele registrava a segurança
 > do Archbase assim mesmo. Quem tinha `false` e contava com a segurança precisa remover a linha.
 
 ## Propriedades obrigatórias

@@ -9,7 +9,7 @@ encoder que exporte o MDC.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-logging</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -49,7 +49,7 @@ O valor recebido do cliente é usado como veio, sem validação de tamanho ou fo
 O filtro não age em health checks: caminhos com um segmento `health`, `readiness` ou `liveness` (`/actuator/health`,
 `/actuator/health/liveness`, `/readiness`). `/api/healthcare` é filtrado normalmente.
 
-Até a 3.5.0 o cabeçalho configurado só valia na resposta, e o filtro pulava qualquer caminho que **contivesse**
+Até a 3.5.1 o cabeçalho configurado só valia na resposta, e o filtro pulava qualquer caminho que **contivesse**
 `/health`, `/readiness` ou `/liveness`.
 
 Fora da auto-configuração, o filtro pode ser instanciado à mão: `new CorrelationIdFilter()` ou
@@ -86,7 +86,7 @@ StructuredLogger.withCorrelationId("job-42")
 Pontos que surpreendem:
 
 - Número ímpar de argumentos chave-valor lança `IllegalArgumentException`.
-- Até a 3.5.0, depois de cada chamada com pares, o MDC era apagado inteiro (só `correlationId`, `traceId` e
+- Até a 3.5.1, depois de cada chamada com pares, o MDC era apagado inteiro (só `correlationId`, `traceId` e
   `spanId` eram repostos), e o que a aplicação tinha posto nele se perdia.
 - `withCorrelationId` e `withField` gravam no MDC e não removem: os valores ficam na thread até um `clear()`. Em
   pool de threads, chame `clear()` (do `LoggerContext` ou do `StructuredLogger`) ao terminar.

@@ -7,7 +7,7 @@
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-error-handling</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -34,7 +34,7 @@ Dependências de compilação: `spring-orm`, `spring-security-core` e `jackson-a
 | `springSecurityApiExceptionHandler` | `SpringSecurityArchbaseApiExceptionHandler` | classe `AccessDeniedException` presente |
 | `objectOptimisticLockingFailureApiExceptionHandler` | `ObjectOptimisticLockingFailureArchbaseApiExceptionHandler` | classe `ObjectOptimisticLockingFailureException` presente |
 
-Só o `defaultHandler` tem `@ConditionalOnMissingBean`: declare um `FallbackApiExceptionHandler` para trocá-lo (até a 3.5.0 era preciso `@Primary`). A configuração também carrega, via `@PropertySource`, o arquivo
+Só o `defaultHandler` tem `@ConditionalOnMissingBean`: declare um `FallbackApiExceptionHandler` para trocá-lo (até a 3.5.1 era preciso `@Primary`). A configuração também carrega, via `@PropertySource`, o arquivo
 `error-handling-defaults.properties` com os códigos padrão (tabela abaixo); valores do `application.properties`
 têm precedência.
 
@@ -162,7 +162,7 @@ Para trocar o fallback, declare um bean `FallbackApiExceptionHandler`: o `defaul
 - O `code` de uma `ArchbaseRuntimeException` continua sendo o nome da classe, não o `getCode()` dela: trocar mudaria
   o campo para quem já o compara. Para um código próprio, use `archbase.error.handling.codes.<classe>` ou
   `@ArchbaseResponseErrorCode`.
-- Até a 3.5.0, só o `@ResponseStatus` da própria classe contava (todos os casos acima respondiam 500), todo erro saía
+- Até a 3.5.1, só o `@ResponseStatus` da própria classe contava (todos os casos acima respondiam 500), todo erro saía
   em ERROR, e o arquivo `META-INF/spring.factories` (chaves que o Boot 4 ignora) duplicava o registro.
 - Só cobre `@RestController`. Exceções em `@Controller` com `@ResponseBody`, em filtros (inclusive os do Spring
   Security) e em aplicações reativas não passam por aqui.

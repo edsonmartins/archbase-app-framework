@@ -17,7 +17,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
  * default. Plug-and-play — o app só implementa os {@code SyncOperationHandler} e o
  * {@code SyncTenantProvider}.
  *
- * <p><b>Entidade e repositório somam aos da aplicação.</b> Até a 3.5.0 esta classe declarava {@code @EntityScan} e
+ * <p><b>Entidade e repositório somam aos da aplicação.</b> Até a 3.5.1 esta classe declarava {@code @EntityScan} e
  * {@code @EnableJpaRepositories}, e os dois tiram da aplicação o que é dela: com um {@code @EntityScan} em qualquer
  * lugar o Spring Boot para de procurar entidades no pacote da aplicação, e com um {@code @EnableJpaRepositories} a
  * auto-configuração de repositórios do Boot recua. Adicionar o starter fazia sumir os repositórios da aplicação.

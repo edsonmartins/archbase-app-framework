@@ -43,18 +43,18 @@ public class Quantity implements ValueObject {
         return value;
     }
 
-    /** Soma exata. Até a 3.5.0 passava por {@code double}: 0.1 + 0.2 dava 0.30000000000000004. */
+    /** Soma exata. Até a 3.5.1 passava por {@code double}: 0.1 + 0.2 dava 0.30000000000000004. */
     public Quantity add(Quantity newQuantity) {
         return Quantity.of(value.add(newQuantity.value));
     }
 
-    /** Subtração exata. Até a 3.5.0 passava por {@code double}. */
+    /** Subtração exata. Até a 3.5.1 passava por {@code double}. */
     public Quantity subtract(Quantity newQuantity) {
         return Quantity.of(value.subtract(newQuantity.value));
     }
 
     /**
-     * Igualdade por valor, ignorando a escala: {@code 1.0} é igual a {@code 1.00}. Até a 3.5.0 não havia
+     * Igualdade por valor, ignorando a escala: {@code 1.0} é igual a {@code 1.00}. Até a 3.5.1 não havia
      * {@code equals}: duas quantidades iguais eram diferentes.
      */
     @Override

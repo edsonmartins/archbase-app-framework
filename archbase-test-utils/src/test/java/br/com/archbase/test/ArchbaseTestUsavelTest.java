@@ -9,7 +9,7 @@ import org.springframework.core.env.Environment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Até a 3.5.0 o Spring recusava {@code @ArchbaseTest} (aliases com padrões diferentes) e nenhum teste rodava. */
+/** Até a 3.5.1 o Spring recusava {@code @ArchbaseTest} (aliases com padrões diferentes) e nenhum teste rodava. */
 @ArchbaseTest(classes = ArchbaseTestUsavelTest.Config.class, properties = "teste.chave=valor")
 @DisplayName("@ArchbaseTest: padrão")
 class ArchbaseTestUsavelTest {

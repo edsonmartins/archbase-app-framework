@@ -27,7 +27,7 @@ public class SortUtils {
         }
 
         // Item: "campo", "campo:asc" ou "campo,desc" (a vírgula é o formato que o javadoc de toSort sempre mostrou).
-        // Até a 3.5.0 só ":" funcionava, e um item sem direção lançava ArrayIndexOutOfBoundsException.
+        // Até a 3.5.1 só ":" funcionava, e um item sem direção lançava ArrayIndexOutOfBoundsException.
         return Arrays.stream(sort.split(MULTIPLE_SORT_SEPARATOR))
                 .map(String::trim)
                 .filter(item -> !item.isEmpty())
@@ -68,7 +68,7 @@ public class SortUtils {
         final String[] properties = path.split(PROPERTY_PATH_SEPARATOR);
 
         // A lista negra do RSQL vale também para a ordenação, em cada segmento: ordenar por um campo proibido revela
-        // a ordem dos valores dele. Até a 3.5.0 o toSort não passava por controle nenhum.
+        // a ordem dos valores dele. Até a 3.5.1 o toSort não passava por controle nenhum.
         Path<?> expression = root;
         for (String property : properties) {
             recusarSeNaListaNegra(expression.getJavaType(), property);

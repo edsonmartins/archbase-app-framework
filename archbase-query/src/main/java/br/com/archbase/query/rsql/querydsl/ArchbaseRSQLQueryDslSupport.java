@@ -33,7 +33,7 @@ public class ArchbaseRSQLQueryDslSupport extends ArchbaseRSQLJPASupport {
         log.debug("toPredicate({},qClazz:{},propertyPathMapper:{})", rsqlQuery, qClazz);
         if (StringUtils.hasText(rsqlQuery)) {
             Node rsql = new RSQLParser(RSQLOperators.supportedOperators()).parse(rsqlQuery);
-            // Como no caminho JPA. Até a 3.5.0 o QueryDSL não conferia: um seletor protegido sob OR passava.
+            // Como no caminho JPA. Até a 3.5.1 o QueryDSL não conferia: um seletor protegido sob OR passava.
             RSQLOrBypassAnalyzer.assertNotBypassable(rsql, getProtectedSelectors().get(qClazz.getType()));
             return rsql.accept(new ArchbaseRSQLQueryDslPredicateConverter(propertyPathMapper), qClazz);
         } else {

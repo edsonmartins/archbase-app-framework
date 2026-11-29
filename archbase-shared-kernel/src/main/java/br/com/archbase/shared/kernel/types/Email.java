@@ -58,7 +58,7 @@ public class Email implements ValueObject {
 
     /**
      * {@code instance(...)} não confere o formato — continua aceitando o que sempre aceitou. Use {@link #of(String)} para
-     * recusar endereço inválido. Até a 3.5.0 não havia validação nenhuma.
+     * recusar endereço inválido. Até a 3.5.1 não havia validação nenhuma.
      */
     private boolean validateEmailAddress(String emailAddress) {
         return true;

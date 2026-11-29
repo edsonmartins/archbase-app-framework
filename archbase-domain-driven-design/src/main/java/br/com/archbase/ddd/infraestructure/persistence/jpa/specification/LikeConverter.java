@@ -7,7 +7,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
 /**
- * {@code like}. Até a 3.5.0 declarava {@code EqualityArchbaseSpecification} e tomava o lugar do conversor de igualdade.
+ * {@code like}. Até a 3.5.1 declarava {@code EqualityArchbaseSpecification} e tomava o lugar do conversor de igualdade.
  */
 public class LikeConverter implements SpecificationConverter<LikeArchbaseSpecification<Object>, Object> {
 

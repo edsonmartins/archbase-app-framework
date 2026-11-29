@@ -1,6 +1,6 @@
 # Endurecimento de segurança — o que ligar
 
-> Documento iniciado na 3.1.1 e mantido até a 3.5.0. As seções seguem a ordem em que as proteções
+> Documento iniciado na 3.1.1 e mantido até a 4.0.0. As seções seguem a ordem em que as proteções
 > entraram; a [referência rápida](#referência-rápida-para-produção) logo abaixo reúne todas as chaves.
 
 > **Se você está em 3.1.0, atualize.** Aquela versão saiu com dois defeitos graves,
@@ -64,7 +64,7 @@ mais abaixo; as marcadas com ⚠ exigem preparo antes de virar.
 
 ### Empresa no cabeçalho (`X-COMPANY-ID`)
 
-Até a 3.5.0, o `X-COMPANY-ID` (cabeçalho ou query) ia para o contexto **sem conferir se o usuário pertence à
+Antes da 3.5.0, o `X-COMPANY-ID` (cabeçalho ou query) ia para o contexto **sem conferir se o usuário pertence à
 empresa**. Ele alimenta o `companyFilter` do Hibernate e o escopo de empresa do `@HasPermission`: um usuário com
 permissão sem escopo de empresa que troque o cabeçalho lê os dados de outra empresa do mesmo tenant.
 
@@ -518,7 +518,7 @@ Colunas adicionadas a partir da 3.0.11:
 
 Para **MySQL**, os scripts equivalentes estão em [`sql/`](sql/): `upgrade-2.x-para-3.x-mysql.sql` (todas as
 colunas e a tabela de dependências) e `auditoria-seguranca-mysql.sql` (trilha e revisões). Ver
-[upgrade-3.x-para-3.5.md](upgrade-3.x-para-3.5.md).
+[upgrade-3.x-para-4.0.md](upgrade-3.x-para-4.0.md).
 
 As três últimas entram **nulas**, sem `not null` e sem backfill. Enquanto ninguém as preencher e
 nenhuma flag for ligada, a decisão de acesso é exatamente a de antes.

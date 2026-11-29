@@ -14,7 +14,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * anotação.
  *
  * <p>Vale com ou sem a configuração MVC do starter ({@code archbase.web.mvc.enabled}, {@code customWebMvcConfigurer}).
- * Até a 3.5.0 nada era registrado: o {@code ArchbaseInterceptorRegister} ficava fora de qualquer varredura e o
+ * Até a 3.5.1 nada era registrado: o {@code ArchbaseInterceptorRegister} ficava fora de qualquer varredura e o
  * {@code ArchbaseInterceptorSupport}, que cobriria o caso do configurer próprio, não estava registrado.
  */
 @Configuration(proxyBeanMethods = false)

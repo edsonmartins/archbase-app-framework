@@ -93,7 +93,7 @@ public class RSQLCommonSupport {
     /**
      * Liga a lista branca também nos segmentos intermediários do seletor: com uma lista branca para {@code Pedido},
      * filtrar por {@code cliente.cpf} exige {@code cliente} nessa lista. Padrão {@code false}, o comportamento até a
-     * 3.5.0. A lista negra vale em todos os segmentos independentemente desta opção.
+     * 3.5.1. A lista negra vale em todos os segmentos independentemente desta opção.
      */
     public static void setStrictPathAccessControl(boolean value) {
         RSQLVisitorBase.strictPathAccessControl = value;

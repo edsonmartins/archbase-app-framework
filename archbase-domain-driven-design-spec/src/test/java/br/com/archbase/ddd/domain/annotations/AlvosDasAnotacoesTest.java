@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DisplayName("Alvos de @DomainTransient e @DomainIdentifier")
 class AlvosDasAnotacoesTest {
 
-    /** Compila só com FIELD e METHOD no @Target — até a 3.5.0 não compilava. */
+    /** Compila só com FIELD e METHOD no @Target — até a 3.5.1 não compilava. */
     static class Exemplo {
         @DomainTransient
         String calculado;

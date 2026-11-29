@@ -174,7 +174,7 @@ public class ModuleAutoConfiguration {
         }
 
         /**
-         * Para os módulos na ordem inversa da subida, chamando {@code onStop}. Até a 3.5.0 o fechamento do contexto não
+         * Para os módulos na ordem inversa da subida, chamando {@code onStop}. Até a 3.5.1 o fechamento do contexto não
          * chamava nada: {@code onStop} e {@code getShutdownOrder} não tinham uso.
          */
         @EventListener

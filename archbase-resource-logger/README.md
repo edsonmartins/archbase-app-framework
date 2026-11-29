@@ -7,7 +7,7 @@ tempo de execução, retorno e exceção.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-resource-logger</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -108,7 +108,7 @@ troca o `xxxxx`, `setEnableDataScrubbing(false)` desliga o mascaramento. `setLog
 - **O mascaramento é só pelo nome do parâmetro.** Campos dentro de um DTO (`@RequestBody`), do retorno ou da
   mensagem de exceção são registrados por inteiro, sem máscara. Um `@RequestBody LoginRequest request` com senha vai
   para o log se o método for registrado e o corpo for serializado (ou se o `toString()` do DTO incluir a senha).
-- Até a 3.5.0: `@GetMapping`/`@PostMapping` não contavam para `consumes`/`produces` (corpo e retorno saíam por
+- Até a 3.5.1: `@GetMapping`/`@PostMapping` não contavam para `consumes`/`produces` (corpo e retorno saíam por
   `toString()`); o logger padrão tinha a categoria `java.lang.String`; `@NoLogging` na classe não tinha efeito; e
   sem `Authentication` no contexto a linha de entrada era trocada por um ERROR. O logger agora é
   `br.com.archbase.resource.logger.aspect.SimpleArchbaseResourceAspect`.

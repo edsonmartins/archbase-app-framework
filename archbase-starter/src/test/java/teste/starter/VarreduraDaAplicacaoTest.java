@@ -19,7 +19,7 @@ import static teste.starter.SubidaDoStarterCompletoTest.subir;
 
 /**
  * O starter-core declara @EntityScan e repositórios para os pacotes do framework, e o Spring Boot deixa de varrer o
- * pacote da aplicação. Até a 3.5.0, sem archbase.app.jpa.entities/repositories, a entidade e o repositório da
+ * pacote da aplicação. Até a 3.5.1, sem archbase.app.jpa.entities/repositories, a entidade e o repositório da
  * aplicação não existiam. Agora entra o pacote da aplicação — a não ser que ela já decida os pacotes.
  */
 @DisplayName("varredura do pacote da aplicação com o archbase-starter")

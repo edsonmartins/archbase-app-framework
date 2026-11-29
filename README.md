@@ -6,7 +6,9 @@
 
 **Archbase** é um framework Java para aplicações empresariais construído sobre Spring Boot 4.1 e Java 25. Implementa Domain-Driven Design (DDD) com Onion Architecture, oferecendo uma base sólida e modular para aplicações complexas.
 
-> **Versão 3.5.0** - A versão mais recente publicada aparece no badge do Maven Central acima. Para atualizar: [2.x → 3.x](deployment/upgrade-2.x-para-3.x.md), [3.x → 3.5](deployment/upgrade-3.x-para-3.5.md) e [o que ligar em produção](deployment/security-hardening.md).
+> **Versão 4.0.0** — a maior mudança da linha está na segurança: integração com IdPs externos (ArchGuard, Keycloak,
+> Entra ID, Auth0, Okta) pelo `archbase-security-oidc`, respostas 403/400 corretas e novas proteções de produção.
+> A versão mais recente publicada aparece no badge do Maven Central acima. Para atualizar: [guia de migração para a 4.0](https://java.archbase.dev/docs/getting-started/migracao-4.0) (lista completa em [3.x → 4.0](deployment/upgrade-3.x-para-4.0.md)), [2.x → 3.x](deployment/upgrade-2.x-para-3.x.md) e [o que ligar em produção](deployment/security-hardening.md).
 
 ## Características
 
@@ -28,7 +30,7 @@
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -39,21 +41,21 @@ Ou use módulos específicos:
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-core</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 
 <!-- Para segurança -->
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-security</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 
 <!-- Para multi-tenancy -->
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-multitenancy</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -81,7 +83,7 @@ archbase:
         id: archbase
 ```
 
-O framework não traz driver de banco (até a 3.5.0 o H2 vinha junto e, sem `spring.datasource.url`, a aplicação
+O framework não traz driver de banco (até a 3.5.1 o H2 vinha junto e, sem `spring.datasource.url`, a aplicação
 subia com um banco em memória): declare o driver e `spring.datasource.*`.
 
 Os defaults de segurança preservam o comportamento de versões anteriores e deixam várias proteções
@@ -138,7 +140,7 @@ archbase:
 
 Quem declara `@EntityScan` ou `@EnableJpaRepositories` na aplicação decide os pacotes, e o framework não acrescenta o
 da aplicação; nesse caso, inclua também os pacotes do framework que ela usa (por exemplo
-`br.com.archbase.security.persistence`). Até a 3.5.0 o pacote da aplicação não entrava sozinho e
+`br.com.archbase.security.persistence`). Até a 3.5.1 o pacote da aplicação não entrava sozinho e
 `archbase.app.jpa.repositories` não registrava nenhum repositório.
 
 ### Crie um repositório

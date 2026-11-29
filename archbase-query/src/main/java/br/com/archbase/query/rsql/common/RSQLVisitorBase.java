@@ -141,7 +141,7 @@ public abstract class RSQLVisitorBase<R, A> implements RSQLVisitor<R, A> {
      * Confere um segmento intermediário do caminho — a associação ou o embutido que leva ao atributo final, contra a
      * classe que o declara ({@code cliente} em {@code Pedido}, para o seletor {@code cliente.cpf}).
      *
-     * <p>A lista negra vale sempre: até a 3.5.0 só o último segmento era conferido, e pôr {@code cliente} na lista
+     * <p>A lista negra vale sempre: até a 3.5.1 só o último segmento era conferido, e pôr {@code cliente} na lista
      * negra de {@code Pedido} não impedia filtrar por {@code cliente.cpf}. A lista branca só vale para o segmento
      * intermediário com {@link RSQLCommonSupport#setStrictPathAccessControl(boolean)} ligado
      * ({@code archbase.rsql.strict-path-access-control}), porque há quem liste em {@code Pedido} só os campos

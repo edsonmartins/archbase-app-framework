@@ -220,7 +220,7 @@ public final class StructuredLogger {
     }
 
     /**
-     * Devolve ao MDC só as chaves que {@link #withFields} mexeu, com o valor de antes. Até a 3.5.0 o MDC inteiro era
+     * Devolve ao MDC só as chaves que {@link #withFields} mexeu, com o valor de antes. Até a 3.5.1 o MDC inteiro era
      * apagado depois de cada log com pares chave-valor (só correlationId, traceId e spanId eram repostos), e o que a
      * aplicação tinha posto — tenant, usuário — sumia dos logs seguintes da mesma requisição.
      */

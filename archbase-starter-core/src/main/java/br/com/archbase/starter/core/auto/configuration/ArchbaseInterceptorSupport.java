@@ -22,7 +22,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * com {@link ArchbaseInterceptor} é do {@link ArchbaseInterceptorConfiguration}, que vale com ou sem um
  * {@code WebMvcConfigurer} próprio da aplicação. Mantida só para não quebrar quem a referencia.
  */
-@Deprecated(since = "3.5.0", forRemoval = true)
+@Deprecated(since = "4.0.0", forRemoval = true)
 public class ArchbaseInterceptorSupport {
 
     @Autowired(required = false)

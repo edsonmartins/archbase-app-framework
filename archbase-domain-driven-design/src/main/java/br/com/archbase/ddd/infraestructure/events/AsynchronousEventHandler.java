@@ -17,7 +17,7 @@ import java.util.concurrent.Executor;
  * do contexto, se houver. Uma falha no handler é registrada pelo {@link SpringEventHandler} e não chega a quem
  * publicou.
  *
- * <p>Até a 3.5.0 esta classe não sobrescrevia nada: um handler com {@code asynchronous = true} rodava na thread de quem
+ * <p>Até a 3.5.1 esta classe não sobrescrevia nada: um handler com {@code asynchronous = true} rodava na thread de quem
  * publicou, como os demais.
  */
 public class AsynchronousEventHandler extends SpringEventHandler {
