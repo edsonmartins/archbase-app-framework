@@ -1,1 +1,2 @@
 br.com.archbase.starter.core.auto.configuration.ArchbaseCoreAutoConfiguration
+br.com.archbase.starter.core.auto.configuration.ArchbaseApplicationRepositoriesAutoConfiguration

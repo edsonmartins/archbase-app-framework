@@ -123,23 +123,23 @@ public class ClienteValidator extends AbstractArchbaseValidator<Cliente> {
 // uso: new ClienteValidator().validate(cliente).isValid()
 ```
 
-### Informe os pacotes da aplicação
+### Pacotes da aplicação
 
-O `archbase-starter-core` declara `@EntityScan` e repositórios para os pacotes do framework, e com isso o Spring Boot
-deixa de procurar entidades e repositórios no pacote da aplicação sozinho. Sem a configuração abaixo, `Cliente` não
-vira entidade e `ClienteRepository` não vira bean (conferido numa aplicação com o `archbase-starter`):
+Entidades e repositórios no pacote da classe com `@SpringBootApplication` (e subpacotes) são encontrados sozinhos.
+Para outros pacotes, informe-os; com a propriedade, só os pacotes listados valem:
 
 ```yaml
 archbase:
   app:
     jpa:
-      entities: com.suaempresa.dominio          # equivale a @EntityScan
+      entities: com.suaempresa.dominio
       repositories: com.suaempresa.repositorio  # base CommonArchbaseJpaRepository
 ```
 
-Também vale declarar `@EntityScan` e `@EnableJpaRepositories(repositoryBaseClass = CommonArchbaseJpaRepository.class)`
-na aplicação; nesse caso, inclua também os pacotes do framework que ela usa (por exemplo
-`br.com.archbase.security.persistence`).
+Quem declara `@EntityScan` ou `@EnableJpaRepositories` na aplicação decide os pacotes, e o framework não acrescenta o
+da aplicação; nesse caso, inclua também os pacotes do framework que ela usa (por exemplo
+`br.com.archbase.security.persistence`). Até a 3.5.0 o pacote da aplicação não entrava sozinho e
+`archbase.app.jpa.repositories` não registrava nenhum repositório.
 
 ### Crie um repositório
 

@@ -79,6 +79,12 @@ public class ArchbaseAdditionalScanConfigurer implements ImportBeanDefinitionReg
     private void registerEntityScan(BeanDefinitionRegistry registry) {
         String entitiesProperty = environment.getProperty("archbase.app.jpa.entities");
         if (!StringUtils.hasText(entitiesProperty)) {
+            List<String> daAplicacao = PacotesDaAplicacao.paraVarrer(registry, environment,
+                    "org.springframework.boot.persistence.autoconfigure.EntityScan");
+            if (!daAplicacao.isEmpty()) {
+                EntityScanPackages.register(registry, daAplicacao);
+                logger.info("Archbase: sem archbase.app.jpa.entities, entity scan no pacote da aplicação: {}", daAplicacao);
+            }
             return;
         }
 

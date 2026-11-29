@@ -39,10 +39,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @EntityScan(basePackages = {
     "br.com.archbase.security.persistence"
 })
-@Import({
-    ArchbaseAdditionalScanConfigurer.class,
-    ArchbaseDynamicJpaRepositoryConfigurer.class
-})
+// Os repositórios da aplicação são registrados por ArchbaseApplicationRepositoriesAutoConfiguration, depois da
+// auto-configuração de repositórios do Boot (precisa ver o que já foi registrado).
+@Import(ArchbaseAdditionalScanConfigurer.class)
 public class ArchbaseComponentScanConfiguration {
 
     /**
