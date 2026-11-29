@@ -8,7 +8,7 @@ composta de teste de integração (`@ArchbaseTest`).
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-test-utils</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -51,7 +51,7 @@ Cliente outro = EntityBuilder.of(Cliente.class)
 
 `EntityBuilder.withDefaults(Classe.class)` pré-preenche `id`, `code` (`"DEFAULT-<timestamp>"`), `version` (`0L`) e
 `active` (`true`), cada um só quando o campo existe e é do tipo certo. O `id` é um UUID novo: como texto se o campo
-for `String` (o caso de `PersistenceEntityBase`), como `java.util.UUID` se for desse tipo. Até a 3.5.0 o `id` era
+for `String` (o caso de `PersistenceEntityBase`), como `java.util.UUID` se for desse tipo. Até a 3.5.1 o `id` era
 sempre `UUID`, e `build()` falhava em toda entidade com id `String`.
 
 ## `EntityFixture`
@@ -104,7 +104,7 @@ O que a anotação **não** faz:
   `@PreAuthorize("hasRole(...)")` e código que só olha as autoridades;
 
 O principal (`ArchbaseTestPrincipal`) implementa `java.security.Principal`, então `authentication.getName()`
-devolve o `username`. Até a 3.5.0 devolvia o `toString()` do record.
+devolve o `username`. Até a 3.5.1 devolvia o `toString()` do record.
 
 ## `@ArchbaseTest`
 
@@ -122,7 +122,7 @@ class ClienteIntegracaoTest {
 }
 ```
 
-Até a 3.5.0 a anotação não podia ser usada: `value` e `profiles` tinham padrões diferentes (`{}` e `"test"`) e o
+Até a 3.5.1 a anotação não podia ser usada: `value` e `profiles` tinham padrões diferentes (`{}` e `"test"`) e o
 Spring recusava a anotação (`AnnotationConfigurationException: Misconfigured aliases`).
 
 ## Referência

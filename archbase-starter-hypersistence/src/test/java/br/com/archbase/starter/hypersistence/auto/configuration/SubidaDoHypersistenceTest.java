@@ -10,7 +10,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Até a 3.5.0 o starter registrava dois beans ArchbaseHypersistenceProperties, e injetá-lo sem qualificador falhava. */
+/** Até a 3.5.1 o starter registrava dois beans ArchbaseHypersistenceProperties, e injetá-lo sem qualificador falhava. */
 @DisplayName("archbase-starter-hypersistence")
 class SubidaDoHypersistenceTest {
 

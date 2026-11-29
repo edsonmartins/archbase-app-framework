@@ -21,7 +21,7 @@ import java.util.Base64;
  * <p>Grava no formato atual ({@link CifraDeAtributo}: AES-GCM, IV aleatório, prefixo {@code v2:}) e lê os dois: o
  * atual e o anterior, AES/ECB sem prefixo. Cada linha passa ao formato atual na próxima vez que for gravada.
  *
- * <p>Até a 3.5.0 a cifra era AES/ECB — o mesmo texto dava sempre o mesmo valor, e blocos iguais se repetiam — com um
+ * <p>Até a 3.5.1 a cifra era AES/ECB — o mesmo texto dava sempre o mesmo valor, e blocos iguais se repetiam — com um
  * único {@code Cipher} compartilhado entre threads, que não é seguro para uso concorrente. E a propriedade era
  * exigida na subida, bastando a varredura do pacote; agora é exigida só no primeiro uso.
  */

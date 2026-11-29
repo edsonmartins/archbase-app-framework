@@ -142,7 +142,7 @@ public class SimpleFallbackApiExceptionHandler implements FallbackApiExceptionHa
      * parâmetro obrigatório ausente, validação de método — e {@link ArchbaseRuntimeException#getStatusCode()}); o
      * {@code @ResponseStatus} da classe ou de uma superclasse; senão 500.
      *
-     * <p>Até a 3.5.0 só o {@code @ResponseStatus} da própria classe contava, e todos esses casos respondiam 500.
+     * <p>Até a 3.5.1 só o {@code @ResponseStatus} da própria classe contava, e todos esses casos respondiam 500.
      */
     private HttpStatus getHttpStatus(Throwable exception) {
         if (exception instanceof ErrorResponse errorResponse) {

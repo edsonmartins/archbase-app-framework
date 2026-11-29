@@ -20,7 +20,7 @@ class CifraDeAtributoTest {
 
     private static final byte[] CHAVE = Base64.getDecoder().decode("q83vEi7uBQ0hT2bSFZ4LqgnFsx2W0Ckzm1vy3pA9Rjc=");
 
-    /** Exatamente o que a 3.5.0 gravava: AES/CBC, IV zerado, chave fixa. */
+    /** Exatamente o que a 3.5.x gravava: AES/CBC, IV zerado, chave fixa. */
     private static String formatoAnterior(String texto) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
         cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec("MySuperSecretKey".getBytes(), "AES"),

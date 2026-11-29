@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Fase 1a do IdP externo: dois {@code ExternalAuthenticationPolicy} no mesmo contexto (Control Plane + IdP OIDC).
  *
- * <p>Até a 3.5.0 o filtro recebia um único bean por {@code @Autowired}: com dois, a injeção era ambígua e a aplicação
+ * <p>Antes da 3.5.0 o filtro recebia um único bean por {@code @Autowired}: com dois, a injeção era ambígua e a aplicação
  * <b>não subia</b>. Agora recebe a lista e combina de forma conservadora. O contexto deste teste registra uma política
  * que aceita tudo e outra que recusa o JWT legado — a combinação tem de recusar.
  */

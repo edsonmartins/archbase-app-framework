@@ -17,7 +17,7 @@ módulo `archbase_offline` do `archbase_flutter`. Ver o contrato em
   **transitório** (FAILED, o cliente reenvia).
 
 - **`payload` como `JsonNode` do Jackson 2** (`com.fasterxml.jackson.databind.JsonNode`), lido também pelo Jackson 3
-  que o Spring MVC do Boot 4 usa no corpo da requisição. Até a 3.5.0 o Jackson 3 não construía esse tipo e todo lote
+  que o Spring MVC do Boot 4 usa no corpo da requisição. Até a 3.5.1 o Jackson 3 não construía esse tipo e todo lote
   com `payload` era recusado com 400 antes de chegar ao handler.
 
 ## Como o app usa
@@ -42,7 +42,7 @@ módulo `archbase_offline` do `archbase_flutter`. Ver o contrato em
    }
    ```
 4. Flyway: aplique `db/archbase-offline-sync/V001__processed_sync_operation.sql`
-   (renumere para a sequência do app). Se você copiou o script antes da 3.5.0, falta a coluna `user_id`, que a
+   (renumere para a sequência do app). Se você copiou o script antes da 4.0.0, falta a coluna `user_id`, que a
    entidade mapeia desde a 3.0.10: o INSERT de cada operação falha e, com `ddl-auto=validate`, a aplicação não
    sobe. Acrescente uma migração com `ALTER TABLE processed_sync_operation ADD COLUMN user_id VARCHAR(64);`.
 5. A limpeza remove operações com mais de 90 dias, todo dia às 03:00 — precisa de `@EnableScheduling` na aplicação.

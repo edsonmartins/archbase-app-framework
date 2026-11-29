@@ -22,7 +22,7 @@ public class GeneratorUtils {
     }
 
     /**
-     * {@code <basedir>/src/main/java/}. Até a 3.5.0 usava {@code new File(".")} — o diretório de onde o Maven foi
+     * {@code <basedir>/src/main/java/}. Até a 3.5.1 usava {@code new File(".")} — o diretório de onde o Maven foi
      * chamado: num build multimódulo disparado da raiz, os arquivos iam para a raiz, não para o módulo.
      */
     public static String getAbsolutePath() {

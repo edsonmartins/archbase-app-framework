@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * O lote chega pelo HTTP de uma aplicação Boot 4, cujo Spring MVC lê o corpo com o Jackson 3. O payload de
- * SyncOperationDTO é um JsonNode do Jackson 2: até a 3.5.0 o Jackson 3 não o construía e todo lote com payload
+ * SyncOperationDTO é um JsonNode do Jackson 2: até a 3.5.1 o Jackson 3 não o construía e todo lote com payload
  * era recusado com 400 antes de chegar ao handler.
  */
 @DisplayName("lote de sync pelo HTTP")

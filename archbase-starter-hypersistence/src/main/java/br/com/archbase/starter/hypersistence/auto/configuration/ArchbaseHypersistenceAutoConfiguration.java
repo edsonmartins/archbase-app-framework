@@ -77,7 +77,7 @@ public class ArchbaseHypersistenceAutoConfiguration {
     /**
      * Registra no log que a auto-configuração está ativa.
      *
-     * <p>Até a 3.5.0 isto era um {@code @Bean} que devolvia o próprio {@link ArchbaseHypersistenceProperties} — que o
+     * <p>Até a 3.5.1 isto era um {@code @Bean} que devolvia o próprio {@link ArchbaseHypersistenceProperties} — que o
      * {@code @EnableConfigurationProperties} já registra. Ficavam dois beans do mesmo tipo, e injetar as propriedades
      * sem qualificador falhava por ambiguidade. As chaves {@code json.*}, {@code postgresql.*} e {@code repository.*}
      * não ligam nem desligam nada: os tipos do Hypersistence Utils valem sempre que a biblioteca está no classpath.

@@ -22,7 +22,7 @@ public class ArchbaseRSQLConfiguration {
 
     /**
      * Lista branca também nos segmentos intermediários do seletor ({@code cliente} para {@code cliente.cpf}). Padrão
-     * {@code false}, o comportamento até a 3.5.0; a lista negra vale em todos os segmentos de qualquer forma.
+     * {@code false}, o comportamento até a 3.5.1; a lista negra vale em todos os segmentos de qualquer forma.
      */
     @Value("${archbase.rsql.strict-path-access-control:false}")
     private boolean strictPathAccessControl;

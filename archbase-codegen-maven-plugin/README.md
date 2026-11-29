@@ -9,7 +9,7 @@ contínuo de `target/generated-sources`.
 <plugin>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </plugin>
 ```
 
@@ -78,7 +78,7 @@ compilação:
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
     <optional>true</optional>
 </dependency>
 ```
@@ -94,7 +94,7 @@ do pacote de destino.
 <plugin>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
     <configuration>
         <entity-package>
             <param>com.acme.vendas.domain</param>
@@ -137,7 +137,7 @@ Ao final, o plugin imprime no log uma tabela com cada arquivo e o resultado.
 ## Limitações
 
 - O controller gerado usa `@CrossOrigin(origins = "*")`. Revise antes de usar.
-- Até a 3.5.0: o controller gerado importava o Swagger 2 (`io.swagger.annotations.Api`) e não compilava com o
+- Até a 3.5.1: o controller gerado importava o Swagger 2 (`io.swagger.annotations.Api`) e não compilava com o
   Archbase; o caminho era `/api.v<versão>/`; os arquivos iam para o diretório de onde o Maven foi chamado, não para o
   `basedir` do módulo; `services` e `resources` recusavam id primitivo; dois parâmetros de tipo com o mesmo nome
   saíam sem vírgula (`<Cliente,LongLong>`); e a tabela do log mostrava `Error #0` para arquivo gerado com sucesso.

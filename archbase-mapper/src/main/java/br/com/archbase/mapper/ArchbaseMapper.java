@@ -222,7 +222,7 @@ public interface ArchbaseMapper<S, T> {
     }
 
     /**
-     * Resolve {@code S} ou {@code T} percorrendo a hierarquia inteira. Até a 3.5.0 olhava só a primeira interface da
+     * Resolve {@code S} ou {@code T} percorrendo a hierarquia inteira. Até a 3.5.1 olhava só a primeira interface da
      * classe concreta: na implementação gerada pelo MapStruct ({@code ClientMapperImpl implements ClientMapper}) essa
      * interface não é parametrizada, e {@code getTargetClass}, {@code getSourceClass}, {@code createDto} e
      * {@code createEntity} falhavam sempre.

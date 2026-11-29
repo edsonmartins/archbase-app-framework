@@ -112,7 +112,7 @@ public class DefaultModuleRegistry implements ModuleRegistry {
         return getModule(moduleName)
                 .map(module -> {
                     if (!module.isEnabled()) {
-                        // Desligado de propósito não é falha. Até a 3.5.0 aparecia como não saudável e o health
+                        // Desligado de propósito não é falha. Até a 3.5.1 aparecia como não saudável e o health
                         // geral ficava DOWN.
                         return ModuleHealth.builder()
                                 .moduleName(moduleName)

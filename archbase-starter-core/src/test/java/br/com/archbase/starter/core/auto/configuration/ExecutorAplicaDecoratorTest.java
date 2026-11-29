@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * O executor do starter-core aplica o {@link TaskDecorator} do contexto — com o starter de multitenancy, é o que leva
- * o tenant para a tarefa. Até a 3.5.0 o decorator era ignorado.
+ * o tenant para a tarefa. Antes da 3.5.0 o decorator era ignorado.
  */
 @DisplayName("Executor do starter-core aplica o TaskDecorator")
 class ExecutorAplicaDecoratorTest {

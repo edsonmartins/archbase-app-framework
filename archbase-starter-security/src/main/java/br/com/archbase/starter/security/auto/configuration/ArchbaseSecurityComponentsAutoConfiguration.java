@@ -14,7 +14,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
  * Registra os componentes do {@code archbase-security} — serviços, filtro JWT, avaliadores, controllers, entidades e
  * repositórios — a partir do próprio starter.
  *
- * <p><b>O defeito que isto corrige.</b> Até a 3.5.0 quem varria {@code br.com.archbase.security} era o
+ * <p><b>O defeito que isto corrige.</b> Antes da 3.5.0 quem varria {@code br.com.archbase.security} era o
  * {@code archbase-starter-core}, por uma configuração condicionada só a {@code archbase.web.mvc.enabled}. Três
  * consequências:
  * <ul>

@@ -12,7 +12,7 @@ Não tem auto-configuração. Quem põe o repositório base em uso é o
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-domain-driven-design</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -118,12 +118,12 @@ List<Cliente> ativos = repositorio.matching(
                 .and(new GreaterThanOrEqualArchbaseSpecification<>("criadoEm", inicio)));
 ```
 
-Até a 3.5.0 as três chamadas lançavam `NullPointerException` (o tradutor só era atribuído por `setTranslator`, que
+Até a 3.5.1 as três chamadas lançavam `NullPointerException` (o tradutor só era atribuído por `setTranslator`, que
 nada chamava), e por trás disso a tradução estava errada: igualdade virava `not like`, `in` virava `not in`, `>`
 virava `>=`, `<` virava `<=`, e as comparações convertiam o valor em texto.
 
 A avaliação **em memória** (`isSatisfiedBy`) de `LikeArchbaseSpecification` e `NotLikeArchbaseSpecification` segue
-o `like` do banco (`%`, `_`, o texto inteiro), e `NotLike` é a negação. Até a 3.5.0 as duas testavam se o padrão
+o `like` do banco (`%`, `_`, o texto inteiro), e `NotLike` é a negação. Até a 3.5.1 as duas testavam se o padrão
 continha o valor e davam o mesmo resultado.
 
 ## Identificadores tipados no JSON
@@ -158,7 +158,7 @@ classes com `org.springframework.data.annotation.Id` (`SpringDataJdbcAnnotationP
 
 - Exceção num handler é registrada em log e engolida.
 - `@DomainEventListener(asynchronous = true)` cria um `AsynchronousEventHandler`, que roda o handler no `TaskExecutor`
-  da aplicação (se houver um só) ou num `SimpleAsyncTaskExecutor` com o `TaskDecorator` do contexto. Até a 3.5.0 não
+  da aplicação (se houver um só) ou num `SimpleAsyncTaskExecutor` com o `TaskDecorator` do contexto. Até a 3.5.1 não
   sobrescrevia nada e rodava na thread de quem publicou.
 - Para CQRS (`CommandBus`, `EventBus`, `QueryBus`), use o `archbase-event-driven`.
 

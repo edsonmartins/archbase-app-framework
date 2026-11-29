@@ -12,7 +12,7 @@ import teste.offline.app.PedidoRepository;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Adicionar o starter não pode tirar da aplicação as entidades e os repositórios dela. Até a 3.5.0 a auto-configuração
+ * Adicionar o starter não pode tirar da aplicação as entidades e os repositórios dela. Até a 3.5.1 a auto-configuração
  * declarava @EntityScan e @EnableJpaRepositories: o primeiro faz o Boot parar de procurar entidades no pacote da
  * aplicação, o segundo faz a auto-configuração de repositórios do Boot recuar.
  */

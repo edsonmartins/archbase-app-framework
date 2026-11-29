@@ -9,7 +9,7 @@ domínio correspondente.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-transformation</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -109,7 +109,7 @@ mas não alteram nada (ver limitações).
         <dependency>
             <groupId>br.com.archbase</groupId>
             <artifactId>archbase-transformation</artifactId>
-            <version>3.5.0</version>
+            <version>4.0.0</version>
         </dependency>
     </dependencies>
 </plugin>

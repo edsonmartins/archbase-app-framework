@@ -8,7 +8,7 @@ barramentos de comando, consulta e evento, descoberta de handlers por varredura 
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-event-driven</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -113,10 +113,10 @@ Nada no módulo grava, lê ou retransmite eventos de outbox. Para usar a entidad
 
 ## Limitações
 
-- Até a 3.5.0 o `CommandBus` recebia o pipeline de consultas (um `getCommandMiddlewarePipeline()` próprio não
+- Até a 3.5.1 o `CommandBus` recebia o pipeline de consultas (um `getCommandMiddlewarePipeline()` próprio não
   tinha efeito) e o `MetricsMiddleware` não registrava nenhuma métrica: chamava o Micrometer por reflexão com nomes
   errados e engolia os erros.
-- Até a 3.5.0 o `LoggingMiddleware` logava em INFO o `toString()` de toda mensagem e resultado, também no erro.
+- Até a 3.5.1 o `LoggingMiddleware` logava em INFO o `toString()` de toda mensagem e resultado, também no erro.
 - As anotações de método `@CommandHandler`, `@QueryHandler`, `@EventHandler` e `@EventSubscribe` não são lidas.
 - Não há barramento assíncrono, retry nem transação em torno do despacho.
 

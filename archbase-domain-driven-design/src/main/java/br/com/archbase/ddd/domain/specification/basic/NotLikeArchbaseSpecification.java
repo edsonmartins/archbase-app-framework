@@ -25,7 +25,7 @@ public class NotLikeArchbaseSpecification<T> extends ValueBoundArchbaseSpecifica
      */
     @Override
     protected boolean isSatisfyingValue(Object candidateValue) {
-        // Como o not like do banco (% e _). Até a 3.5.0 testava se o padrão continha o valor — o
+        // Como o not like do banco (% e _). Até a 3.5.1 testava se o padrão continha o valor — o
         // inverso — e Like e NotLike davam o mesmo resultado.
         Boolean casa = PadraoLike.casa(getValue(), candidateValue);
         return casa != null && !casa;

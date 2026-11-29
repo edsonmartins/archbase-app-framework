@@ -131,7 +131,7 @@ public final class ArchbaseSpringRules {
      * {@code @PreAuthorize} no método, ou {@code @RequireProfile}/{@code @RequireRole}/{@code @RequirePersona} no
      * método ou na classe.
      *
-     * <p>Até a 3.5.0 aceitava {@code @PermitAll}, que o Archbase ignora (só a segurança {@code prePost} está ligada):
+     * <p>Até a 3.5.1 aceitava {@code @PermitAll}, que o Archbase ignora (só a segurança {@code prePost} está ligada):
      * a regra passava e o endpoint ficava protegido só pela cadeia de filtros. E não aceitava as anotações de classe.
      */
     public static ArchRule controllerMethodsShouldHaveSecurityAnnotations() {
@@ -149,7 +149,7 @@ public final class ArchbaseSpringRules {
      * Regra: Endpoints REST devem ter segurança explícita — em todos os métodos (ver
      * {@link #controllerMethodsShouldHaveSecurityAnnotations()}), na classe, ou a classe marcada como pública pelo nome.
      *
-     * <p>Até a 3.5.0 exigia na classe {@code @Secured}, {@code @RolesAllowed} (ignorados pelo Archbase) ou
+     * <p>Até a 3.5.1 exigia na classe {@code @Secured}, {@code @RolesAllowed} (ignorados pelo Archbase) ou
      * {@code @HasPermission} (que só vale em método): na prática, só passava com "Public" no nome.
      */
     public static ArchRule restEndpointsShouldHaveExplicitSecurity() {

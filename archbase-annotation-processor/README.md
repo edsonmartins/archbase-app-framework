@@ -8,7 +8,7 @@ domínio do Archbase (`@DomainEntity`, `@DomainValueObject`), em vez das anotaç
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-annotation-processor</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -40,7 +40,7 @@ Com Java 25, a forma direta é o `annotationProcessorPaths` do `maven-compiler-p
             <path>
                 <groupId>br.com.archbase</groupId>
                 <artifactId>archbase-annotation-processor</artifactId>
-                <version>3.5.0</version>
+                <version>4.0.0</version>
             </path>
             <!-- liste aqui também os outros processadores do projeto (Lombok etc.):
                  com annotationProcessorPaths, só os listados rodam -->
@@ -94,7 +94,7 @@ Predicate filtro = pedido.cliente.eq("ACME").and(pedido.total.gt(BigDecimal.TEN)
 - Classes com `@Entity` mas sem `@DomainEntity` **não** geram `Q<Classe>` por este processador. Projeto com
   entidades JPA comuns usa o processador do próprio Querydsl (`querydsl-apt` com classificador `jakarta`).
 - `@DomainIdentifier` e `@DomainTransient` aceitam campo e método (além de tipo), que é onde os papéis de embutido e
-  ignorado têm efeito. Até a 3.5.0 eram `@Target(TYPE)` e não podiam ser postas em campo.
+  ignorado têm efeito. Até a 3.5.1 eram `@Target(TYPE)` e não podiam ser postas em campo.
 - O módulo é compilado com `maven-compiler-plugin` 3.5.1 e alvo Java 17, diferente do resto do framework (Java
   25). Roda normalmente num `javac` 25.
 - O módulo não tem testes.

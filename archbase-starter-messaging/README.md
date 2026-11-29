@@ -8,7 +8,7 @@ segurança nem MVC.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-messaging</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -53,7 +53,7 @@ validação fluente é biblioteca (use as classes diretamente).
 O `ObjectMapper` registrado é o do Jackson 3. Código que injeta `com.fasterxml.jackson.databind.ObjectMapper`
 (Jackson 2) não o recebe e precisa declarar o seu.
 
-Até a 3.5.0 a auto-configuração também fazia `@ComponentScan` desses três pacotes. Num worker não fazia diferença,
+Até a 3.5.1 a auto-configuração também fazia `@ComponentScan` desses três pacotes. Num worker não fazia diferença,
 mas numa aplicação web a varredura registrava o `ErrorHandlingControllerAdvice` por fora da configuração dele, e a
 aplicação não subia (`NoSuchBeanDefinitionException: ArchbaseErrorHandlingProperties`).
 

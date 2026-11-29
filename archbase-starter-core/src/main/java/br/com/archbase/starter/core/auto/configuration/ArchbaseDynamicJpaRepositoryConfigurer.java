@@ -24,7 +24,7 @@ import java.util.List;
  * propriedade, o pacote da aplicação ({@link PacotesDaAplicacao}).
  *
  * <p>O framework declara repositórios próprios e, com isso, a auto-configuração de repositórios do Spring Boot recua e
- * não varre o pacote da aplicação. Até a 3.5.0 esta classe montava cada {@code JpaRepositoryFactoryBean} à mão a
+ * não varre o pacote da aplicação. Até a 3.5.1 esta classe montava cada {@code JpaRepositoryFactoryBean} à mão a
  * partir de um scanner que descartava interfaces: {@code archbase.app.jpa.repositories} não registrava nada. Agora usa
  * o mesmo mecanismo do Spring Boot ({@link AbstractRepositoryConfigurationSourceSupport}) — modo estrito do Spring
  * Data, {@code @NoRepositoryBean}, contexto de mapeamento — só trocando os pacotes de base.

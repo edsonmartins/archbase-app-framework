@@ -7,7 +7,7 @@ do framework.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-core</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Registrada: `ArchbaseCoreAutoConfiguration`, que importa:
 | `ArchbaseServerMvcConfiguration` | `archbase.web.mvc.enabled` (padrão `true`) e ausência de bean chamado `customWebMvcConfigurer` | `@EnableTransactionManagement`, `@EnableJpaAuditing(auditorAwareRef = "auditorAware")`, `MessageSource` (`classpath:messages`, UTF-8), `LocaleChangeInterceptor` (parâmetro `lang`), aspecto `SimpleArchbaseResourceAspect`; `auditorAware` que não atribui autor quando o `archbase-security` está ausente ou desligado (e a aplicação não declarou o seu); importa a varredura abaixo |
 | `ArchbaseComponentScanConfiguration` | `archbase.web.mvc.enabled` (padrão `true`) | Varredura de pacotes do framework; `@EntityScan` do pacote de entidades de segurança; pacotes da aplicação por propriedade |
 | `ArchbaseThreadConfiguration` | sem bean `TaskExecutor` | `threadPoolTaskExecutor`: 6 a 12 threads, daemon, prefixo `archbase-task-executor`; aplica o `TaskDecorator` do contexto, se houver um só |
-| `ArchbaseInterceptorConfiguration` | aplicação web servlet | Registra no Spring MVC os beans com `@ArchbaseInterceptor` (padrões de caminho e ordem da anotação), com ou sem a configuração MVC do starter. Até a 3.5.0 nenhum era registrado |
+| `ArchbaseInterceptorConfiguration` | aplicação web servlet | Registra no Spring MVC os beans com `@ArchbaseInterceptor` (padrões de caminho e ordem da anotação), com ou sem a configuração MVC do starter. Até a 3.5.1 nenhum era registrado |
 | `ArchbaseRSQLConfiguration` | `archbase.rsql.enabled` (padrão `true`) | `ArchbaseRSQLJPASupport` com os `EntityManager` do contexto |
 | `ArchbaseBeanValidateConfiguration` | sem bean `jakarta.validation.Validator` | `Validator` do Hibernate Validator com `ArchbaseMessageInterpolator` |
 
@@ -54,7 +54,7 @@ Propriedades lidas por este starter:
 | `archbase.app.component.scan` | — | Pacotes extras para component scan, separados por vírgula |
 | `archbase.app.jpa.entities` | pacote da aplicação | Pacotes de entidades (equivale a `@EntityScan`) |
 | `archbase.app.jpa.repositories` | pacote da aplicação | Pacotes de repositórios JPA, registrados pelo mesmo mecanismo do Spring Boot com base `CommonArchbaseJpaRepository` |
-| `archbase.app.jpa.include-application-package` | `true` | `false`: sem as duas propriedades acima, não acrescenta o pacote da aplicação (comportamento até a 3.5.0) |
+| `archbase.app.jpa.include-application-package` | `true` | `false`: sem as duas propriedades acima, não acrescenta o pacote da aplicação (comportamento até a 3.5.1) |
 
 As quatro últimas só têm efeito com `archbase.web.mvc.enabled=true`, porque são processadas pela varredura.
 
@@ -64,7 +64,7 @@ Boot deixa de varrer o pacote da aplicação. Sem `archbase.app.jpa.*`, o starte
 `@EnableJpaRepositories` numa classe dela. Os repositórios são registrados por
 `ArchbaseApplicationRepositoriesAutoConfiguration`, depois da auto-configuração de repositórios do Boot: se algum
 repositório de um desses pacotes já estiver registrado (pelo Boot ou por `@EnableJpaRepositories` da aplicação), nada é
-registrado de novo. Até a 3.5.0, sem a propriedade a entidade e o repositório da aplicação não existiam, e
+registrado de novo. Até a 3.5.1, sem a propriedade a entidade e o repositório da aplicação não existiam, e
 `archbase.app.jpa.repositories` não registrava nenhum repositório (o scanner descartava interfaces).
 
 ## A varredura de pacotes

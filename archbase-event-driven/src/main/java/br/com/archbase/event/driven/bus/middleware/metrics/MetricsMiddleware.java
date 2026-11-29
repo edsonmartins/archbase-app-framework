@@ -34,7 +34,7 @@ public class MetricsMiddleware implements Middleware {
      * Usa o {@code Metrics.globalRegistry} do Micrometer, se ele estiver no classpath (o Spring Boot registra o seu
      * registry nele por padrão).
      *
-     * <p>Até a 3.5.0 as chamadas ao Micrometer eram feitas por reflexão com nomes errados ({@code globalRegistry} é
+     * <p>Até a 3.5.1 as chamadas ao Micrometer eram feitas por reflexão com nomes errados ({@code globalRegistry} é
      * campo, não método; {@code builder} e {@code tag} procurados na classe errada), os erros eram engolidos e nenhuma
      * métrica era registrada — e cada barramento criado registrava um WARN.
      */

@@ -20,7 +20,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
  * - archbase.app.jpa.entities (entity scan)
  * - archbase.app.jpa.repositories (repository scan)
  *
- * <p><b>Segurança.</b> Até a 3.5.0 esta classe também varria {@code br.com.archbase.security} e declarava os
+ * <p><b>Segurança.</b> Antes da 3.5.0 esta classe também varria {@code br.com.archbase.security} e declarava os
  * repositórios de segurança. Isso passou para o {@code archbase-starter-security}
  * ({@code ArchbaseSecurityComponentsAutoConfiguration}), que respeita {@code archbase.security.enabled} e não depende
  * de {@code archbase.web.mvc.enabled}. Fica aqui só o caminho de quem usa este starter com o {@code archbase-security}

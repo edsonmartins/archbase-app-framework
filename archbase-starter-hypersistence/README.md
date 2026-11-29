@@ -7,7 +7,7 @@ array, range, TSID) e as propriedades `archbase.hypersistence.*`.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-hypersistence</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Registra:
   `ArchbaseHypersistenceConfiguration`, que só repete esse registro;
 - uma linha em `INFO` dizendo que a auto-configuração está ativa.
 
-Até a 3.5.0 havia ainda um bean `archbaseHypersistenceProperties` do mesmo tipo, e injetar
+Até a 3.5.1 havia ainda um bean `archbaseHypersistenceProperties` do mesmo tipo, e injetar
 `ArchbaseHypersistenceProperties` por tipo falhava por ambiguidade.
 
 Não registra tipo Hibernate, `TypeContributor`, repositório nem `DataSource`.

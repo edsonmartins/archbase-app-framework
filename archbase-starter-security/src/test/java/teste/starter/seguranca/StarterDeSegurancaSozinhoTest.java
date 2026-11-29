@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * O {@code archbase-starter-security} sem o {@code archbase-starter-core}: até a 3.5.0 não subia, porque os componentes
+ * O {@code archbase-starter-security} sem o {@code archbase-starter-core}: antes da 3.5.0 não subia, porque os componentes
  * de segurança só eram registrados pela varredura do core. Este módulo não depende do core, então o classpath do
  * teste é exatamente o de quem declara só este starter.
  */

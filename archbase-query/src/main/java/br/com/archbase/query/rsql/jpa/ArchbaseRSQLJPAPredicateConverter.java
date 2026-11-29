@@ -97,7 +97,7 @@ public class ArchbaseRSQLJPAPredicateConverter extends RSQLVisitorBase<Predicate
             }
         }
         if (attribute == null) {
-            // Seletor que termina numa associação ou num embutido ("cliente"): até a 3.5.0, NullPointerException.
+            // Seletor que termina numa associação ou num embutido ("cliente"): até a 3.5.1, NullPointerException.
             throw new IllegalArgumentException("Seletor " + propertyPath + " não termina num atributo comparável");
         }
         accessControl(type, attribute.getName());

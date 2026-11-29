@@ -23,7 +23,7 @@ import java.util.Map;
 @ConditionalOnClass(HealthIndicator.class)
 @ConditionalOnProperty(prefix = "archbase.modulith", name = "health-checks-enabled", havingValue = "true", matchIfMissing = true)
 /**
- * Saúde dos módulos no {@code /actuator/health}. Registrado pela {@code ModuleAutoConfiguration}; até a 3.5.0 era
+ * Saúde dos módulos no {@code /actuator/health}. Registrado pela {@code ModuleAutoConfiguration}; até a 3.5.1 era
  * {@code @Component} e só aparecia se a aplicação varresse {@code br.com.archbase.modulith.spring}.
  */
 public class ModuleHealthIndicator implements HealthIndicator {

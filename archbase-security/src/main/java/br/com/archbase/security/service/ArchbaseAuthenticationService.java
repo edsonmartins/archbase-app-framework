@@ -228,7 +228,7 @@ public class ArchbaseAuthenticationService {
             }
 
             // Daqui em diante, numa sessão aberta DEPOIS de o tenant estar no contexto. O resolvedor do Hibernate lê o
-            // tenant quando a sessão abre; até a 3.5.0 este método era @Transactional, a sessão abria na entrada — com o
+            // tenant quando a sessão abre; até a 3.5.1 este método era @Transactional, a sessão abria na entrada — com o
             // tenant do cabeçalho ou, sem ele, o padrão — e o tenant escolhido (tenantId) ou descoberto pelo e-mail não
             // valia: quem não era do tenant padrão recebia "Login ou senha inválido" sem o X-TENANT-ID.
             return naSessaoDoTenant(() -> {

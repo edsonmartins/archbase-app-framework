@@ -70,7 +70,7 @@ public class ArchbaseLogoutService implements LogoutHandler {
     }
 
     /**
-     * Até a 3.5.0 o tipo LOGOUT existia na trilha e nada o gravava. Usuário e tenant vêm do próprio token: o
+     * Até a 3.5.1 o tipo LOGOUT existia na trilha e nada o gravava. Usuário e tenant vêm do próprio token: o
      * logout roda antes do filtro JWT, sem autenticação nem tenant no contexto. Se o token não puder ser lido
      * (expirado, por exemplo), registra o id do dono da sessão.
      */

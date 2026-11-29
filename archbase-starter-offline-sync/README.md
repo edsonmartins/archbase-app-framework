@@ -8,7 +8,7 @@ o starter registra e o que a aplicação ainda precisa fazer.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-offline-sync</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -56,7 +56,7 @@ Registradas, sem condição: `ArchbaseOfflineSyncPackagesAutoConfiguration` (ant
 ## Cuidados
 
 - **Não escreva o controller**: com este starter a rota já existe, e um segundo mapeamento idêntico impede a subida.
-- A entidade e o repositório do módulo somam aos da aplicação. Até a 3.5.0 o starter declarava `@EntityScan` e
+- A entidade e o repositório do módulo somam aos da aplicação. Até a 3.5.1 o starter declarava `@EntityScan` e
   `@EnableJpaRepositories` próprios, e adicioná-lo fazia sumir os repositórios da aplicação.
 - As rotas `/api/v1/sync/**` ficam sob a segurança da aplicação como qualquer outra; o starter não as libera nem
   as protege.

@@ -28,7 +28,7 @@ import static org.apache.commons.lang3.StringUtils.isNotEmpty;
  * prefixo {@code v2:}). Lê os dois formatos: o atual com a chave configurada, e o anterior (Base64 puro) com a chave
  * antiga. Cada linha passa ao formato atual na próxima vez que for gravada.
  *
- * <p><b>Até a 3.5.0</b> a cifra era AES/CBC com IV zerado e a chave {@code "MySuperSecretKey"} fixa no código-fonte:
+ * <p><b>Até a 3.5.1</b> a cifra era AES/CBC com IV zerado e a chave {@code "MySuperSecretKey"} fixa no código-fonte:
  * quem tinha o código decifrava a coluna. <b>Sem a chave configurada, o comportamento continua esse</b>, para não
  * tornar ilegível o que já está gravado nem recusar gravações que hoje funcionam; um aviso é registrado no primeiro
  * uso.

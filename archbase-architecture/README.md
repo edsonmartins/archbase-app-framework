@@ -8,7 +8,7 @@ Quem verifica as anotações são as regras de [`archbase-architecture-rules`](.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-architecture</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 

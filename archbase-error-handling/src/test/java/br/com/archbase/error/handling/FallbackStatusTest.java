@@ -14,7 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Tratamento genérico: status que a exceção traz, mensagem de 5xx e substituição pela aplicação. Até a 3.5.0 só o
+ * Tratamento genérico: status que a exceção traz, mensagem de 5xx e substituição pela aplicação. Até a 3.5.1 só o
  * {@code @ResponseStatus} da própria classe contava — o resto virava 500.
  */
 @DisplayName("Tratamento genérico de erro")

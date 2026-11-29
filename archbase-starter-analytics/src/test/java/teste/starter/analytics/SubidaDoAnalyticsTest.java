@@ -37,7 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * O {@code archbase-starter-analytics} ligado, numa aplicação Spring Boot 4 comum.
  *
- * <p>Até a 3.5.0 o módulo pedia o {@code ObjectMapper} do Jackson 2, que o Boot 4 não registra: o contexto não
+ * <p>Até a 3.5.1 o módulo pedia o {@code ObjectMapper} do Jackson 2, que o Boot 4 não registra: o contexto não
  * subia. E as consultas salvas recebiam e devolviam {@code JsonNode} do Jackson 2, que o conversor HTTP do Boot 4
  * não lê nem escreve.
  */

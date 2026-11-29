@@ -244,7 +244,7 @@ class DefeitosDosEndpointsDeLoginTest {
     @Test
     @DisplayName("e-mail em dois tenants com tenantId no /login e no /login-flexible entra no tenant escolhido")
     void selecaoDeTenantComTenantIdNasOutrasRotas() throws Exception {
-        // Até a 3.5.0 os dois DTOs não tinham tenantId (e o /login o descartaria no toBasicRequest): quem tem o
+        // Até a 3.5.1 os dois DTOs não tinham tenantId (e o /login o descartaria no toBasicRequest): quem tem o
         // e-mail em dois tenants recebia TENANT_SELECTION_REQUIRED e não tinha como responder por essas rotas.
         usuario(TENANT, "dois3@tenants.com", false);
         usuario(OUTRO_TENANT, "dois3@tenants.com", false);
@@ -266,7 +266,7 @@ class DefeitosDosEndpointsDeLoginTest {
     void loginForaDoTenantPadrao() throws Exception {
         // Senhas diferentes por tenant: com a mesma senha, entrar no tenant errado passaria despercebido — foi assim
         // que o defeito sobreviveu ao teste do tenantId no /authenticate.
-        // Até a 3.5.0 a sessão do Hibernate abria na entrada do método @Transactional, com o tenant padrão, e o
+        // Até a 3.5.1 a sessão do Hibernate abria na entrada do método @Transactional, com o tenant padrão, e o
         // tenant escolhido ou descoberto não valia: "Login ou senha inválido".
         usuario(TENANT, "dois-senhas@tenants.com", false, "senha-do-padrao");
         usuario(OUTRO_TENANT, "dois-senhas@tenants.com", false, "senha-do-outro");

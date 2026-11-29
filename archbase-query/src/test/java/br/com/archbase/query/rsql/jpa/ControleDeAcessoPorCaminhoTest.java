@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Controle de acesso do RSQL ao longo do caminho do seletor. Até a 3.5.0 só o último segmento era conferido: a lista
+ * Controle de acesso do RSQL ao longo do caminho do seletor. Até a 3.5.1 só o último segmento era conferido: a lista
  * negra de {@code Pedido} com {@code cliente} não impedia {@code cliente.cpf==...}, e um seletor terminado na
  * associação lançava NullPointerException. O QueryDSL não conferia os seletores protegidos.
  */

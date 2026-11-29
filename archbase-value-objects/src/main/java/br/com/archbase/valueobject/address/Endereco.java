@@ -157,7 +157,7 @@ public class Endereco implements ValueObject {
         if (!temCidade && !temUf) {
             return null;
         }
-        // Só o que existe. Até a 3.5.0 saía "Campinas-null" (ou "null-SP") quando faltava um dos dois.
+        // Só o que existe. Até a 3.5.1 saía "Campinas-null" (ou "null-SP") quando faltava um dos dois.
         if (!temUf) {
             return cidade;
         }

@@ -7,7 +7,7 @@ Cinco objetos de valor brasileiros prontos para usar como `@Embeddable` em entid
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-value-objects</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -49,7 +49,7 @@ Os construtores protegidos sem argumento existem para o JPA.
 - **CNPJ alfanumérico** (emitido pela Receita Federal desde julho de 2026) é aceito: `CNPJ.of("12.ABC.345/01DE-35")`.
   Cada caractere vale o código ASCII menos 48 no cálculo; o CNPJ numérico continua igual.
 
-Até a 3.5.0, `valido()` calculava o primeiro dígito com os pesos do segundo e `of(s)` recusava todo documento
+Antes da 3.5.0, `valido()` calculava o primeiro dígito com os pesos do segundo e `of(s)` recusava todo documento
 válido, e o CNPJ alfanumérico era recusado no construtor. Corrigido; os testes conferem o cálculo contra o
 validador do Caelum Stella (o mesmo do `archbase-validation`).
 
@@ -74,7 +74,7 @@ O construtor apara, passa para minúsculas e confere contra `^[a-zA-Z0-9._%+-]+@
 ### Endereco
 
 Sem validação nenhuma: o builder aceita qualquer combinação, inclusive tudo nulo. `pais` vale `"Brasil"` se não
-informado. Métodos: `linhaUnica()`, `cidadeUf()` (`cidade-uf`; com só um dos dois, só ele — até a 3.5.0 saía `null` no texto),
+informado. Métodos: `linhaUnica()`, `cidadeUf()` (`cidade-uf`; com só um dos dois, só ele — até a 3.5.1 saía `null` no texto),
 `isCompleto()` (logradouro, número, bairro, cidade, UF e CEP não vazios). O CEP é gravado como veio, sem
 normalização.
 

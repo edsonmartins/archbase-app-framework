@@ -12,7 +12,7 @@ tipados, anotações de estereótipo e o contexto de tenant (`ArchbaseTenantCont
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-domain-driven-design-spec</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -60,7 +60,7 @@ O que acontece de fato com as colunas de auditoria:
 `CompanyPersistenceEntityBase` declara o filtro Hibernate `companyFilter` (`COMPANY_ID = :companyId`) e o listener
 `CompanyEntityListener`. Na criação, grava `ArchbaseTenantContext.getCompanyId()` em `companyId` (sem empresa no
 contexto, mantém a que a entidade trouxer); no update, só preenche um registro que ainda não tem empresa; na remoção,
-não mexe. Até a 3.5.0 gravava a empresa do contexto também no update e na remoção: editar sem empresa no contexto
+não mexe. Até a 3.5.1 gravava a empresa do contexto também no update e na remoção: editar sem empresa no contexto
 apagava o `companyId`, e editar com outra empresa no contexto movia o registro para ela. Quem liga o filtro nas consultas é o aspecto do [`archbase-multitenancy`](../archbase-multitenancy/README.md#isolamento-por-empresa).
 
 ## Contexto de tenant

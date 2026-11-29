@@ -55,7 +55,7 @@ mvn versions:display-dependency-updates
 ## Architecture Overview
 
 ### Framework Structure
-Archbase is a multi-module Maven project built on Spring Boot 4.1.2 and Java 25. It provides a comprehensive framework for building enterprise applications using Domain-Driven Design (DDD) principles.
+Archbase (current version 4.0.0) is a multi-module Maven project built on Spring Boot 4.1.2 and Java 25. It provides a comprehensive framework for building enterprise applications using Domain-Driven Design (DDD) principles.
 
 ### Module Organization
 
@@ -473,6 +473,6 @@ archbase.hypersistence.enabled=true
    without the SELECT of `save()`, call `EntityManager.persist` directly
 10. **Web interceptors**: beans annotated `@ArchbaseInterceptor` are registered in Spring MVC by the starter-core, with or
     without the application's own `WebMvcConfigurer`
-11. **Test dependencies**: H2 is no longer brought to the application's classpath (test scope only since 3.5.0); declare
+11. **Test dependencies**: H2 is no longer brought to the application's classpath (test scope only since 4.0.0); declare
     the database driver, and H2 in `test` scope if the tests use it. ArchUnit is managed at 1.4.2 (1.0.1 cannot read
     Java 25 bytecode and checked zero classes)

@@ -8,7 +8,7 @@ modelagem de agregados e os estilos declarados com [`archbase-architecture`](../
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-architecture-rules</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -106,13 +106,13 @@ class MinhaArquiteturaTest extends ArchbaseArchitectureTest {
 
 ## Limitações
 
-- **Versão do ArchUnit.** O pom raiz gerencia `archunit` em 1.4.2 (`archunit.version`). Até a 3.5.0 gerenciava 1.0.1,
+- **Versão do ArchUnit.** O pom raiz gerencia `archunit` em 1.4.2 (`archunit.version`). Até a 3.5.1 gerenciava 1.0.1,
   que não lê bytecode Java 25 (importa zero classes), e o [`archbase-modular-monolith`](../archbase-modular-monolith/README.md)
   declarava 1.0.1: com os dois no projeto podia vir 1.0.1, e as regras passavam sem examinar nada. Se o seu projeto
   fixa outra versão, confira com `mvn dependency:tree -Dincludes=com.tngtech.archunit`.
 - As regras de segurança aceitam o que o Archbase aplica: `@HasPermission` ou `@PreAuthorize` no método, e
   `@RequireProfile`/`@RequireRole`/`@RequirePersona` no método ou na classe; a regra de classe aceita ainda `Public`
-  no nome. `@PermitAll`, `@RolesAllowed` e `@Secured` não contam — o Archbase os ignora. Até a 3.5.0 a regra de
+  no nome. `@PermitAll`, `@RolesAllowed` e `@Secured` não contam — o Archbase os ignora. Até a 3.5.1 a regra de
   métodos aceitava `@PermitAll` e a de classe só passava com uma anotação ignorada ou com `Public` no nome.
 - **Entidades por empresa.** `CompanyPersistenceEntityBase` não estende `PersistenceEntityBase` nem
   `TenantPersistenceEntityBase`; entidades que a estendem violam as regras DDD e de multitenancy.

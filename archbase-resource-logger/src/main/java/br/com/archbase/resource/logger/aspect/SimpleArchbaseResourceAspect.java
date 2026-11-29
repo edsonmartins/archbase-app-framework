@@ -50,7 +50,7 @@ public class SimpleArchbaseResourceAspect extends ArchbaseLoggerAspect implement
 
     public SimpleArchbaseResourceAspect() {
         this(
-                // Até a 3.5.0 era getLogger(String.class): o log saía na categoria java.lang.String.
+                // Até a 3.5.1 era getLogger(String.class): o log saía na categoria java.lang.String.
                 org.slf4j.LoggerFactory.getLogger(SimpleArchbaseResourceAspect.class)
         );
     }
@@ -68,7 +68,7 @@ public class SimpleArchbaseResourceAspect extends ArchbaseLoggerAspect implement
 
     /**
      * {@code @NoLogging} no método desliga; na classe, desliga todos os métodos dela, salvo os anotados com
-     * {@code @Logging}. Até a 3.5.0 só o do método valia, apesar do javadoc de {@code @NoLogging}.
+     * {@code @Logging}. Até a 3.5.1 só o do método valia, apesar do javadoc de {@code @NoLogging}.
      */
     @Pointcut("!@annotation(br.com.archbase.resource.logger.annotation.NoLogging) "
             + "&& (!@within(br.com.archbase.resource.logger.annotation.NoLogging) "

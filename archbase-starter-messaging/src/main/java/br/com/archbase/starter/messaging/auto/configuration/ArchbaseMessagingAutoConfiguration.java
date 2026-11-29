@@ -30,7 +30,7 @@ import org.springframework.context.annotation.Bean;
  * Archbase; cada um se registra pela própria auto-configuração. Esta classe só acrescenta um {@code ObjectMapper}.
  * O tratamento de erros só existe em aplicação web servlet — num worker sem web não há o que tratar.
  *
- * <p>Até a 3.5.0 esta classe fazia {@code @ComponentScan} de {@code br.com.archbase.error.handling},
+ * <p>Até a 3.5.1 esta classe fazia {@code @ComponentScan} de {@code br.com.archbase.error.handling},
  * {@code ...validation} e {@code ...logging}. Os dois primeiros já têm auto-configuração e o terceiro não tem
  * componentes; a varredura registrava o {@code ErrorHandlingControllerAdvice} por fora da configuração dele, e uma
  * aplicação web com este starter não subia ({@code NoSuchBeanDefinitionException: ArchbaseErrorHandlingProperties}).

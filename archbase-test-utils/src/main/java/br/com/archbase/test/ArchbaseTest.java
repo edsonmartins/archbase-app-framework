@@ -48,7 +48,7 @@ public @interface ArchbaseTest {
     /**
      * Perfis ativos; alias para {@link ActiveProfiles#profiles}. Padrão: {@code "test"}.
      *
-     * <p>{@code value} e {@code profiles} são o mesmo atributo e precisam do mesmo padrão. Até a 3.5.0 um era
+     * <p>{@code value} e {@code profiles} são o mesmo atributo e precisam do mesmo padrão. Até a 3.5.1 um era
      * {@code {}} e o outro {@code "test"}, e o Spring recusava a anotação ({@code AnnotationConfigurationException:
      * Misconfigured aliases}): {@code @ArchbaseTest} não podia ser usada.
      */

@@ -88,7 +88,7 @@ public final class ModuleBoundaryRules {
      * Regra: Classes anotadas com @Module devem ser componentes do Spring.
      *
      * <p>Basta a meta-anotação: {@link Module} já é meta-anotado com {@code @Component}, assim como
-     * {@code @Configuration}. Até a 3.5.0 a regra exigia {@code @Configuration} ou {@code @Component} diretamente na
+     * {@code @Configuration}. Até a 3.5.1 a regra exigia {@code @Configuration} ou {@code @Component} diretamente na
      * classe e acusava toda classe só com {@code @Module} — o que não aparecia porque o ArchUnit 1.0.1 não lia as
      * classes do Java 25.
      *
@@ -141,7 +141,7 @@ public final class ModuleBoundaryRules {
 
     /**
      * O módulo é o primeiro segmento depois de {@code basePackage} ({@code com.acme.pedidos.internal.X} é do módulo
-     * {@code pedidos}). Até a 3.5.0 a regra proibia qualquer pacote {@code ..internal..}, inclusive os do próprio
+     * {@code pedidos}). Até a 3.5.1 a regra proibia qualquer pacote {@code ..internal..}, inclusive os do próprio
      * módulo — o que não aparecia porque o ArchUnit 1.0.1 não lia as classes do Java 25.
      */
     private static ArchCondition<JavaClass> naoAcessarInternoDeOutroModulo(String basePackage) {

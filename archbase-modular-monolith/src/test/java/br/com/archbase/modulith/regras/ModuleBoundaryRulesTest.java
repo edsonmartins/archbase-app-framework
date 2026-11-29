@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * As regras examinam classes de verdade. Até a 3.5.0 o ArchUnit 1.0.1 não lia o bytecode do Java 25 (major 69):
+ * As regras examinam classes de verdade. Até a 3.5.1 o ArchUnit 1.0.1 não lia o bytecode do Java 25 (major 69):
  * importava zero classes, e dois defeitos destas regras nunca apareceram.
  */
 @DisplayName("ModuleBoundaryRules")

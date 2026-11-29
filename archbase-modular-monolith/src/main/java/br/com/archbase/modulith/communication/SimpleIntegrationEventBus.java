@@ -54,7 +54,7 @@ public class SimpleIntegrationEventBus implements IntegrationEventBus {
             return;
         }
 
-        // A origem é a do evento (getSourceModule(), ou o sourceModule da anotação @IntegrationEvent). Até a 3.5.0 a
+        // A origem é a do evento (getSourceModule(), ou o sourceModule da anotação @IntegrationEvent). Até a 3.5.1 a
         // assinatura era comparada com o nome deste barramento ("main"): quem assinava eventos de um módulo específico
         // não recebia nada.
         String origem = origemDo(event);

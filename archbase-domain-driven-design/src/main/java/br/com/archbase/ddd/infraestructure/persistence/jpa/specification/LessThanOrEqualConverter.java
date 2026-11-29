@@ -9,7 +9,7 @@ import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Expression;
 
 /**
- * {@code <=}. Até a 3.5.0 declarava {@code LessThanArchbaseSpecification}, e todo {@code <} virava {@code <=}. Compara com o valor tal como veio (até a 3.5.0, convertido em texto: num campo numérico, comparava texto com número).
+ * {@code <=}. Até a 3.5.1 declarava {@code LessThanArchbaseSpecification}, e todo {@code <} virava {@code <=}. Compara com o valor tal como veio (até a 3.5.1, convertido em texto: num campo numérico, comparava texto com número).
  */
 public class LessThanOrEqualConverter implements SpecificationConverter<LessThanOrEqualArchbaseSpecification<Object>, Object> {
 

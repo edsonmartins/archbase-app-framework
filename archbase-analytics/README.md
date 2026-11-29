@@ -9,7 +9,7 @@ e persistência vêm de três portas que a aplicação implementa.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-analytics</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -108,7 +108,7 @@ ambiente real use `secret-validation=fail`.
 ## Limitações
 
 - O minter e os dois controllers usam o Jackson 3 (`tools.jackson.databind.ObjectMapper`). O starter passa o
-  mapper da aplicação (o `jsonMapper` do Spring Boot 4) ou, sem ele, um `JsonMapper` padrão. Até a 3.5.0 o módulo
+  mapper da aplicação (o `jsonMapper` do Spring Boot 4) ou, sem ele, um `JsonMapper` padrão. Até a 3.5.1 o módulo
   usava o Jackson 2: com `enabled=true` a aplicação não subia sem um `ObjectMapper` do Jackson 2 declarado à mão, e
   mesmo com ele as consultas salvas não funcionavam, porque recebiam e devolviam `JsonNode` do Jackson 2 pelo
   conversor HTTP do Boot 4. Esse bean, se a aplicação o declarou, pode ser removido.

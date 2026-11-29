@@ -11,7 +11,7 @@ import java.lang.annotation.*;
  */
 @Retention(RetentionPolicy.RUNTIME)
 // FIELD e METHOD: o processador de anotações do Archbase usa esta anotação para ignorar a propriedade (papel de @Transient), que vale em campo e getter.
-// Até a 3.5.0 só TYPE era permitido, e não dava para colocá-la onde ela tem efeito.
+// Até a 3.5.1 só TYPE era permitido, e não dava para colocá-la onde ela tem efeito.
 @Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD})
 @Documented
 public @interface DomainTransient {

@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Dígitos verificadores de CPF e CNPJ. Até a 3.5.0 o primeiro dígito era calculado com os pesos do segundo, e
+ * Dígitos verificadores de CPF e CNPJ. Antes da 3.5.0 o primeiro dígito era calculado com os pesos do segundo, e
  * {@code CPF.of}/{@code CNPJ.of} recusavam todo documento válido.
  */
 @DisplayName("CPF e CNPJ: dígitos verificadores")

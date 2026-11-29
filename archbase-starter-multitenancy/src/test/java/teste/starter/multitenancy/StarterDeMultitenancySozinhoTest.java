@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * O {@code archbase-starter-multitenancy} sem o {@code archbase-starter-core}. Até a 3.5.0 ele punha o tenant no
+ * O {@code archbase-starter-multitenancy} sem o {@code archbase-starter-core}. Antes da 3.5.0 ele punha o tenant no
  * contexto, mas o resolvedor do Hibernate só era registrado pela varredura do core: gravar uma entidade com
  * {@code @TenantId} falhava por falta de quem dissesse o tenant.
  */

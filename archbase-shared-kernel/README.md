@@ -8,7 +8,7 @@ quantidade e tempo, constantes monetárias, utilitários de reflexão e validaç
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-shared-kernel</artifactId>
-    <version>3.5.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -33,7 +33,7 @@ Nada, por conta própria. Há quatro classes anotadas como componente, mas nenhu
 | `quantity.QuantityFormatter` | `@Component` | `Formatter<Quantity>` (pacote `quantity`) |
 | `converters.StringToQuantityConverter` | `@Component`, `@ConfigurationPropertiesBinding` | Usa o `QuantityFormatter`; classe não pública |
 | `time.DefaultBusinessTime` | `@Service` | Implementa `BusinessTime`; classe não pública |
-| `converters.AttributeEncryptor` | `@Component` | Lê `aes.encryption.key`; sem a propriedade, falha no primeiro uso (até a 3.5.0, na subida) |
+| `converters.AttributeEncryptor` | `@Component` | Lê `aes.encryption.key`; sem a propriedade, falha no primeiro uso (até a 3.5.1, na subida) |
 
 ## Conversores JPA
 
@@ -65,7 +65,7 @@ starters não o incluem. Fora disso, use `@Convert(converter = ...)` no campo.
 Comportamentos que podem surpreender:
 
 - `LocalTimeStringConverter` grava só hora e minuto (segundos se perdem — o formato `HH:mm` é o que já está nos
-  bancos, por isso não mudou). `null` grava `null` (até a 3.5.0, `NullPointerException`). Na leitura, valor que não se
+  bancos, por isso não mudou). `null` grava `null` (até a 3.5.1, `NullPointerException`). Na leitura, valor que não se
   converte vira `null`, sem erro.
 - Com `autoApply`, `InstantConverter` e `ZonedDateTimeConverter` substituem o mapeamento nativo do Hibernate para
   esses tipos em todas as entidades da unidade de persistência.
@@ -82,11 +82,11 @@ atual na próxima vez que for gravada; não há migração em lote.
 | `AttributeEncryptor` | `aes.encryption.key`, o texto da propriedade com 16, 24 ou 32 caracteres, como antes |
 
 > **Sem `archbase.shared.crypto.key`, `StringEncryptDecryptConverter` e `LocalDateEncryptDecryptConverter`
-> continuam gravando como até a 3.5.0**: AES/CBC com IV zerado e a chave `"MySuperSecretKey"`, fixa no código-fonte,
+> continuam gravando como até a 3.5.1**: AES/CBC com IV zerado e a chave `"MySuperSecretKey"`, fixa no código-fonte,
 > que qualquer um com o código decifra. É mantido só para não recusar gravações que hoje funcionam, e um aviso é
 > registrado no primeiro uso. Configure a chave.
 
-Até a 3.5.0 o `AttributeEncryptor` usava AES/ECB (o mesmo texto dava sempre o mesmo valor) e compartilhava um único
+Até a 3.5.1 o `AttributeEncryptor` usava AES/ECB (o mesmo texto dava sempre o mesmo valor) e compartilhava um único
 `Cipher` entre threads, o que não é seguro para uso concorrente.
 
 A chave não roda sozinha: trocar `archbase.shared.crypto.key` deixa ilegível o que foi gravado com a anterior.
@@ -120,16 +120,16 @@ levam `@DomainValueObject`, mas **não** são `@Embeddable` e não têm converso
 |---|---|
 | `CPF` | `of(s)` confere os dígitos verificadores e lança `IllegalArgumentException` se forem inválidos; `isValido()` confere sem lançar. `instance(s)` e `setInternalCpf` só tiram `.`, `-` e espaço, sem conferir |
 | `CNPJ` | `of(s)` confere os dígitos verificadores (numérico ou alfanumérico); `isValido()` confere sem lançar. `instance(s)` e `setInternalCnpj` tiram a máscara, passam letras para maiúsculas e exigem 14 caracteres, sem conferir os dígitos |
-| `Email` | `of(s)` confere o formato e lança `IllegalArgumentException`; `isValido()` confere sem lançar. `instance(s)` não confere (até a 3.5.0, nada conferia) |
+| `Email` | `of(s)` confere o formato e lança `IllegalArgumentException`; `isValido()` confere sem lançar. `instance(s)` não confere (até a 3.5.1, nada conferia) |
 | `CreditCard` | `of(...)` confere Luhn, mês (1 a 12), ano (2 dígitos) e código (3 ou 4 dígitos); `isValido()` confere sem lançar. `instance(...)` não confere |
 | `PhoneNumber` | Aceita dígitos, espaço, `(`, `)`, `-` e `.`; exige ao menos um dígito |
-| `Quantity` | — (`BigDecimal` exato em `add`/`subtract`; `equals` por valor, `1.0` igual a `1.00`. Até a 3.5.0 as contas passavam por `double` e não havia `equals`) |
+| `Quantity` | — (`BigDecimal` exato em `add`/`subtract`; `equals` por valor, `1.0` igual a `1.00`. Até a 3.5.1 as contas passavam por `double` e não havia `equals`) |
 | `Description` | — (`Description.of(texto)`) |
 | `CardType` | Enum de bandeiras com `detect(numero)` e `isLuhnValid(numero)` |
 
 `DayOfMonth`, `Month`, `Year`, `WeekOfMonth` e `WeekOfYear` são interfaces vazias.
 
-`instance` não passou a conferir os dígitos para não recusar valores que já eram aceitos. Até a 3.5.0,
+`instance` não passou a conferir os dígitos para não recusar valores que já eram aceitos. Antes da 3.5.0,
 `CPF.instance` guardava o texto com máscara (e `getCpfFormadado()` devolvia `null`), e `CNPJ.instance` recusava CNPJ
 formatado.
 

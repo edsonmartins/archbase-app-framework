@@ -106,7 +106,7 @@ public class CreditCard  implements ValueObject {
 
     /**
      * {@code instance(...)} não confere os dados — continua aceitando o que sempre aceitou. Use {@link #of} para
-     * recusar cartão inválido. Até a 3.5.0 não havia validação nenhuma.
+     * recusar cartão inválido. Até a 3.5.1 não havia validação nenhuma.
      */
     private boolean validateCreditCard(String cardNumber, String securityCode, String expirationMonth, String expirationYear) {
         return true;

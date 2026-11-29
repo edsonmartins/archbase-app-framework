@@ -59,7 +59,7 @@ public class ErrorHandlingControllerAdvice {
 
     /**
      * Erro do servidor (5xx) em ERROR, como sempre; erro do cliente (4xx) em WARN, com a pilha só em DEBUG. Até a
-     * 3.5.0 todo erro saía em ERROR — um 400 de validação disparava o mesmo alerta que uma falha de banco.
+     * 3.5.1 todo erro saía em ERROR — um 400 de validação disparava o mesmo alerta que uma falha de banco.
      */
     private void logException(Throwable exception, org.springframework.http.HttpStatusCode status) {
         var modo = properties.getExceptionLogging();

@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Até a 3.5.0 nenhum bean com @ArchbaseInterceptor era registrado: o registrador ficava fora da varredura. */
+/** Até a 3.5.1 nenhum bean com @ArchbaseInterceptor era registrado: o registrador ficava fora da varredura. */
 @DisplayName("@ArchbaseInterceptor")
 class InterceptorAnotadoTest {
 

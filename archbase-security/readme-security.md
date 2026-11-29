@@ -320,7 +320,7 @@ Authorization: Bearer <access_token>
 
 Exige a senha atual. Não desloga, salvo com `archbase.security.password-change.revoke-sessions=true`.
 Senha atual errada, confirmação diferente, senha nova fora da política ou conta com senha de outro provedor
-respondem **400** com a mensagem (`ArchbasePasswordChangeRejectedException`); até a 3.5.0 respondiam 500.
+respondem **400** com a mensagem (`ArchbasePasswordChangeRejectedException`); até a 3.5.1 respondiam 500.
 Não existe `/api/v1/auth/changePassword`.
 
 ### Força da senha
@@ -415,10 +415,10 @@ era devolvê-lo. A resolução funciona assim:
 > consulta nativa que ignora o tenant do contexto. Para e-mail em vários tenants, mande `tenantId`
 > **no corpo**.
 
-O login roda numa sessão do Hibernate aberta **depois** de o tenant resolvido estar no contexto. Até a 3.5.0 a
+O login roda numa sessão do Hibernate aberta **depois** de o tenant resolvido estar no contexto. Até a 3.5.1 a
 sessão abria antes — na entrada do método transacional, ou já no começo da requisição pelo open-in-view —, com o
 tenant do cabeçalho ou o padrão: sem `X-TENANT-ID`, quem não era do tenant padrão recebia `Login ou senha inválido`,
-inclusive com `tenantId` no corpo ou com o tenant descoberto pelo e-mail. Até a 3.5.0, `/login` e `/login-flexible`
+inclusive com `tenantId` no corpo ou com o tenant descoberto pelo e-mail. Até a 3.5.1, `/login` e `/login-flexible`
 também não aceitavam `tenantId`.
 
 ### Rótulo das organizações: quem tem o cadastro é a aplicação
