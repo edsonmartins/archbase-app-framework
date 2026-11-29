@@ -52,10 +52,20 @@ Propriedades lidas por este starter:
 | `archbase.rsql.max-page-size` | `1000` | Tamanho máximo de página nas consultas; `<= 0` desliga o limite |
 | `archbase.rsql.strict-path-access-control` | `false` | A lista branca do RSQL vale também para os segmentos intermediários do seletor (ver [archbase-query](../archbase-query/README.md)) |
 | `archbase.app.component.scan` | — | Pacotes extras para component scan, separados por vírgula |
-| `archbase.app.jpa.entities` | — | Pacotes extras de entidades (equivale a `@EntityScan`) |
-| `archbase.app.jpa.repositories` | — | Pacotes extras de repositórios; cada interface que estende `Repository` vira um repositório com base `CommonArchbaseJpaRepository` |
+| `archbase.app.jpa.entities` | pacote da aplicação | Pacotes de entidades (equivale a `@EntityScan`) |
+| `archbase.app.jpa.repositories` | pacote da aplicação | Pacotes de repositórios JPA, registrados pelo mesmo mecanismo do Spring Boot com base `CommonArchbaseJpaRepository` |
+| `archbase.app.jpa.include-application-package` | `true` | `false`: sem as duas propriedades acima, não acrescenta o pacote da aplicação (comportamento até a 3.5.0) |
 
-As três últimas só têm efeito com `archbase.web.mvc.enabled=true`, porque são processadas pela varredura.
+As quatro últimas só têm efeito com `archbase.web.mvc.enabled=true`, porque são processadas pela varredura.
+
+**Pacote da aplicação.** O starter declara `@EntityScan` e repositórios para os pacotes do framework, e com isso o Spring
+Boot deixa de varrer o pacote da aplicação. Sem `archbase.app.jpa.*`, o starter acrescenta o pacote da classe com
+`@SpringBootApplication` (o que o Boot usaria) — a não ser que a aplicação declare `@EntityScan` ou
+`@EnableJpaRepositories` numa classe dela. Os repositórios são registrados por
+`ArchbaseApplicationRepositoriesAutoConfiguration`, depois da auto-configuração de repositórios do Boot: se algum
+repositório de um desses pacotes já estiver registrado (pelo Boot ou por `@EnableJpaRepositories` da aplicação), nada é
+registrado de novo. Até a 3.5.0, sem a propriedade a entidade e o repositório da aplicação não existiam, e
+`archbase.app.jpa.repositories` não registrava nenhum repositório (o scanner descartava interfaces).
 
 ## A varredura de pacotes
 

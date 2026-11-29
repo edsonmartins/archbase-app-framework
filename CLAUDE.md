@@ -185,9 +185,10 @@ public class YourEntity extends TenantPersistenceEntityBase {
     // id is a String (UUID generated in the constructor); audit columns DH_CRIACAO, VERSAO etc. are inherited
 }
 ```
-The starter-core declares `@EntityScan` for the framework packages, so Boot no longer scans the application package:
-set `archbase.app.jpa.entities` and `archbase.app.jpa.repositories` (or declare `@EntityScan` +
-`@EnableJpaRepositories`), otherwise the application's entities and repositories are not registered.
+Entities and repositories in the `@SpringBootApplication` package are found automatically (the starter-core adds
+it, since its own `@EntityScan` makes Boot stop scanning it). `archbase.app.jpa.entities` / `archbase.app.jpa.repositories`
+replace it with the listed packages; an application `@EntityScan` / `@EnableJpaRepositories` also disables the default;
+`archbase.app.jpa.include-application-package=false` turns it off.
 
 2. **Repository Pattern:**
 ```java
@@ -426,6 +427,11 @@ archbase.controlplane.heartbeat.interval=5m
 # archbase.security.oidc.providers.<id>.audiences=minha-api
 # archbase.security.oidc.providers.<id>.tenant.claim=tenant_id    # exatamente uma fonte de tenant
 archbase.security.oidc.exchange.enabled=false
+
+# Pacotes da aplicação (sem as duas propriedades, entra o pacote da classe com @SpringBootApplication)
+# archbase.app.jpa.entities=com.suaempresa
+# archbase.app.jpa.repositories=com.suaempresa
+archbase.app.jpa.include-application-package=true
 
 # RSQL
 archbase.rsql.enabled=true
