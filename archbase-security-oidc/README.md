@@ -5,6 +5,9 @@ do login próprio do Archbase. O token do IdP prova quem é a pessoa; o que ela 
 `archbase-security`, nos cinco portões, lendo só o banco.
 
 Desenho e decisões: [`archbase-security/PROPOSTA_IDP_EXTERNO_OIDC.md`](../archbase-security/PROPOSTA_IDP_EXTERNO_OIDC.md).
+O módulo não cria usuário no IdP nem recebe cadastro dele (só reconhece quem já entrou com token); a proposta de
+provisionamento nos dois sentidos, ainda não implementada, está em
+[`PROPOSTA_PROVISIONAMENTO_DE_USUARIOS.md`](PROPOSTA_PROVISIONAMENTO_DE_USUARIOS.md).
 
 ## Ativação
 
