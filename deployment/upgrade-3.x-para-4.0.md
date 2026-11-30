@@ -12,6 +12,9 @@ O passo a passo, agrupado por tema, está no
 desligada até `archbase.security.oidc.providers.<id>.scim.enabled=true` (ver
 [release-notes-4.1.0.md](release-notes-4.1.0.md)).
 
+**De 4.1.0 para 4.1.1** também não há nada a mudar: a 4.1.1 acrescenta `POST /api/v1/apiToken/{id}/revoke` (ver
+[release-notes-4.1.1.md](release-notes-4.1.1.md)).
+
 ## Destaques
 
 **Segurança e identidade externa — a maior mudança da linha.**

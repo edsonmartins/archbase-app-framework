@@ -8,7 +8,7 @@ de fronteira entre módulos.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-modular-monolith</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 

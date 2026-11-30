@@ -4,7 +4,7 @@ Regras ArchUnit para o modelo de domínio, na classe `br.com.archbase.validation
 dentro do agregado que a declara e referência entre agregados só por id ou associação. É só biblioteca, sem
 auto-configuração, bean ou propriedade.
 
-> **Não use este módulo.** Até a 4.1.0 as regras ainda não funcionam (ver [Limitações](#limitações)): não selecionam
+> **Não use este módulo.** Até a 4.1.1 as regras ainda não funcionam (ver [Limitações](#limitações)): não selecionam
 > campo nenhum e, com a configuração padrão do ArchUnit, falham sempre com "failed to check any classes". A versão
 > que funciona é `ArchbaseAggregateRules`, no módulo `archbase-architecture-rules`
 > ([fonte](../archbase-architecture-rules/src/main/java/br/com/archbase/architecture/rules/ddd/ArchbaseAggregateRules.java)).
@@ -14,7 +14,7 @@ auto-configuração, bean ou propriedade.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-validation-ddd-model</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
     <scope>test</scope>
 </dependency>
 ```

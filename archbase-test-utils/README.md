@@ -8,7 +8,7 @@ composta de teste de integração (`@ArchbaseTest`).
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-test-utils</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
     <scope>test</scope>
 </dependency>
 ```

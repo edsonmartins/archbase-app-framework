@@ -6,8 +6,9 @@
 
 **Archbase** é um framework Java para aplicações empresariais construído sobre Spring Boot 4.1 e Java 25. Implementa Domain-Driven Design (DDD) com Onion Architecture, oferecendo uma base sólida e modular para aplicações complexas.
 
-> **Versão 4.1.0** — o IdP externo (Entra ID, Okta) passa a criar, alterar e desativar usuários por SCIM 2.0
-> (`archbase-security-oidc`, opt-in). Na **4.0.0** veio a maior mudança da linha, na segurança: integração com IdPs externos (ArchGuard, Keycloak,
+> **Versão 4.1.1** — token de API passa a ser revogado pelo id (`POST /api/v1/apiToken/{id}/revoke`); revogar pelo valor
+> não achava o token gravado só como hash. Na **4.1.0**, o IdP externo (Entra ID, Okta) passou a criar, alterar e desativar
+> usuários por SCIM 2.0 (`archbase-security-oidc`, opt-in). Na **4.0.0** veio a maior mudança da linha, na segurança: integração com IdPs externos (ArchGuard, Keycloak,
 > Entra ID, Auth0, Okta) pelo `archbase-security-oidc`, respostas 403/400 corretas e novas proteções de produção.
 > A versão mais recente publicada aparece no badge do Maven Central acima. Para atualizar: [guia de migração para a 4.0](https://java.archbase.dev/docs/getting-started/migracao-4.0) (lista completa em [3.x → 4.0](deployment/upgrade-3.x-para-4.0.md)), [2.x → 3.x](deployment/upgrade-2.x-para-3.x.md) e [o que ligar em produção](deployment/security-hardening.md).
 
@@ -31,7 +32,7 @@
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 
@@ -42,21 +43,21 @@ Ou use módulos específicos:
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-core</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 
 <!-- Para segurança -->
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-security</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 
 <!-- Para multi-tenancy -->
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-multitenancy</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 

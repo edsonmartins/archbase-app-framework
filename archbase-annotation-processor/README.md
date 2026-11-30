@@ -8,7 +8,7 @@ domínio do Archbase (`@DomainEntity`, `@DomainValueObject`), em vez das anotaç
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-annotation-processor</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 
@@ -40,7 +40,7 @@ Com Java 25, a forma direta é o `annotationProcessorPaths` do `maven-compiler-p
             <path>
                 <groupId>br.com.archbase</groupId>
                 <artifactId>archbase-annotation-processor</artifactId>
-                <version>4.1.0</version>
+                <version>4.1.1</version>
             </path>
             <!-- liste aqui também os outros processadores do projeto (Lombok etc.):
                  com annotationProcessorPaths, só os listados rodam -->

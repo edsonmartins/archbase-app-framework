@@ -9,7 +9,7 @@ reimplementa nem os registra, só garante a dependência.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-hypersistence</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 
