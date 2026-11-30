@@ -8,7 +8,7 @@ não declara nenhuma). A implementação está em [`archbase-event-driven`](../a
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-event-driven-spec</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

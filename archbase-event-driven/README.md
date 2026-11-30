@@ -8,7 +8,7 @@ barramentos de comando, consulta e evento, descoberta de handlers por varredura 
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-event-driven</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

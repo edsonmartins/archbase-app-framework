@@ -5,7 +5,7 @@
     <parent>
         <artifactId>archbase-app-framework</artifactId>
         <groupId>br.com.archbase</groupId>
-        <version>4.0.0</version>
+        <version>4.1.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -16,14 +16,14 @@
         <dependency>
             <groupId>br.com.archbase</groupId>
             <artifactId>archbase-security</artifactId>
-            <version>4.0.0</version>
+            <version>4.1.0</version>
         </dependency>
         <!-- As entidades de segurança usam @TenantId: sem o resolvedor de tenant registrado pelo starter de
              multitenancy, o Hibernate não tem como preencher o discriminador e nenhuma gravação funciona. -->
         <dependency>
             <groupId>br.com.archbase</groupId>
             <artifactId>archbase-starter-multitenancy</artifactId>
-            <version>4.0.0</version>
+            <version>4.1.0</version>
         </dependency>
         <!-- Implementação de EL para o Hibernate Validator. As entidades de segurança têm restrições de validação e,
              sem EL, o EntityManagerFactory não sobe. Com o archbase-starter ela chega pelo starter-core; declarada

@@ -7,7 +7,7 @@ array, range, TSID) e as propriedades `archbase.hypersistence.*`.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-hypersistence</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

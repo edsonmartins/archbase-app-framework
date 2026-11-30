@@ -8,7 +8,7 @@ o starter registra e o que a aplicação ainda precisa fazer.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-offline-sync</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
