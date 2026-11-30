@@ -266,12 +266,15 @@ O filtro também aceita o UUID cru no cabeçalho (`Authorization: 3f2b8c1e-...`)
 |---|---|
 | `POST /api/v1/apiToken/create?email=&expirationDate=&name=&description=` | cria o token (inativo) e devolve o valor **uma única vez** |
 | `GET /api/v1/apiToken/activate?token=&tenantId=` | ativa; anônima, faz parte da whitelist padrão |
-| `POST /api/v1/apiToken/revoke?token=` | revoga |
+| `POST /api/v1/apiToken/{id}/revoke` | revoga pelo id: `204`, ou `404` se não há token com esse id no tenant de quem chama (desde a 4.1.1) |
+| `POST /api/v1/apiToken/revoke?token=` | revoga pelo valor. Responde `200` mesmo quando não acha o token; como o valor só existe na criação, prefira o id |
 
 - A criação tenta enviar o token por e-mail (`ArchbaseEmailService.sendActivationTokenApiEmail`);
   falha no envio não desfaz a criação.
 - Por padrão só o hash SHA-256 é gravado (`TOKEN_HASH`); o valor em claro não é recuperável depois.
   `archbase.security.api-token.hash-enabled=false` volta a gravá-lo em claro.
+  A listagem (`findAll`) devolve `token` nulo nesse modo: tela que revogava pelo valor da linha não revogava
+  nada (até a 4.1.0, sem aviso). Revogue pelo `id`.
 - Vale se estiver ativado, não revogado e dentro de `DH_EXPIRACAO`. O tenant da linha do token é a
   fonte de verdade; com `X-TENANT-ID` divergente o token é procurado no tenant do cabeçalho, não é achado → `401`.
 - Os endpoints de criação, revogação e listagem são administrativos (`@ArchbaseSecurityAdminEndpoint`):
