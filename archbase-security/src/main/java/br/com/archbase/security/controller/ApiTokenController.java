@@ -44,6 +44,17 @@ public class ApiTokenController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Revoga pelo id: 204, ou 404 se não há token com esse id no tenant de quem chama. Use este, e não o
+     * {@code /revoke?token=}: o valor do token fica gravado só como hash e a listagem não o devolve.
+     */
+    @PostMapping("/{id}/revoke")
+    public ResponseEntity<Void> revokeTokenById(@PathVariable String id) {
+        return apiTokenService.revokeTokenById(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
+    }
+
     // Ativação por link de e-mail: é anônima por desenho (está na whitelist) e se autentica pelo
     // próprio token UUID. Tratá-la como administrativa quebraria o fluxo de ativação.
     @GetMapping("/activate")

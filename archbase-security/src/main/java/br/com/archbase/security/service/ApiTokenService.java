@@ -168,6 +168,20 @@
         }
 
         @Override
+        public boolean revokeTokenById(String id) {
+            // findById passa pelo @TenantId: token de outro tenant não é achado.
+            Optional<ApiTokenEntity> apiToken = apiTokenRepository.findById(id);
+            if (apiToken.isEmpty()) {
+                logger.warn("Token de API não encontrado para revogação: id={}", id);
+                return false;
+            }
+            apiToken.get().setRevoked(true);
+            apiTokenRepository.save(apiToken.get());
+            logger.info("Token revogado com sucesso: id={}", id);
+            return true;
+        }
+
+        @Override
         public boolean validateToken(String token) {
             return apiTokenPersistenceAdapter.validateToken(token);
         }
