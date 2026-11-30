@@ -7,7 +7,7 @@ onde os módulos do framework publicam a evolução dos próprios esquemas.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-flyway</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 

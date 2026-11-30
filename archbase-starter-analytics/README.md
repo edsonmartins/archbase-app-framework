@@ -7,7 +7,7 @@ backend das consultas salvas.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-starter-analytics</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 

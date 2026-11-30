@@ -8,7 +8,7 @@ reutilizáveis em vez de espalhá-las pela camada de negócio.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-validation</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 
