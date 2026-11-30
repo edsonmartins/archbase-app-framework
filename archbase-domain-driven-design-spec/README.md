@@ -12,7 +12,7 @@ tipados, anotações de estereótipo e o contexto de tenant (`ArchbaseTenantCont
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-domain-driven-design-spec</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

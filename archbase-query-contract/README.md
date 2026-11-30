@@ -9,7 +9,7 @@ expostos, seletor público → caminho JPA, operadores permitidos, validação, 
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-query-contract</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -19,7 +19,7 @@ Nenhum starter do Archbase traz este módulo.
 
 | Dependência | Observação |
 |---|---|
-| `archbase-query` 4.0.0 | Motor RSQL |
+| `archbase-query` 4.1.0 | Motor RSQL |
 | `rsql-jpa-search-core` 2.0.0 | Traz também `rsql-jpa-search-api` e `rsql-jpa-search-rsql-spi`. **Não** traz auto-configuração Spring Boot da biblioteca |
 | `spring-boot-autoconfigure` | `optional` |
 

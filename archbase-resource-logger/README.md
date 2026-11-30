@@ -7,7 +7,7 @@ tempo de execução, retorno e exceção.
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-resource-logger</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

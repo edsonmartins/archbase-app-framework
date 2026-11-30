@@ -9,7 +9,7 @@ contínuo de `target/generated-sources`.
 <plugin>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </plugin>
 ```
 
@@ -78,7 +78,7 @@ compilação:
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
     <optional>true</optional>
 </dependency>
 ```
@@ -94,7 +94,7 @@ do pacote de destino.
 <plugin>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-codegen-maven-plugin</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
     <configuration>
         <entity-package>
             <param>com.acme.vendas.domain</param>

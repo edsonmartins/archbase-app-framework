@@ -8,6 +8,10 @@ Cada linha das tabelas diz a versão em que a mudança saiu: 3.5.0 e 3.5.1 já e
 O passo a passo, agrupado por tema, está no
 [Guia de migração para a 4.0](https://java.archbase.dev/docs/getting-started/migracao-4.0) do site.
 
+**De 4.0.0 para 4.1.0** não há nada a mudar: a 4.1.0 só acrescenta a entrada de usuários por SCIM 2.0, que fica
+desligada até `archbase.security.oidc.providers.<id>.scim.enabled=true` (ver
+[release-notes-4.1.0.md](release-notes-4.1.0.md)).
+
 ## Destaques
 
 **Segurança e identidade externa — a maior mudança da linha.**

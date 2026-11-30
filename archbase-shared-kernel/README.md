@@ -8,7 +8,7 @@ quantidade e tempo, constantes monetárias, utilitários de reflexão e validaç
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-shared-kernel</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 

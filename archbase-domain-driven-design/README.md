@@ -12,7 +12,7 @@ Não tem auto-configuração. Quem põe o repositório base em uso é o
 <dependency>
     <groupId>br.com.archbase</groupId>
     <artifactId>archbase-domain-driven-design</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
