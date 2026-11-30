@@ -58,5 +58,8 @@ class OidcInerteSemProvedorTest {
         assertThat(new br.com.archbase.oidc.migration.IdentityMigrationJournal(dataSource).tableExists()).isFalse();
         assertThat(context.getBeansOfType(br.com.archbase.oidc.migration.IdentityMigrationController.class))
                 .isEmpty();
+        assertThat(context.getBeansOfType(br.com.archbase.oidc.scim.ScimController.class)).isEmpty();
+        assertThat(new br.com.archbase.oidc.scim.ScimTokenStore(dataSource, java.time.Clock.systemUTC())
+                .tableExists()).isFalse();
     }
 }

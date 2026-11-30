@@ -1,8 +1,23 @@
 # Proposta: provisionamento de usuários entre o Archbase e o IdP externo
 
-> **Estado:** proposta, nada implementado. Base: framework `main` @ 50c955cc (4.0.0) e ArchGuard no repositório local
-> em 2026-11-29. Detalhes das APIs de Keycloak, Entra ID, Auth0 e Okta vêm da documentação pública de cada um e
-> precisam ser conferidos contra uma instância real na implementação (marcados **a conferir**).
+> **Estado:** fase 1 (proposta A, entrada por SCIM) **implementada** no `archbase-security-oidc`; uso e propriedades no
+> [README do módulo](README.md#entrada-de-usuários-por-scim). Proposta B (saída) não implementada. Decisões do §8
+> tomadas em 2026-11-29: A antes de B; remoção desativa; `eventual`; token SCIM só o gerado pelo Archbase na fase 1
+> (4 e 6 ficam para a fase B). Base da análise: framework `main` @ 50c955cc (4.0.0) e ArchGuard no repositório local.
+> Detalhes das APIs de Keycloak, Entra ID, Auth0 e Okta vêm da documentação pública e precisam ser conferidos contra
+> uma instância real na implementação da fase B (marcados **a conferir**).
+>
+> **O que a implementação da fase 1 mudou em relação ao texto abaixo:**
+> - O vínculo do login (`SEGURANCA_IDENTIDADE_EXTERNA`) só é gravado com `scim.external-id-is-subject=true`. O
+>   `externalId` padrão do Entra é o `mailNickname`, não o `oid` do token: gravá-lo como `sub` criaria vínculo errado.
+>   Sem a opção, o primeiro login vincula pelo e-mail, como antes.
+> - `POST` de usuário que o provedor já gerencia é `409 uniqueness` (RFC 7644 §3.3), não atualização idempotente. O
+>   Entra e o Okta consultam pelo filtro antes de criar. `POST` de quem existe e não é gerenciado o assume (201).
+> - Atributo que tentaria mudar administrador, perfil ou permissão é ignorado sem registro na trilha (só no log de
+>   depuração); a trilha exigiria tipo novo no CHECK das bases existentes.
+> - Sem limite de requisições próprio: o token tem 256 bits aleatórios e é conferido por hash.
+> - Listagem sem filtro mostra só os usuários gerenciados pelo provedor, não o tenant inteiro.
+> - `/Groups` (4.7) e o receptor de webhooks (4.8) continuam para depois.
 
 ## 1. Pergunta
 

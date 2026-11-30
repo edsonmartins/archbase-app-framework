@@ -17,6 +17,14 @@ import br.com.archbase.oidc.user.OidcLocalCredentialPolicy;
 import br.com.archbase.oidc.user.OidcRoleSynchronizer;
 import br.com.archbase.oidc.user.RevokedTokenStore;
 import br.com.archbase.oidc.exchange.OidcLogoutController;
+import br.com.archbase.oidc.scim.ScimBearerAuthenticator;
+import br.com.archbase.oidc.scim.ScimController;
+import br.com.archbase.oidc.scim.ScimTokenAdminController;
+import br.com.archbase.oidc.scim.ScimTokenStore;
+import br.com.archbase.oidc.scim.ScimUserService;
+import br.com.archbase.oidc.scim.ScimUserStore;
+import br.com.archbase.security.service.UserServiceListener;
+import org.springframework.context.annotation.Configuration;
 import jakarta.persistence.EntityManagerFactory;
 import org.springframework.orm.jpa.SharedEntityManagerCreator;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -218,6 +226,86 @@ public class ArchbaseOidcAutoConfiguration {
                 properties.getExchange().getLocalTokenTtl());
         return new OidcTokenExchangeController(authenticator, authenticationService,
                 properties.getExchange().getLocalTokenTtl());
+    }
+
+    /**
+     * Servidor SCIM ({@code /scim/v2}) e tokens SCIM — só com {@code scim.enabled=true} em algum provedor.
+     *
+     * @since 4.1.0
+     */
+    @Configuration(proxyBeanMethods = false)
+    @Conditional(ScimEnabledCondition.class)
+    public static class ScimConfiguration {
+
+        @Bean
+        public ScimTokenStore oidcScimTokenStore(DataSource dataSource) {
+            return new ScimTokenStore(dataSource, Clock.systemUTC());
+        }
+
+        @Bean
+        public ScimUserStore oidcScimUserStore(DataSource dataSource) {
+            return new ScimUserStore(dataSource, Clock.systemUTC());
+        }
+
+        /** Segue {@code archbase.security.schema.mode}, como as demais tabelas do módulo. */
+        @Bean
+        public SmartInitializingSingleton oidcScimSchemaInitializer(ScimTokenStore tokens, ScimUserStore users,
+                                                                    ObjectProvider<ArchbaseSecuritySchemaProperties> schema) {
+            return () -> {
+                ArchbaseSecuritySchemaProperties.Mode mode = schema.getIfAvailable(ArchbaseSecuritySchemaProperties::new)
+                        .getMode();
+                if (mode == ArchbaseSecuritySchemaProperties.Mode.OFF) {
+                    return;
+                }
+                if (!tokens.tableExists()) {
+                    if (mode == ArchbaseSecuritySchemaProperties.Mode.REPORT) {
+                        log.warn("oidc.schema.missing table={} — crie com:\n{};\n{};", ScimTokenStore.TABLE,
+                                ScimTokenStore.DDL, ScimTokenStore.INDEX_DDL);
+                    } else {
+                        tokens.createTableIfMissing();
+                    }
+                }
+                if (!users.tableExists()) {
+                    if (mode == ArchbaseSecuritySchemaProperties.Mode.REPORT) {
+                        log.warn("oidc.schema.missing table={} — crie com:\n{};\n{};", ScimUserStore.TABLE,
+                                ScimUserStore.DDL, ScimUserStore.INDEX_DDL);
+                    } else {
+                        users.createTableIfMissing();
+                    }
+                }
+            };
+        }
+
+        @Bean
+        @Order(ScimBearerAuthenticator.ORDER)
+        public ScimBearerAuthenticator oidcScimBearerAuthenticator(ScimTokenStore tokens,
+                                                                   ArchbaseOidcProperties properties) {
+            return new ScimBearerAuthenticator(tokens, properties);
+        }
+
+        @Bean
+        public ScimUserService oidcScimUserService(UserJpaRepository users, UserUseCase userService,
+                                                   UserServiceListener listener, AccessTokenJpaRepository localTokens,
+                                                   ScimUserStore managed, ExternalIdentityStore links,
+                                                   ArchbaseOidcProperties properties,
+                                                   EntityManagerFactory entityManagerFactory,
+                                                   PlatformTransactionManager transactionManager) {
+            return new ScimUserService(users, userService, listener, localTokens, managed, links, properties,
+                    SharedEntityManagerCreator.createSharedEntityManager(entityManagerFactory),
+                    new TransactionTemplate(transactionManager));
+        }
+
+        @Bean
+        public ScimController oidcScimController(ScimUserService service) {
+            log.info("oidc.scim.enabled path={} providers={}", ScimBearerAuthenticator.BASE_PATH, "scim.enabled=true");
+            return new ScimController(service);
+        }
+
+        @Bean
+        public ScimTokenAdminController oidcScimTokenAdminController(ScimTokenStore tokens,
+                                                                     ArchbaseOidcProperties properties) {
+            return new ScimTokenAdminController(tokens, properties);
+        }
     }
 
     /** Jar presente, nenhum provedor: avisa e não cria nada. */

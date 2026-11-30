@@ -74,6 +74,12 @@ public class ArchbaseOidcProperties {
         private final RoleMapping roleMapping = new RoleMapping();
         private final Introspection introspection = new Introspection();
         private final Logout logout = new Logout();
+        private final Scim scim = new Scim();
+
+        /** Entrada de usuários por SCIM 2.0 ({@code /scim/v2}). Desligada por padrão. @since 4.1.0 */
+        public Scim getScim() {
+            return scim;
+        }
 
         public Logout getLogout() {
             return logout;
@@ -169,6 +175,57 @@ public class ArchbaseOidcProperties {
 
         public Users getUsers() {
             return users;
+        }
+    }
+
+    /**
+     * Servidor SCIM 2.0 para este provedor: o IdP cria, altera e desativa usuários do Archbase. Cada token SCIM é de um
+     * tenant, gerado pelo administrador dele em {@code POST /api/v1/security/scim/tokens}.
+     *
+     * @since 4.1.0
+     */
+    public static class Scim {
+        private boolean enabled = false;
+        /** Validade máxima de um token SCIM. De 1 dia a 10 anos. */
+        private Duration tokenMaxValidity = Duration.ofDays(365);
+        /** O IdP pode assumir um usuário que já existia no tenant (mesmo e-mail), em vez de receber 409. */
+        private boolean allowLinkExisting = true;
+        /**
+         * O {@code externalId} do SCIM é o mesmo valor que o claim {@code claims.subject} do token (Okta: id do usuário;
+         * Entra: só se o mapeamento do externalId for o objectId). Ligado, grava também o vínculo usado no login.
+         */
+        private boolean externalIdIsSubject = false;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public Duration getTokenMaxValidity() {
+            return tokenMaxValidity;
+        }
+
+        public void setTokenMaxValidity(Duration tokenMaxValidity) {
+            this.tokenMaxValidity = tokenMaxValidity;
+        }
+
+        public boolean isAllowLinkExisting() {
+            return allowLinkExisting;
+        }
+
+        public void setAllowLinkExisting(boolean allowLinkExisting) {
+            this.allowLinkExisting = allowLinkExisting;
+        }
+
+        public boolean isExternalIdIsSubject() {
+            return externalIdIsSubject;
+        }
+
+        public void setExternalIdIsSubject(boolean externalIdIsSubject) {
+            this.externalIdIsSubject = externalIdIsSubject;
         }
     }
 

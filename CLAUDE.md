@@ -67,7 +67,7 @@ dependency **and** enables them.
 | `archbase-domain-driven-design-spec` | DDD contracts: `Repository`, `AggregateRoot`, entity bases, `ArchbaseSpecification`, `ArchbaseTenantContext` |
 | `archbase-domain-driven-design` | JPA implementation: `ArchbaseCommonJpaRepository`, `ArchbaseJpaRepository`, infrastructure |
 | `archbase-security` | JWT authentication, five-gate authorization core, API tokens, MFA, audit trail, password policy, schema initializer |
-| `archbase-security-oidc` | **Opt-in.** External IdP (ArchGuard, Keycloak, Entra ID, Auth0, Okta): bearer validation, token exchange, introspection, logout, back-channel logout, migration between IdPs (`archbase.security.oidc.*`) |
+| `archbase-security-oidc` | **Opt-in.** External IdP (ArchGuard, Keycloak, Entra ID, Auth0, Okta): bearer validation, token exchange, introspection, logout, back-channel logout, migration between IdPs, SCIM 2.0 user provisioning from the IdP (`archbase.security.oidc.*`) |
 | `archbase-controlplane` | **Opt-in.** Control Plane integration: session token (Ed25519/JWKS), license, entitlements, seats, restricted mode, MQTT provisioning via `TenantProvisioner`, Micrometer metrics + vmalert rules |
 | `archbase-multitenancy` | Tenant interceptor, service aspect, tenant-aware task decorator (column isolation with `@TenantId`) |
 | `archbase-query` | RSQL for JPA (`ArchbaseRSQLJPASupport`); the row-level security classes are inert (not wired) |
@@ -427,6 +427,9 @@ archbase.controlplane.heartbeat.interval=5m
 # archbase.security.oidc.providers.<id>.audiences=minha-api
 # archbase.security.oidc.providers.<id>.tenant.claim=tenant_id    # exatamente uma fonte de tenant
 archbase.security.oidc.exchange.enabled=false
+# SCIM 2.0 por provedor: o IdP (Entra ID, Okta) cria, altera e desativa usuários em /scim/v2. Token por tenant gerado
+# pelo admin em POST /api/v1/security/scim/tokens. Nunca cria admin; remoção só desativa.
+# archbase.security.oidc.providers.<id>.scim.enabled=false
 
 # Pacotes da aplicação (sem as duas propriedades, entra o pacote da classe com @SpringBootApplication)
 # archbase.app.jpa.entities=com.suaempresa
