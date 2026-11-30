@@ -1215,6 +1215,22 @@ class OidcIntegrationTest {
                 .claim("email", EMAIL).claim("email_verified", true);
     }
 
+    @Autowired
+    org.springframework.context.ApplicationContext context;
+
+    @Test
+    @DisplayName("provedores sem scim.enabled: nem /scim/v2, nem tabelas SCIM, nem autenticador SCIM")
+    void scimDesligadoSemPropriedade() throws Exception {
+        assertThat(context.getBeansOfType(br.com.archbase.oidc.scim.ScimController.class)).isEmpty();
+        assertThat(context.getBeansOfType(br.com.archbase.oidc.scim.ScimBearerAuthenticator.class)).isEmpty();
+        assertThat(new br.com.archbase.oidc.scim.ScimTokenStore(jdbc.getDataSource(), java.time.Clock.systemUTC())
+                .tableExists()).isFalse();
+        assertThat(new br.com.archbase.oidc.scim.ScimUserStore(jdbc.getDataSource(), java.time.Clock.systemUTC())
+                .tableExists()).isFalse();
+        assertThat(mockMvc.perform(get("/scim/v2/Users").header("Authorization", "Bearer scim_qualquer"))
+                .andReturn().getResponse().getStatus()).isEqualTo(401);
+    }
+
     private MockHttpServletResponse eu(String token) throws Exception {
         return mockMvc.perform(get("/teste/eu").header("Authorization", "Bearer " + token)).andReturn().getResponse();
     }

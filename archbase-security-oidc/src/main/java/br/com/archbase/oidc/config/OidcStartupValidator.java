@@ -59,6 +59,7 @@ public final class OidcStartupValidator {
             validateRoleMapping(at, provider, errors);
             validateIntrospection(at, provider, errors);
             validateBackchannel(at, provider, errors);
+            validateScim(at, provider, errors);
             if (blank(provider.getClaims().getSubject())) {
                 errors.add(at + ".claims.subject: obrigatório");
             }
@@ -208,6 +209,17 @@ public final class OidcStartupValidator {
                 && provider.getTenant().isHeader()) {
             errors.add(at + ".users.provisioning=JIT não combina com tenant.header=true — o cliente escolheria em "
                     + "qual tenant criar o usuário");
+        }
+    }
+
+    private static void validateScim(String at, Provider provider, List<String> errors) {
+        ArchbaseOidcProperties.Scim scim = provider.getScim();
+        if (!scim.isEnabled()) {
+            return;
+        }
+        Duration max = scim.getTokenMaxValidity();
+        if (max == null || max.compareTo(Duration.ofDays(1)) < 0 || max.compareTo(Duration.ofDays(3650)) > 0) {
+            errors.add(at + ".scim.token-max-validity: entre 1 dia e 10 anos");
         }
     }
 
