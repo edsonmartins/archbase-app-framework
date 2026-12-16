@@ -215,7 +215,7 @@ public class ArchbaseAuthenticationService {
                 // Query nativa: ignora o @Filter, então enxerga todos os tenants.
                 var opts = repository.findTenantsByEmailIgnoringTenant(request.getEmail());
                 if (opts.size() == 1) {
-                    tenant = (String) opts.get(0)[0];
+                    tenant = tenantDaConsulta(opts.get(0)[0]);
                 } else if (opts.size() > 1) {
                     // Múltiplos tenants: o frontend deve exibir o seletor de tenant.
                     throw new br.com.archbase.security.exception.ArchbaseTenantSelectionRequiredException();
@@ -1095,4 +1095,11 @@ public class ArchbaseAuthenticationService {
         return data;
     }
 
+    /**
+     * O tenant devolvido pela consulta nativa, como texto. O tipo vem do driver: em coluna {@code uuid} do PostgreSQL é
+     * {@link java.util.UUID}, e o cast direto para {@code String} fazia o login sem {@code tenantId} responder 500.
+     */
+    static String tenantDaConsulta(Object valor) {
+        return valor == null ? null : valor.toString();
+    }
 }
